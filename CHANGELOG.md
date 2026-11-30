@@ -18,6 +18,8 @@ Areas used below:
 
 ## Unreleased
 
+## v2026.11.30 - 2026-11-30
+
 - README split: change history moved here; README now documents the current
   layout and formats only.
 - `.gitleaks.toml` (qfg-8seuf.3): keeps the gitleaks default rules, adds a
