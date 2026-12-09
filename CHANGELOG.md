@@ -18,6 +18,8 @@ Areas used below:
 
 ## Unreleased
 
+## v2026.12.09 - 2026-12-09
+
 - **Bench** (qfg-hcu43.1): new `bench/` directory, the canonical benchmark
   workload every backend SDK runs. `bench/workspace/` is a datadir workspace
   (passes `qfg verify --strict`) holding `bench.flag.static`,
@@ -41,6 +43,15 @@ Areas used below:
   alters any output fails, and cases where it differs from the expected
   output are reported on bead qfg-gqdob. Additive: no existing file under
   `tests/` or `data/` changes.
+
+### Upgrade notes
+
+- Two new directories were added, `bench/` and `corpus/golden-v1/`. Nothing
+  existing changed: no file under `tests/`, `data/`, `chaos/` or the
+  generator targets was modified (the only other additions are a README
+  layout line and the self-check test
+  `generators/src/shared/bench-scenarios.test.ts`), so an SDK can bump to
+  this tag with no other change.
 
 ## v2026.11.30 - 2026-11-30
 
