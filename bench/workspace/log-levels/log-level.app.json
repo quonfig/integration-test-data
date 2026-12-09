@@ -1,0 +1,112 @@
+{
+  "id": "17900000000000004",
+  "projectId": "124",
+  "key": "log-level.app",
+  "type": "log_level",
+  "valueType": "log_level",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "propertyName": "request.status",
+            "operator": "PROP_GREATER_THAN_OR_EQUAL",
+            "valueToMatch": {
+              "type": "int",
+              "value": "400"
+            }
+          }
+        ],
+        "value": {
+          "type": "log_level",
+          "value": "DEBUG"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "propertyName": "request.method",
+            "operator": "PROP_IS_ONE_OF",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "OPTIONS"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "log_level",
+          "value": "WARN"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "propertyName": "request.route",
+            "operator": "PROP_IS_ONE_OF",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "eval-with-context"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "weightedValues": [
+              {
+                "weight": 50000,
+                "value": {
+                  "type": "log_level",
+                  "value": "INFO"
+                }
+              },
+              {
+                "weight": 50000,
+                "value": {
+                  "type": "log_level",
+                  "value": "WARN"
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "log_level",
+          "value": "DEBUG"
+        }
+      }
+    ]
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "log_level",
+        "value": "DEBUG"
+      }
+    },
+    {
+      "value": {
+        "type": "log_level",
+        "value": "INFO"
+      }
+    },
+    {
+      "value": {
+        "type": "log_level",
+        "value": "WARN"
+      }
+    }
+  ]
+}
