@@ -23,6 +23,8 @@ benchmark config never changes the eval corpus, and the reverse.
 Self-check: `cd generators && npm test` (`src/shared/bench-scenarios.test.ts`)
 checks that `scenarios.yaml` parses into the shape below and that every key it
 names exists in `workspace/`. `qfg verify bench/workspace --strict` passes.
+CI in this repo does not run the generators test suite yet, so run the
+self-check locally whenever you change `bench/`.
 
 ## Scenarios
 
@@ -81,19 +83,46 @@ runner follows these rules.
 - **Telemetry** (`telemetry` field):
   - `off`: all telemetry disabled through the SDK's public option (for
     example Go's `WithAllTelemetryDisabled()`).
-  - `default`: an SDK key is set and every telemetry setting is left at its
-    default (context shapes, example contexts, evaluation summaries), with a
-    **no-op sender**: an injected sender that discards what it is given, or,
-    where the SDK has no sender hook, a telemetry URL pointing at a local HTTP
-    server that answers 200 and discards the body. It has to be defined this
-    way because the .NET and Python datadir clients leave telemetry off
-    unless a sender is injected; "whatever the datadir client does with no
-    options" would mean different things in different SDKs.
+  - `default`: the client is given the SDK key `123-production-bench-SDK`
+    and a telemetry URL (the SDK's public telemetry-URL option) pointing at a
+    local HTTP server that answers 200 to every request and discards the
+    body. Every other telemetry setting stays at its default: context shapes,
+    example contexts, evaluation summaries, and the flush/sync interval.
+    Every SDK uses this same mechanism. Do not inject a custom or no-op
+    sender, even where the SDK has a sender hook (.NET, Java): the SDK's own
+    HTTP sender has to run, so that every SDK pays the same costs in its
+    background work (aggregation, JSON serialization, the HTTP POST). That
+    background work runs alongside the timed thread, and the time it takes
+    from it (for example under CPython's GIL) is part of the measurement, as
+    it is in production.
+    The SDK key is required because some datadir clients build no telemetry
+    reporter without one (sdk-python's `_build_telemetry`, sdk-net's and
+    sdk-java's `ResolveTelemetrySender`, sdk-go and sdk-node by design); with
+    no key, "default" would be the same as "off" in some SDKs and not in
+    others. With the key set, every SDK's datadir client is expected to send
+    telemetry; one that does not has a bug, which the sink check below
+    catches. The key value is a
+    dummy in the `<id>-<environment>-<secret>-SDK` shape, because some SDKs
+    check the key's shape. It never leaves the machine.
+    Before measuring, the runner confirms that the sink received at least
+    one telemetry POST (wait for one flush if needed). If it received none,
+    the run fails: the SDK sent no telemetry, and the line would be
+    mislabeled.
 - **Context** (`context_mode` field):
-  - `per_call` (headline): build the SDK's context object from the case's
-    `context` map inside the timed loop, as request middleware does.
-  - `reused`: build it once before the loop and pass the same object on
-    every call.
+  - `per_call` (headline): inside the timed loop, on every operation, build
+    a fresh native nested map (Go `map[string]interface{}`, Java/.NET
+    `Map`/`Dictionary`, Python dict, Ruby hash, JS object) from literal values
+    equal to the case's `context`, then turn it into the SDK's context type
+    if the getter takes one (for example Go's `NewContextSet()` with
+    `WithNamedContextValues`), and call the getter. Building the map literal
+    is part of the timed work in every SDK, even where the getter takes a
+    plain dict or hash; this is what request middleware does, and what
+    sdk-go's `BenchmarkLogLevelLookup` does. Do not build the map once before
+    the loop and only convert it per call.
+  - `reused`: build the map and the SDK context object once before the loop
+    and pass the same object on every call.
+  - In both modes, keep each value's type as YAML gives it: `request.status`
+    is an integer (`500`), not the string `"500"`; strings stay strings.
   - `none`: the case's `context` is null (`flag-static`, `miss`); call the
     getter with no per-call context. These cases report only `none`.
 - **Single thread.** One thread calls the getter. A parallel run is optional
@@ -104,7 +133,11 @@ runner follows these rules.
 - Warm up before measuring: at least 1 second or 10,000 operations per case,
   whichever is longer, and longer where the runtime needs it to finish JIT
   compilation.
-- Report the **median ns/op** over at least 5 measured runs.
+- Report the **median ns/op** over at least 5 measured runs. Each measured
+  run lasts at least 1 second of wall-clock time (Go: `-benchtime=1s` or
+  more, `-count=5` or more); set the op count or duration of the language's
+  harness (timeit, benchmark-ips, JMH-style loops, a Node loop) so that no
+  run is shorter.
 - Report allocations per operation where the language counts them exactly:
   Go allocations and bytes, Java and .NET bytes, Ruby objects. Where it can
   only be estimated (Node heap deltas) report the estimate and say so; where
