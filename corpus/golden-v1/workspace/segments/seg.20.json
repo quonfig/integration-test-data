@@ -1,0 +1,55 @@
+{
+  "id": "s-seg.20",
+  "projectId": "golden",
+  "key": "seg.20",
+  "type": "segment",
+  "valueType": "bool",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "IN_SEG",
+            "propertyName": "user.plan",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.4"
+            }
+          },
+          {
+            "operator": "PROP_LESS_THAN",
+            "propertyName": "request.status",
+            "valueToMatch": {
+              "type": "double",
+              "value": "117.25"
+            }
+          },
+          {
+            "operator": "PROP_DOES_NOT_MATCH",
+            "propertyName": "user.",
+            "valueToMatch": {
+              "type": "string",
+              "value": "pro|free"
+            }
+          }
+        ],
+        "value": {
+          "type": "bool",
+          "value": false
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "bool",
+          "value": true
+        }
+      }
+    ]
+  }
+}

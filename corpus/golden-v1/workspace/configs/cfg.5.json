@@ -1,0 +1,26 @@
+{
+  "id": "1005",
+  "projectId": "golden",
+  "key": "cfg.5",
+  "type": "config",
+  "valueType": "bool",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "provided",
+          "value": {
+            "lookup": "GOLD_BOOL",
+            "source": "ENV_VAR"
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "1100",
+  "projectId": "golden",
+  "key": "cfg.100",
+  "type": "config",
+  "valueType": "duration",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "confidential": true,
+          "type": "duration",
+          "value": "PT5S"
+        }
+      }
+    ]
+  }
+}

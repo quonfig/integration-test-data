@@ -1,0 +1,44 @@
+{
+  "id": "1123",
+  "projectId": "golden",
+  "key": "cfg.123",
+  "type": "config",
+  "valueType": "string",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "Production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "provided",
+            "value": {
+              "lookup": "GOLD_BOOL",
+              "source": "ENV_VAR"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "string",
+          "value": "true"
+        }
+      }
+    ]
+  }
+}

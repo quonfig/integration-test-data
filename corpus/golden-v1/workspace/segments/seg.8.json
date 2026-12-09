@@ -1,0 +1,28 @@
+{
+  "id": "s-seg.8",
+  "projectId": "golden",
+  "key": "seg.8",
+  "type": "segment",
+  "valueType": "bool",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_SEMVER_LESS_THAN",
+            "propertyName": "user.tags",
+            "valueToMatch": {
+              "type": "string",
+              "value": ""
+            }
+          }
+        ],
+        "value": {
+          "type": "bool",
+          "value": false
+        }
+      }
+    ]
+  }
+}

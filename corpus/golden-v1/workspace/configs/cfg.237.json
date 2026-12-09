@@ -1,0 +1,116 @@
+{
+  "id": "1237",
+  "projectId": "golden",
+  "key": "cfg.237",
+  "type": "config",
+  "valueType": "string",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "Production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "decryptWith": "some.key",
+            "type": "string",
+            "value": "2.0.0"
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_IS_NOT_ONE_OF",
+            "propertyName": "user.email",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "free",
+                "GET",
+                "2.0.0"
+              ]
+            }
+          },
+          {
+            "operator": "IS_NOT_PRESENT",
+            "propertyName": "reforge.current-time",
+            "valueToMatch": {
+              "type": "string",
+              "value": "bob@corp.io"
+            }
+          }
+        ],
+        "value": {
+          "type": "log_level",
+          "value": "INFO"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_ENDS_WITH_ONE_OF",
+            "propertyName": "org.tier",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": []
+            }
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "key",
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "string",
+                  "value": "alice@example.com"
+                },
+                "weight": 32853
+              },
+              {
+                "value": {
+                  "type": "string",
+                  "value": "1.2.3"
+                },
+                "weight": 52949
+              },
+              {
+                "value": {
+                  "type": "duration",
+                  "value": ""
+                },
+                "weight": 14198
+              }
+            ]
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_SEMVER_GREATER_THAN",
+            "propertyName": "user.age",
+            "valueToMatch": {
+              "type": "string",
+              "value": ""
+            }
+          }
+        ],
+        "value": {
+          "type": "string",
+          "value": "free"
+        }
+      }
+    ]
+  }
+}

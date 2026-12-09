@@ -1,0 +1,96 @@
+{
+  "id": "1168",
+  "projectId": "golden",
+  "key": "cfg.168",
+  "type": "config",
+  "valueType": "json",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "Production",
+      "rules": [
+        {
+          "criteria": [],
+          "value": {
+            "type": "json",
+            "value": [
+              "2020-01-01T00:00:00Z",
+              6,
+              false,
+              null
+            ]
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_DOES_NOT_START_WITH_ONE_OF",
+              "propertyName": "user.created",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "1.2.3",
+                  "enterprise"
+                ]
+              }
+            },
+            {
+              "operator": "PROP_IS_ONE_OF",
+              "propertyName": "",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "2.0.0",
+                  "42",
+                  "bob@corp.io"
+                ]
+              }
+            }
+          ],
+          "value": {
+            "type": "json",
+            "value": [
+              "2999-01-01T00:00:00Z",
+              4,
+              false,
+              null
+            ]
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "json",
+            "value": {
+              "a": 0,
+              "nested": {
+                "l": [
+                  "u1"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "json",
+          "value": 32
+        }
+      }
+    ]
+  }
+}

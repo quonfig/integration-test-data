@@ -1,0 +1,66 @@
+{
+  "id": "1318",
+  "projectId": "golden",
+  "key": "cfg.318",
+  "type": "config",
+  "valueType": "bool",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "Production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "weighted_values",
+            "value": {
+              "weightedValues": [
+                {
+                  "value": {
+                    "type": "bool",
+                    "value": false
+                  },
+                  "weight": 731
+                },
+                {
+                  "value": {
+                    "confidential": true,
+                    "type": "provided",
+                    "value": {
+                      "lookup": "GOLD_DOUBLE",
+                      "source": "ENV_VAR"
+                    }
+                  },
+                  "weight": 731
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "confidential": true,
+          "type": "provided",
+          "value": {
+            "lookup": "GOLD_DOUBLE",
+            "source": "OTHER"
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "id": "1042",
+  "projectId": "golden",
+  "key": "cfg.42",
+  "type": "log_level",
+  "valueType": "log_level",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "Production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "IS_PRESENT",
+              "propertyName": "user.email",
+              "valueToMatch": {
+                "type": "string",
+                "value": "u2"
+              }
+            }
+          ],
+          "value": {
+            "type": "log_level",
+            "value": "DEBUG"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "IN_SEG",
+              "propertyName": "key",
+              "valueToMatch": {
+                "type": "string",
+                "value": "seg.13"
+              }
+            },
+            {
+              "operator": "IN_SEG",
+              "propertyName": "device.os",
+              "valueToMatch": {
+                "type": "string",
+                "value": "2020-01-01T00:00:00Z"
+              }
+            },
+            {
+              "operator": "PROP_DOES_NOT_MATCH",
+              "propertyName": "user.plan",
+              "valueToMatch": {
+                "type": "string",
+                "value": ".*@example\\.com"
+              }
+            }
+          ],
+          "value": {
+            "type": "provided",
+            "value": {
+              "lookup": "GOLD_BAD_INT",
+              "source": "ENV_VAR"
+            }
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "IN_SEG",
+              "propertyName": "key",
+              "valueToMatch": {
+                "type": "string",
+                "value": "seg.3"
+              }
+            },
+            {
+              "operator": "PROP_DOES_NOT_CONTAIN_ONE_OF",
+              "propertyName": "device.os",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "enterprise",
+                  "u2"
+                ]
+              }
+            },
+            {
+              "operator": "PROP_IS_NOT_ONE_OF",
+              "propertyName": "user.created",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "ios",
+                  "android"
+                ]
+              }
+            }
+          ],
+          "value": {
+            "type": "weighted_values",
+            "value": {
+              "hashByPropertyName": "user.email",
+              "weightedValues": [
+                {
+                  "value": {
+                    "type": "mystery_type",
+                    "value": 3
+                  },
+                  "weight": 646
+                },
+                {
+                  "value": {
+                    "confidential": true,
+                    "type": "provided",
+                    "value": {
+                      "lookup": "GOLD_BAD_INT",
+                      "source": "ENV_VAR"
+                    }
+                  },
+                  "weight": 646
+                },
+                {
+                  "value": {
+                    "type": "provided",
+                    "value": {
+                      "lookup": "GOLD_STR",
+                      "source": "ENV_VAR"
+                    }
+                  },
+                  "weight": 646
+                }
+              ]
+            }
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "bool",
+            "value": true
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "IN_SEG",
+            "propertyName": "org.id"
+          },
+          {
+            "operator": "PROP_GREATER_THAN_OR_EQUAL",
+            "propertyName": "request.status",
+            "valueToMatch": {
+              "type": "int",
+              "value": "399"
+            }
+          }
+        ],
+        "value": {
+          "type": "string",
+          "value": "android"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_AFTER",
+            "propertyName": "user.created",
+            "valueToMatch": {
+              "type": "string",
+              "value": "free"
+            }
+          }
+        ],
+        "value": {
+          "type": "log_level",
+          "value": "INFO"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "provided",
+          "value": {
+            "lookup": "GOLD_DOUBLE",
+            "source": "ENV_VAR"
+          }
+        }
+      }
+    ]
+  }
+}

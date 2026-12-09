@@ -1,0 +1,28 @@
+{
+  "id": "1088",
+  "projectId": "golden",
+  "key": "cfg.88",
+  "type": "config",
+  "valueType": "bool",
+  "sendToClientSdk": true,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_SEMVER_LESS_THAN",
+            "propertyName": "user.id",
+            "valueToMatch": {
+              "type": "string",
+              "value": "2.0.0"
+            }
+          }
+        ],
+        "value": {
+          "type": "bool",
+          "value": true
+        }
+      }
+    ]
+  }
+}

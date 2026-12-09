@@ -1,0 +1,155 @@
+{
+  "id": "1257",
+  "projectId": "golden",
+  "key": "cfg.257",
+  "type": "config",
+  "valueType": "json",
+  "sendToClientSdk": true,
+  "environments": [
+    {
+      "id": "Production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE",
+              "propertyName": "request.method",
+              "valueToMatch": {
+                "type": "string",
+                "value": ""
+              }
+            }
+          ],
+          "value": {
+            "type": "weighted_values",
+            "value": {
+              "hashByPropertyName": "reforge.current-time",
+              "weightedValues": [
+                {
+                  "value": {
+                    "type": "string",
+                    "value": ""
+                  },
+                  "weight": 100000
+                }
+              ]
+            }
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_DOES_NOT_END_WITH_ONE_OF",
+              "propertyName": "user.plan",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "u3"
+                ]
+              }
+            }
+          ],
+          "value": {
+            "type": "json",
+            "value": 26
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_SEMVER_LESS_THAN",
+              "propertyName": "user.plan",
+              "valueToMatch": {
+                "type": "string",
+                "value": "1.10.0"
+              }
+            }
+          ],
+          "value": {
+            "type": "log_level",
+            "value": "ERROR"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_DOES_NOT_START_WITH_ONE_OF",
+              "propertyName": "user.created",
+              "valueToMatch": {
+                "type": "int",
+                "value": "629"
+              }
+            }
+          ],
+          "value": {
+            "type": "json",
+            "value": {
+              "a": 1,
+              "nested": {
+                "l": []
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE",
+            "propertyName": "org.key",
+            "valueToMatch": {
+              "type": "string",
+              "value": "bob@corp.io"
+            }
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "user.age",
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "json",
+                  "value": 76
+                },
+                "weight": 499
+              }
+            ]
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_AFTER",
+            "propertyName": "user.created",
+            "valueToMatch": {
+              "type": "string",
+              "value": "2020-01-01T00:00:00Z"
+            }
+          }
+        ],
+        "value": {
+          "type": "json",
+          "value": {}
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "duration",
+          "value": ""
+        }
+      }
+    ]
+  }
+}

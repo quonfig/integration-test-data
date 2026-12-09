@@ -1,0 +1,96 @@
+{
+  "id": "1319",
+  "projectId": "golden",
+  "key": "cfg.319",
+  "type": "log_level",
+  "valueType": "log_level",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "Production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "PROP_CONTAINS_ONE_OF",
+              "propertyName": "key",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": []
+              }
+            }
+          ],
+          "value": {
+            "type": "log_level",
+            "value": null
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_SEMVER_GREATER_THAN",
+              "propertyName": "user.created",
+              "valueToMatch": {
+                "type": "string",
+                "value": "1.2.3"
+              }
+            }
+          ],
+          "value": {
+            "type": "log_level",
+            "value": "TRACE"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_IS_ONE_OF",
+              "propertyName": "org.key",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "GET",
+                  "pro"
+                ]
+              }
+            },
+            {
+              "operator": "ALWAYS_TRUE",
+              "propertyName": "org.tier",
+              "valueToMatch": {
+                "type": "string",
+                "value": "1577836800000"
+              }
+            },
+            {
+              "operator": "PROP_IS_ONE_OF",
+              "propertyName": "plan",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": []
+              }
+            }
+          ],
+          "value": {
+            "type": "weighted_values",
+            "value": {
+              "hashByPropertyName": "user.created",
+              "weightedValues": [
+                {
+                  "value": {
+                    "type": "log_level",
+                    "value": "ERROR"
+                  },
+                  "weight": 760
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": []
+  }
+}

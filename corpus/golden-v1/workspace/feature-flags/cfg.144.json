@@ -1,0 +1,33 @@
+{
+  "id": "1144",
+  "projectId": "golden",
+  "key": "cfg.144",
+  "type": "feature_flag",
+  "valueType": "bool",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_GREATER_THAN_OR_EQUAL",
+            "propertyName": "reforge.current-time",
+            "valueToMatch": {
+              "type": "int",
+              "value": "500"
+            }
+          }
+        ],
+        "value": {
+          "type": "mystery_type",
+          "value": [
+            "GET",
+            0,
+            false,
+            null
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "id": "1273",
+  "projectId": "golden",
+  "key": "cfg.273",
+  "type": "config",
+  "valueType": "string",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "Staging",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "string",
+            "value": "2020-01-01T00:00:00Z"
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [],
+        "value": {
+          "type": "string",
+          "value": "1.2.3"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE",
+            "propertyName": "org.tier"
+          },
+          {
+            "operator": "PROP_SEMVER_GREATER_THAN",
+            "propertyName": ".id",
+            "valueToMatch": {
+              "type": "string",
+              "value": ""
+            }
+          },
+          {
+            "operator": "PROP_IS_ONE_OF",
+            "propertyName": "",
+            "valueToMatch": {
+              "type": "provided",
+              "value": {
+                "lookup": "GOLD_BAD_INT",
+                "source": "ENV_VAR"
+              }
+            }
+          }
+        ],
+        "value": {
+          "type": "bool",
+          "value": false
+        }
+      }
+    ]
+  }
+}

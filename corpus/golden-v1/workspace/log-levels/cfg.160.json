@@ -1,0 +1,78 @@
+{
+  "id": "1160",
+  "projectId": "golden",
+  "key": "cfg.160",
+  "type": "log_level",
+  "valueType": "log_level",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "Staging",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "IN_SEG",
+              "propertyName": "org.key",
+              "valueToMatch": {
+                "type": "string",
+                "value": "seg.22"
+              }
+            }
+          ],
+          "value": {
+            "type": "log_level",
+            "value": "INFO"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE",
+              "propertyName": "device.version",
+              "valueToMatch": {
+                "type": "string",
+                "value": "alice@example.com"
+              }
+            },
+            {
+              "operator": "PROP_GREATER_THAN_OR_EQUAL",
+              "valueToMatch": {
+                "type": "double",
+                "value": "17.75"
+              }
+            }
+          ],
+          "value": {
+            "confidential": true,
+            "type": "log_level",
+            "value": "TRACE"
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_DOES_NOT_START_WITH_ONE_OF",
+            "propertyName": "user.created",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "2020-01-01T00:00:00Z",
+                ""
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "double",
+          "value": "1e300"
+        }
+      }
+    ]
+  }
+}

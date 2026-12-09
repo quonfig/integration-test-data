@@ -1,0 +1,134 @@
+{
+  "id": "1305",
+  "projectId": "golden",
+  "key": "cfg.305",
+  "type": "config",
+  "valueType": "duration",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "Production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "duration",
+            "value": "P1D"
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_DOES_NOT_CONTAIN_ONE_OF",
+            "propertyName": "",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "1.2.3"
+              ]
+            }
+          },
+          {
+            "operator": "IN_SEG",
+            "propertyName": "key",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.14"
+            }
+          },
+          {
+            "operator": "PROP_IS_NOT_ONE_OF",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "ios",
+                "u2"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "duration",
+          "value": "garbage"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_CONTAINS_ONE_OF",
+            "propertyName": "request.method",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": []
+            }
+          },
+          {
+            "operator": "PROP_GREATER_THAN_OR_EQUAL",
+            "propertyName": "user.age",
+            "valueToMatch": {
+              "type": "duration",
+              "value": ""
+            }
+          }
+        ],
+        "value": {
+          "confidential": true,
+          "type": "double",
+          "value": "1e300"
+        }
+      },
+      {
+        "criteria": [],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "request.status",
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "duration",
+                  "value": null
+                },
+                "weight": 803
+              },
+              {
+                "value": {
+                  "type": "double",
+                  "value": "3.0"
+                },
+                "weight": 803
+              },
+              {
+                "value": {
+                  "type": "duration",
+                  "value": "PT5S"
+                },
+                "weight": 803
+              }
+            ]
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "int",
+          "value": "12"
+        }
+      }
+    ]
+  }
+}

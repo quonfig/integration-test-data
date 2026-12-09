@@ -1,0 +1,68 @@
+{
+  "id": "1288",
+  "projectId": "golden",
+  "key": "cfg.288",
+  "type": "log_level",
+  "valueType": "log_level",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_AFTER",
+            "valueToMatch": {
+              "type": "provided",
+              "value": {
+                "lookup": "GOLD_LIST",
+                "source": "ENV_VAR"
+              }
+            }
+          }
+        ],
+        "value": {
+          "type": "log_level",
+          "value": "INFO"
+        }
+      },
+      {
+        "criteria": [],
+        "value": {
+          "type": "log_level",
+          "value": "DEBUG"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_GREATER_THAN_OR_EQUAL",
+            "propertyName": "user.age",
+            "valueToMatch": {
+              "type": "double",
+              "value": "0.25"
+            }
+          }
+        ],
+        "value": {
+          "confidential": true,
+          "type": "provided",
+          "value": {
+            "lookup": "GOLD_BOOL",
+            "source": "ENV_VAR"
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "log_level",
+          "value": "ERROR"
+        }
+      }
+    ]
+  }
+}

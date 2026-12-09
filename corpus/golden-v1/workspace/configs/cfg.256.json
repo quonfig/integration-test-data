@@ -1,0 +1,56 @@
+{
+  "id": "1256",
+  "projectId": "golden",
+  "key": "cfg.256",
+  "type": "config",
+  "valueType": "log_level",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "Production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "PROP_SEMVER_LESS_THAN",
+              "propertyName": "request.status",
+              "valueToMatch": {
+                "type": "string",
+                "value": "1.10.0"
+              }
+            }
+          ],
+          "value": {
+            "decryptWith": "some.key",
+            "type": "log_level",
+            "value": "DEBUG"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_SEMVER_EQUAL",
+              "valueToMatch": {
+                "type": "provided",
+                "value": {
+                  "lookup": "GOLD_JSON",
+                  "source": "ENV_VAR"
+                }
+              }
+            }
+          ],
+          "value": {
+            "type": "provided",
+            "value": {
+              "lookup": "GOLD_DOUBLE",
+              "source": "ENV_VAR"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": []
+  }
+}

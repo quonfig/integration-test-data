@@ -1,0 +1,94 @@
+{
+  "id": "1211",
+  "projectId": "golden",
+  "key": "cfg.211",
+  "type": "config",
+  "valueType": "log_level",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_IS_ONE_OF",
+            "propertyName": "user.tags",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                ""
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "log_level",
+          "value": "INFO"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_CONTAINS_ONE_OF",
+            "propertyName": "",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "2020-01-01T00:00:00Z",
+                "u3",
+                "42"
+              ]
+            }
+          },
+          {
+            "operator": "ALWAYS_TRUE",
+            "propertyName": "user.created",
+            "valueToMatch": {
+              "type": "string",
+              "value": "u2"
+            }
+          }
+        ],
+        "value": {
+          "type": "log_level",
+          "value": "INFO"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "ghost.prop",
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "bool",
+                  "value": true
+                },
+                "weight": 44082
+              },
+              {
+                "value": {
+                  "type": "log_level",
+                  "value": "ERROR"
+                },
+                "weight": 0
+              },
+              {
+                "value": {
+                  "type": "log_level",
+                  "value": "INFO"
+                },
+                "weight": 55918
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

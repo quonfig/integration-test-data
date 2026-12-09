@@ -1,0 +1,6 @@
+{
+  "environments": [
+    "Production",
+    "Staging"
+  ]
+}

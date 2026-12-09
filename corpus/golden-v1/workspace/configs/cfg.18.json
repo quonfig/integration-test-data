@@ -1,0 +1,97 @@
+{
+  "id": "1018",
+  "projectId": "golden",
+  "key": "cfg.18",
+  "type": "config",
+  "valueType": "log_level",
+  "sendToClientSdk": true,
+  "environments": [
+    {
+      "id": "Production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "IS_PRESENT",
+              "propertyName": "user.id",
+              "valueToMatch": {
+                "type": "string",
+                "value": "42"
+              }
+            }
+          ],
+          "value": {
+            "confidential": true,
+            "type": "provided",
+            "value": {
+              "lookup": "GOLD_DOUBLE",
+              "source": "OTHER"
+            }
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_ENDS_WITH_ONE_OF",
+              "propertyName": "user.email",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "alice@example.com",
+                  "alice@example.com",
+                  "2.0.0-beta.1"
+                ]
+              }
+            },
+            {
+              "operator": "PROP_ENDS_WITH_ONE_OF",
+              "propertyName": "key",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "u3",
+                  "u3"
+                ]
+              }
+            }
+          ],
+          "value": {
+            "type": "log_level",
+            "value": "DEBUG"
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_GREATER_THAN_OR_EQUAL",
+            "propertyName": "user.age",
+            "valueToMatch": {
+              "type": "double",
+              "value": "84.5"
+            }
+          }
+        ],
+        "value": {
+          "type": "log_level",
+          "value": "ERROR"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "log_level",
+          "value": "ERROR"
+        }
+      }
+    ]
+  }
+}

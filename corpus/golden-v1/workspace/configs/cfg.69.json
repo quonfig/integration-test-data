@@ -1,0 +1,51 @@
+{
+  "id": "1069",
+  "projectId": "golden",
+  "key": "cfg.69",
+  "type": "config",
+  "valueType": "double",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "key",
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "provided",
+                  "value": {
+                    "lookup": "GOLD_DUR",
+                    "source": "ENV_VAR"
+                  }
+                },
+                "weight": 71626
+              },
+              {
+                "value": {
+                  "type": "double",
+                  "value": "57.0"
+                },
+                "weight": 28374
+              },
+              {
+                "value": {
+                  "type": "double",
+                  "value": "not-a-double"
+                },
+                "weight": 0
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "id": "1311",
+  "projectId": "golden",
+  "key": "cfg.311",
+  "type": "config",
+  "valueType": "string_list",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "NOT_SET",
+            "propertyName": "ghost.prop",
+            "valueToMatch": {
+              "type": "string",
+              "value": "OPTIONS"
+            }
+          },
+          {
+            "operator": "PROP_LESS_THAN",
+            "propertyName": "user.email",
+            "valueToMatch": {
+              "type": "double",
+              "value": "18.25"
+            }
+          }
+        ],
+        "value": {
+          "type": "string_list",
+          "value": []
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "IN_SEG",
+            "propertyName": "user.tags",
+            "valueToMatch": {
+              "type": "provided",
+              "value": {
+                "lookup": "GOLD_JSON",
+                "source": "ENV_VAR"
+              }
+            }
+          }
+        ],
+        "value": {
+          "type": "string_list",
+          "value": [
+            "2.0.0"
+          ]
+        }
+      }
+    ]
+  }
+}

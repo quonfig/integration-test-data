@@ -1,0 +1,137 @@
+{
+  "projectId": "golden",
+  "key": "cfg.258",
+  "type": "config",
+  "valueType": "log_level",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "Staging",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "PROP_LESS_THAN_OR_EQUAL",
+              "propertyName": "prefab.current-time",
+              "valueToMatch": {
+                "type": "int",
+                "value": "100"
+              }
+            },
+            {
+              "operator": "PROP_IS_ONE_OF",
+              "propertyName": "user.id",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "android",
+                  "OPTIONS",
+                  "1234567"
+                ]
+              }
+            },
+            {
+              "operator": "ALWAYS_TRUE",
+              "propertyName": "request.method",
+              "valueToMatch": {
+                "type": "string",
+                "value": "GET"
+              }
+            }
+          ],
+          "value": {
+            "type": "log_level",
+            "value": "WARN"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_AFTER",
+              "propertyName": "key",
+              "valueToMatch": {
+                "type": "string",
+                "value": "2020-01-01T00:00:00Z"
+              }
+            }
+          ],
+          "value": {
+            "type": "weighted_values",
+            "value": {
+              "hashByPropertyName": "plan",
+              "weightedValues": [
+                {
+                  "value": {
+                    "type": "log_level",
+                    "value": "DEBUG"
+                  },
+                  "weight": 41839
+                },
+                {
+                  "value": {
+                    "type": "log_level",
+                    "value": "FATAL"
+                  },
+                  "weight": 13517
+                },
+                {
+                  "value": {
+                    "type": "log_level",
+                    "value": "TRACE"
+                  },
+                  "weight": 44644
+                }
+              ]
+            }
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_LESS_THAN_OR_EQUAL",
+              "propertyName": "request.status",
+              "valueToMatch": {
+                "type": "double",
+                "value": "47.25"
+              }
+            }
+          ],
+          "value": {
+            "confidential": true,
+            "type": "log_level",
+            "value": "ERROR"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "IN_SEG",
+              "propertyName": "user.plan",
+              "valueToMatch": {
+                "type": "string",
+                "value": "seg.21"
+              }
+            }
+          ],
+          "value": {
+            "type": "weighted_values",
+            "value": {
+              "weightedValues": [
+                {
+                  "value": {
+                    "type": "mystery_type",
+                    "value": {}
+                  },
+                  "weight": 499
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": []
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "id": "1296",
+  "projectId": "golden",
+  "key": "cfg.296",
+  "type": "config",
+  "valueType": "duration",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_GREATER_THAN",
+            "propertyName": "user.age",
+            "valueToMatch": {
+              "type": "double",
+              "value": "25.25"
+            }
+          }
+        ],
+        "value": {
+          "type": "duration",
+          "value": "garbage"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "duration",
+          "value": ""
+        }
+      }
+    ]
+  }
+}

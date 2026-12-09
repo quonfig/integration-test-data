@@ -1,0 +1,106 @@
+{
+  "id": "1078",
+  "projectId": "golden",
+  "key": "cfg.78",
+  "type": "config",
+  "valueType": "duration",
+  "sendToClientSdk": true,
+  "environments": [
+    {
+      "id": "Staging",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "PROP_SEMVER_GREATER_THAN",
+              "propertyName": "device.version",
+              "valueToMatch": {
+                "type": "string",
+                "value": "2.0.0-beta.1"
+              }
+            }
+          ],
+          "value": {
+            "type": "log_level",
+            "value": "ERROR"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "decryptWith": "some.key",
+            "type": "duration",
+            "value": "PT5S"
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "IN_SEG",
+            "propertyName": "user.id",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.missing"
+            }
+          },
+          {
+            "operator": "PROP_IS_ONE_OF",
+            "propertyName": "user.id",
+            "valueToMatch": {
+              "type": "duration",
+              "value": "PT0.5S"
+            }
+          }
+        ],
+        "value": {
+          "type": "json",
+          "value": {}
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "IN_SEG",
+            "propertyName": "prefab.current-time",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.11"
+            }
+          },
+          {
+            "operator": "PROP_AFTER",
+            "propertyName": "user.created",
+            "valueToMatch": {
+              "type": "string",
+              "value": "2999-01-01T00:00:00Z"
+            }
+          }
+        ],
+        "value": {
+          "type": "string_list",
+          "value": []
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "duration",
+          "value": "PT5S"
+        }
+      }
+    ]
+  }
+}

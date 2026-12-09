@@ -1,0 +1,41 @@
+{
+  "id": "1246",
+  "projectId": "golden",
+  "key": "cfg.246",
+  "type": "config",
+  "valueType": "duration",
+  "sendToClientSdk": true,
+  "default": {
+    "rules": [
+      {
+        "criteria": [],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "device.version",
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "string",
+                  "value": "42"
+                },
+                "weight": 100000
+              }
+            ]
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "duration",
+          "value": "P1D"
+        }
+      }
+    ]
+  }
+}

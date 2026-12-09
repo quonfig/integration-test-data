@@ -1,0 +1,134 @@
+{
+  "id": "1048",
+  "projectId": "golden",
+  "key": "cfg.48",
+  "type": "config",
+  "valueType": "string_list",
+  "sendToClientSdk": true,
+  "environments": [
+    {
+      "id": "Production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "string_list",
+            "value": [
+              "2.0.0",
+              "2020-01-01T00:00:00Z",
+              "bob@corp.io"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE",
+            "propertyName": "request.method",
+            "valueToMatch": {
+              "confidential": true,
+              "type": "json",
+              "value": {
+                "a": 4,
+                "nested": {
+                  "l": [
+                    "ios",
+                    "ios",
+                    "alice@example.com"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "operator": "PROP_LESS_THAN",
+            "propertyName": "request.status",
+            "valueToMatch": {
+              "type": "int",
+              "value": "48"
+            }
+          }
+        ],
+        "value": {
+          "type": "log_level",
+          "value": "FATAL"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE",
+            "valueToMatch": {
+              "type": "string",
+              "value": "not-semver"
+            }
+          },
+          {
+            "operator": "IN_SEG",
+            "propertyName": "device.version",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.missing"
+            }
+          },
+          {
+            "operator": "PROP_SEMVER_LESS_THAN",
+            "propertyName": "device.version",
+            "valueToMatch": {
+              "type": "string",
+              "value": "2020-01-01T00:00:00Z"
+            }
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "double",
+                  "value": "3.0"
+                },
+                "weight": 5665
+              },
+              {
+                "value": {
+                  "type": "string_list",
+                  "value": [
+                    "pro",
+                    "",
+                    "alice@example.com"
+                  ]
+                },
+                "weight": 94335
+              }
+            ]
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "string_list",
+          "value": [
+            "enterprise",
+            "android"
+          ]
+        }
+      }
+    ]
+  }
+}

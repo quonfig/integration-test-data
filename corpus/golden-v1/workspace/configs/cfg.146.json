@@ -1,0 +1,127 @@
+{
+  "id": "1146",
+  "projectId": "golden",
+  "key": "cfg.146",
+  "type": "config",
+  "valueType": "string_list",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "Production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "IN_INT_RANGE",
+              "propertyName": "request.status",
+              "valueToMatch": {
+                "type": "int_range",
+                "value": {}
+              }
+            }
+          ],
+          "value": {
+            "type": "string_list",
+            "value": [
+              "not-semver",
+              "1.2.3",
+              "not-semver"
+            ]
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_GREATER_THAN_OR_EQUAL",
+              "propertyName": "request.status",
+              "valueToMatch": {
+                "type": "double",
+                "value": "133.5"
+              }
+            }
+          ],
+          "value": {
+            "type": "double",
+            "value": "3.0"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_DOES_NOT_CONTAIN_ONE_OF",
+              "propertyName": "user.",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "1577836800000",
+                  "1.2.3"
+                ]
+              }
+            },
+            {
+              "operator": "PROP_DOES_NOT_CONTAIN_ONE_OF",
+              "propertyName": "plan",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "not-semver",
+                  "true",
+                  "42"
+                ]
+              }
+            }
+          ],
+          "value": {
+            "type": "string_list",
+            "value": [
+              "free",
+              "42"
+            ]
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "weighted_values",
+            "value": {
+              "weightedValues": [
+                {
+                  "value": {
+                    "type": "string_list",
+                    "value": [
+                      "OPTIONS"
+                    ]
+                  },
+                  "weight": 115
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "string_list",
+          "value": [
+            "2.0.0",
+            "u3",
+            "not-semver"
+          ]
+        }
+      }
+    ]
+  }
+}

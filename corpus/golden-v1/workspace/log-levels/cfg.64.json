@@ -1,0 +1,119 @@
+{
+  "id": "1064",
+  "projectId": "golden",
+  "key": "cfg.64",
+  "type": "log_level",
+  "valueType": "log_level",
+  "sendToClientSdk": true,
+  "environments": [
+    {
+      "id": "Staging",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE",
+              "propertyName": "user.id",
+              "valueToMatch": {
+                "type": "string",
+                "value": "pro"
+              }
+            }
+          ],
+          "value": {
+            "type": "log_level",
+            "value": "WARN"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_SEMVER_GREATER_THAN",
+              "propertyName": "user.version",
+              "valueToMatch": {
+                "type": "string",
+                "value": "2.0.0-rc.1"
+              }
+            }
+          ],
+          "value": {
+            "type": "log_level",
+            "value": "WARN"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "log_level",
+            "value": "DEBUG"
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "IN_SEG",
+            "propertyName": "key"
+          }
+        ],
+        "value": {
+          "type": "log_level",
+          "value": "TRACE"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_DOES_NOT_CONTAIN_ONE_OF",
+            "propertyName": "request.status",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "free"
+              ]
+            }
+          },
+          {
+            "operator": "IN_SEG",
+            "propertyName": "request.status",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.13"
+            }
+          },
+          {
+            "operator": "PROP_BEFORE",
+            "propertyName": "user.created",
+            "valueToMatch": {
+              "type": "string",
+              "value": "42"
+            }
+          }
+        ],
+        "value": {
+          "type": "log_level",
+          "value": "FATAL"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "log_level",
+          "value": "INFO"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "id": "1044",
+  "projectId": "golden",
+  "key": "cfg.44",
+  "type": "config",
+  "valueType": "string",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "Staging",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "PROP_LESS_THAN",
+              "propertyName": "user.age",
+              "valueToMatch": {
+                "type": "int",
+                "value": "535"
+              }
+            },
+            {
+              "operator": "PROP_LESS_THAN",
+              "propertyName": "request.status",
+              "valueToMatch": {
+                "type": "int",
+                "value": "269"
+              }
+            }
+          ],
+          "value": {
+            "type": "weighted_values",
+            "value": {
+              "hashByPropertyName": "ghost.prop",
+              "weightedValues": [
+                {
+                  "value": {
+                    "type": "string",
+                    "value": "free"
+                  },
+                  "weight": 216
+                },
+                {
+                  "value": {
+                    "type": "string_list",
+                    "value": [
+                      "2999-01-01T00:00:00Z",
+                      "u2"
+                    ]
+                  },
+                  "weight": 216
+                },
+                {
+                  "value": {
+                    "type": "string",
+                    "value": "android"
+                  },
+                  "weight": 216
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_GREATER_THAN_OR_EQUAL",
+            "propertyName": "plan",
+            "valueToMatch": {
+              "type": "int",
+              "value": "404"
+            }
+          },
+          {
+            "operator": "PROP_SEMVER_GREATER_THAN",
+            "propertyName": ".id",
+            "valueToMatch": {
+              "type": "string",
+              "value": "1.10.0"
+            }
+          }
+        ],
+        "value": {
+          "confidential": true,
+          "type": "string",
+          "value": "1234567"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_LESS_THAN_OR_EQUAL",
+            "propertyName": "prefab.current-time",
+            "valueToMatch": {
+              "type": "int",
+              "value": "17"
+            }
+          }
+        ],
+        "value": {
+          "type": "string",
+          "value": "bob@corp.io"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "string",
+          "value": "OPTIONS"
+        }
+      }
+    ]
+  }
+}

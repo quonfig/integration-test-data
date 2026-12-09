@@ -1,0 +1,25 @@
+{
+  "projectId": "golden",
+  "key": "cfg.208",
+  "type": "config",
+  "valueType": "string_list",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "provided",
+          "value": {
+            "lookup": "GOLD_STR",
+            "source": "OTHER"
+          }
+        }
+      }
+    ]
+  }
+}

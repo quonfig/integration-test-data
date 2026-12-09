@@ -1,0 +1,69 @@
+{
+  "id": "1003",
+  "projectId": "golden",
+  "key": "cfg.3",
+  "type": "config",
+  "valueType": "int",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "Staging",
+      "rules": []
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "IN_SEG",
+            "propertyName": "user.email",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.15"
+            }
+          },
+          {
+            "operator": "PROP_GREATER_THAN_OR_EQUAL",
+            "propertyName": "user.a.b",
+            "valueToMatch": {
+              "type": "int",
+              "value": "18"
+            }
+          }
+        ],
+        "value": {
+          "type": "int",
+          "value": "12"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_DOES_NOT_END_WITH_ONE_OF",
+            "propertyName": "org.tier",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": []
+            }
+          }
+        ],
+        "value": {
+          "type": "int",
+          "value": "12"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "int",
+          "value": "-42"
+        }
+      }
+    ]
+  }
+}

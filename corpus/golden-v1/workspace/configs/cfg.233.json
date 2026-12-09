@@ -1,0 +1,42 @@
+{
+  "id": "1233",
+  "projectId": "golden",
+  "key": "cfg.233",
+  "type": "config",
+  "valueType": "string_list",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "NOT_IN_SEG",
+            "propertyName": "device.os",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.9"
+            }
+          }
+        ],
+        "value": {
+          "type": "string_list",
+          "value": [
+            "2999-01-01T00:00:00Z"
+          ]
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "decryptWith": "some.key",
+          "type": "string_list",
+          "value": []
+        }
+      }
+    ]
+  }
+}

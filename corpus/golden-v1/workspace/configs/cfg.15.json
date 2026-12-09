@@ -1,0 +1,133 @@
+{
+  "projectId": "golden",
+  "key": "cfg.15",
+  "type": "config",
+  "valueType": "json",
+  "sendToClientSdk": true,
+  "environments": [
+    {
+      "id": "Production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "PROP_IS_NOT_ONE_OF",
+              "propertyName": "user.tags",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": []
+              }
+            }
+          ],
+          "value": {
+            "decryptWith": "some.key",
+            "type": "json",
+            "value": {}
+          }
+        },
+        {
+          "criteria": [],
+          "value": {
+            "decryptWith": "some.key",
+            "type": "duration",
+            "value": "P1D"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_STARTS_WITH_ONE_OF",
+              "propertyName": "device.os",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": []
+              }
+            }
+          ],
+          "value": {
+            "type": "weighted_values",
+            "value": {
+              "weightedValues": [
+                {
+                  "value": {
+                    "confidential": true,
+                    "type": "provided",
+                    "value": {
+                      "lookup": "GOLD_MISSING",
+                      "source": "ENV_VAR"
+                    }
+                  },
+                  "weight": 45941
+                },
+                {
+                  "value": {
+                    "type": "json",
+                    "value": {
+                      "a": 1,
+                      "nested": {
+                        "l": [
+                          "enterprise"
+                        ]
+                      }
+                    }
+                  },
+                  "weight": 32159
+                },
+                {
+                  "value": {
+                    "type": "json",
+                    "value": 6
+                  },
+                  "weight": 21900
+                }
+              ]
+            }
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "json",
+            "value": 54
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "json",
+                  "value": {}
+                },
+                "weight": 32
+              },
+              {
+                "value": {
+                  "type": "string_list",
+                  "value": []
+                },
+                "weight": 32
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

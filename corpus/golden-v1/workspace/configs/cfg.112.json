@@ -1,0 +1,65 @@
+{
+  "id": "1112",
+  "projectId": "golden",
+  "key": "cfg.112",
+  "type": "config",
+  "valueType": "int",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "Production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "NOT_A_REAL_OPERATOR",
+              "propertyName": "user.tags",
+              "valueToMatch": {
+                "type": "string",
+                "value": "1.2.3"
+              }
+            },
+            {
+              "operator": "IN_SEG",
+              "propertyName": "reforge.current-time",
+              "valueToMatch": {
+                "type": "string",
+                "value": "seg.3"
+              }
+            }
+          ],
+          "value": {
+            "type": "int",
+            "value": "22"
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "user.version",
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "int",
+                  "value": "not-an-int"
+                },
+                "weight": 893
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "id": "1188",
+  "projectId": "golden",
+  "key": "cfg.188",
+  "type": "config",
+  "valueType": "json",
+  "sendToClientSdk": true,
+  "default": {
+    "rules": [
+      {
+        "criteria": [],
+        "value": {
+          "type": "json",
+          "value": {
+            "a": 0,
+            "nested": {
+              "l": []
+            }
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_BEFORE",
+            "propertyName": "prefab.current-time",
+            "valueToMatch": {
+              "type": "string",
+              "value": "2020-01-01T00:00:00Z"
+            }
+          }
+        ],
+        "value": {
+          "type": "int",
+          "value": "9007199254740993"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "string",
+          "value": "android"
+        }
+      }
+    ]
+  }
+}

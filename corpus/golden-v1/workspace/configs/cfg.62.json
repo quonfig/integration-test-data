@@ -1,0 +1,70 @@
+{
+  "id": "1062",
+  "projectId": "golden",
+  "key": "cfg.62",
+  "type": "config",
+  "valueType": "json",
+  "sendToClientSdk": true,
+  "environments": [
+    {
+      "id": "Production",
+      "rules": []
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE",
+            "propertyName": "user.email",
+            "valueToMatch": {
+              "type": "string",
+              "value": "OPTIONS"
+            }
+          }
+        ],
+        "value": {
+          "type": "json",
+          "value": {
+            "a": 3,
+            "nested": {
+              "l": [
+                "1.2.3",
+                "GET",
+                "bob@corp.io"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "IN_SEG",
+            "propertyName": "device.version",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.21"
+            }
+          }
+        ],
+        "value": {
+          "type": "json",
+          "value": {}
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "json",
+          "value": {}
+        }
+      }
+    ]
+  }
+}

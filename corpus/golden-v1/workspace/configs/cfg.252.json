@@ -1,0 +1,56 @@
+{
+  "id": "1252",
+  "projectId": "golden",
+  "key": "cfg.252",
+  "type": "config",
+  "valueType": "string_list",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "IN_INT_RANGE",
+            "propertyName": "user.age",
+            "valueToMatch": {
+              "type": "int_range",
+              "value": {
+                "end": 476,
+                "start": 3
+              }
+            }
+          },
+          {
+            "operator": "PROP_IS_ONE_OF",
+            "propertyName": "user.id",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "2999-01-01T00:00:00Z",
+                "enterprise"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "string_list",
+          "value": []
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "string_list",
+          "value": [
+            "1577836800000",
+            "android"
+          ]
+        }
+      }
+    ]
+  }
+}

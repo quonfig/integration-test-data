@@ -1,0 +1,40 @@
+{
+  "id": "1041",
+  "projectId": "golden",
+  "key": "cfg.41",
+  "type": "config",
+  "valueType": "int",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "Production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "weighted_values",
+            "value": {
+              "hashByPropertyName": "user.age",
+              "weightedValues": [
+                {
+                  "value": {
+                    "type": "string",
+                    "value": "2.0.0"
+                  },
+                  "weight": 100000
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": []
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "id": "1122",
+  "projectId": "golden",
+  "key": "cfg.122",
+  "type": "config",
+  "valueType": "duration",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_GREATER_THAN_OR_EQUAL",
+            "propertyName": "request.status",
+            "valueToMatch": {
+              "type": "double",
+              "value": "17.75"
+            }
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "ghost.prop",
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "provided",
+                  "value": {
+                    "lookup": "GOLD_BAD_INT",
+                    "source": "ENV_VAR"
+                  }
+                },
+                "weight": 745
+              },
+              {
+                "value": {
+                  "type": "duration",
+                  "value": "PT0.5S"
+                },
+                "weight": 745
+              },
+              {
+                "value": {
+                  "type": "mystery_type",
+                  "value": 19
+                },
+                "weight": 745
+              }
+            ]
+          }
+        }
+      },
+      {
+        "criteria": [],
+        "value": {
+          "decryptWith": "some.key",
+          "type": "duration",
+          "value": "garbage"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_BEFORE",
+            "propertyName": "user.created",
+            "valueToMatch": {
+              "type": "int",
+              "value": "1577836800000"
+            }
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "weightedValues": [
+              {
+                "value": {
+                  "confidential": true,
+                  "type": "provided",
+                  "value": {
+                    "lookup": "GOLD_MISSING",
+                    "source": "ENV_VAR"
+                  }
+                },
+                "weight": 303
+              }
+            ]
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_DOES_NOT_CONTAIN_ONE_OF",
+            "propertyName": "request.method",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "alice@example.com"
+              ]
+            }
+          },
+          {
+            "operator": "PROP_STARTS_WITH_ONE_OF",
+            "propertyName": "device.os",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "android",
+                "2.0.0"
+              ]
+            }
+          },
+          {
+            "operator": "NOT_A_REAL_OPERATOR",
+            "propertyName": "user.created",
+            "valueToMatch": {
+              "type": "string",
+              "value": "android"
+            }
+          }
+        ],
+        "value": {
+          "type": "duration",
+          "value": "PT5S"
+        }
+      }
+    ]
+  }
+}

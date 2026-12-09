@@ -1,0 +1,86 @@
+{
+  "id": "1230",
+  "projectId": "golden",
+  "key": "cfg.230",
+  "type": "log_level",
+  "valueType": "log_level",
+  "sendToClientSdk": true,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_IS_NOT_ONE_OF",
+            "propertyName": "user.tags",
+            "valueToMatch": {
+              "type": "double",
+              "value": "not-a-double"
+            }
+          },
+          {
+            "operator": "PROP_SEMVER_LESS_THAN",
+            "propertyName": "device.version",
+            "valueToMatch": {
+              "type": "string",
+              "value": "1577836800000"
+            }
+          },
+          {
+            "operator": "PROP_IS_ONE_OF",
+            "propertyName": "user.tags",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "1577836800000",
+                "",
+                "42"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "user.email",
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "log_level",
+                  "value": "FATAL"
+                },
+                "weight": 10132
+              },
+              {
+                "value": {
+                  "type": "duration",
+                  "value": "PT0.5S"
+                },
+                "weight": 89868
+              }
+            ]
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_DOES_NOT_END_WITH_ONE_OF",
+            "propertyName": "key",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "enterprise",
+                "1234567",
+                "2020-01-01T00:00:00Z"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "log_level",
+          "value": "FATAL"
+        }
+      }
+    ]
+  }
+}

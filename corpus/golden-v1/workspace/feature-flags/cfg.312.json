@@ -1,0 +1,92 @@
+{
+  "id": "1312",
+  "projectId": "golden",
+  "key": "cfg.312",
+  "type": "feature_flag",
+  "valueType": "double",
+  "sendToClientSdk": true,
+  "environments": [
+    {
+      "id": "Staging",
+      "rules": [
+        {
+          "criteria": [],
+          "value": {
+            "type": "double",
+            "value": "7.375"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_MATCHES",
+              "propertyName": "user.id",
+              "valueToMatch": {
+                "type": "string",
+                "value": ".*@example\\.com"
+              }
+            },
+            {
+              "operator": "IN_SEG",
+              "propertyName": "org.id",
+              "valueToMatch": {
+                "type": "string",
+                "value": "seg.17"
+              }
+            },
+            {
+              "operator": "IN_SEG",
+              "propertyName": "user.created"
+            }
+          ],
+          "value": {
+            "type": "double",
+            "value": null
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "HIERARCHICAL_MATCH",
+              "propertyName": "org.tier",
+              "valueToMatch": {
+                "type": "string",
+                "value": "1234567"
+              }
+            },
+            {
+              "operator": "PROP_DOES_NOT_MATCH",
+              "propertyName": "user.email",
+              "valueToMatch": {
+                "type": "string",
+                "value": "^u\\d$"
+              }
+            },
+            {
+              "operator": "PROP_IS_ONE_OF",
+              "propertyName": "user.id"
+            }
+          ],
+          "value": {
+            "type": "double",
+            "value": "1e300"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "double",
+            "value": null
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": []
+  }
+}

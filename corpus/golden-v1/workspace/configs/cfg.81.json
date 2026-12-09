@@ -1,0 +1,62 @@
+{
+  "id": "1081",
+  "projectId": "golden",
+  "key": "cfg.81",
+  "type": "config",
+  "valueType": "log_level",
+  "sendToClientSdk": true,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_GREATER_THAN",
+            "propertyName": "request.status",
+            "valueToMatch": {
+              "type": "int",
+              "value": "339"
+            }
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "reforge.current-time",
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "log_level",
+                  "value": "ERROR"
+                },
+                "weight": 459
+              },
+              {
+                "value": {
+                  "type": "log_level",
+                  "value": "ERROR"
+                },
+                "weight": 459
+              }
+            ]
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "json",
+          "value": {
+            "a": 3,
+            "nested": {
+              "l": []
+            }
+          }
+        }
+      }
+    ]
+  }
+}

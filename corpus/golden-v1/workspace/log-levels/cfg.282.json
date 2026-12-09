@@ -1,0 +1,134 @@
+{
+  "id": "1282",
+  "projectId": "golden",
+  "key": "cfg.282",
+  "type": "log_level",
+  "valueType": "log_level",
+  "sendToClientSdk": true,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_SEMVER_GREATER_THAN",
+            "propertyName": "device.version",
+            "valueToMatch": {
+              "type": "string",
+              "value": "1.10.0"
+            }
+          },
+          {
+            "operator": "PROP_SEMVER_LESS_THAN",
+            "propertyName": "user.version",
+            "valueToMatch": {
+              "type": "string",
+              "value": "OPTIONS"
+            }
+          },
+          {
+            "operator": "PROP_IS_ONE_OF",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "2020-01-01T00:00:00Z",
+                "",
+                "alice@example.com"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "log_level",
+          "value": "ERROR"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE",
+            "propertyName": "user.version",
+            "valueToMatch": {
+              "type": "string",
+              "value": "free"
+            }
+          },
+          {
+            "operator": "IN_SEG",
+            "propertyName": "quonfig.current-time",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.20"
+            }
+          }
+        ],
+        "value": {
+          "type": "log_level",
+          "value": "TRACE"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_AFTER",
+            "propertyName": "user.created",
+            "valueToMatch": {
+              "type": "string",
+              "value": "2020-01-01T00:00:00Z"
+            }
+          },
+          {
+            "operator": "PROP_MATCHES",
+            "propertyName": "user.id",
+            "valueToMatch": {
+              "type": "string",
+              "value": ".*@example\\.com"
+            }
+          }
+        ],
+        "value": {
+          "type": "log_level",
+          "value": "TRACE"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_BEFORE",
+            "propertyName": "org.key",
+            "valueToMatch": {
+              "type": "string",
+              "value": "2999-01-01T00:00:00Z"
+            }
+          },
+          {
+            "operator": "PROP_IS_NOT_ONE_OF",
+            "propertyName": "user.created",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "ios",
+                "GET",
+                "GET"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "org.tier",
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "log_level",
+                  "value": "DEBUG"
+                },
+                "weight": 299
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "id": "1154",
+  "projectId": "golden",
+  "key": "cfg.154",
+  "type": "log_level",
+  "valueType": "log_level",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "Production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "PROP_IS_ONE_OF",
+              "propertyName": "key",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "enterprise",
+                  "42"
+                ]
+              }
+            },
+            {
+              "operator": "IN_SEG",
+              "propertyName": ".id",
+              "valueToMatch": {
+                "type": "string",
+                "value": "seg.12"
+              }
+            }
+          ],
+          "value": {
+            "type": "log_level",
+            "value": "INFO"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "NOT_SET",
+              "propertyName": "key",
+              "valueToMatch": {
+                "type": "string",
+                "value": "pro"
+              }
+            }
+          ],
+          "value": {
+            "type": "log_level",
+            "value": "WARN"
+          }
+        },
+        {
+          "criteria": [],
+          "value": {
+            "type": "duration",
+            "value": ""
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "log_level",
+            "value": "DEBUG"
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "log_level",
+          "value": "DEBUG"
+        }
+      }
+    ]
+  }
+}

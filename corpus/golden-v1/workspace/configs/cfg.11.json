@@ -1,0 +1,17 @@
+{
+  "id": "1011",
+  "projectId": "golden",
+  "key": "cfg.11",
+  "type": "config",
+  "valueType": "bool",
+  "sendToClientSdk": true,
+  "environments": [
+    {
+      "id": "Production",
+      "rules": []
+    }
+  ],
+  "default": {
+    "rules": []
+  }
+}

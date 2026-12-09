@@ -1,0 +1,71 @@
+{
+  "id": "1131",
+  "projectId": "golden",
+  "key": "cfg.131",
+  "type": "config",
+  "valueType": "string",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "Production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "PROP_GREATER_THAN_OR_EQUAL",
+              "propertyName": "user.",
+              "valueToMatch": {
+                "type": "double",
+                "value": "88.5"
+              }
+            }
+          ],
+          "value": {
+            "type": "string",
+            "value": "free"
+          }
+        },
+        {
+          "criteria": [],
+          "value": {
+            "type": "weighted_values",
+            "value": {
+              "hashByPropertyName": "plan",
+              "weightedValues": [
+                {
+                  "value": {
+                    "type": "string",
+                    "value": "2.0.0-beta.1"
+                  },
+                  "weight": 412
+                },
+                {
+                  "value": {
+                    "type": "string",
+                    "value": "android"
+                  },
+                  "weight": 412
+                }
+              ]
+            }
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "confidential": true,
+            "type": "string",
+            "value": "android"
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": []
+  }
+}

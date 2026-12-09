@@ -1,0 +1,31 @@
+{
+  "id": "1159",
+  "projectId": "golden",
+  "key": "cfg.159",
+  "type": "config",
+  "valueType": "duration",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [],
+        "value": {
+          "decryptWith": "some.key",
+          "type": "duration",
+          "value": "PT0.5S"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "duration",
+          "value": ""
+        }
+      }
+    ]
+  }
+}

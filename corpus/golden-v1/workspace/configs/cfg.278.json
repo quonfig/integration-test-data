@@ -1,0 +1,88 @@
+{
+  "id": "1278",
+  "projectId": "golden",
+  "key": "cfg.278",
+  "type": "config",
+  "valueType": "log_level",
+  "sendToClientSdk": true,
+  "environments": [
+    {
+      "id": "Production",
+      "rules": []
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_GREATER_THAN_OR_EQUAL",
+            "propertyName": "user.email",
+            "valueToMatch": {
+              "type": "double",
+              "value": "17.75"
+            }
+          },
+          {
+            "operator": "PROP_IS_NOT_ONE_OF",
+            "propertyName": "key",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "2999-01-01T00:00:00Z",
+                "1.2.3"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "mystery_type",
+          "value": [
+            "u2",
+            2,
+            false,
+            null
+          ]
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "IN_SEG",
+            "propertyName": "user.a.b",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.22"
+            }
+          }
+        ],
+        "value": {
+          "type": "log_level",
+          "value": "ERROR"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "user.email",
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "log_level",
+                  "value": "FATAL"
+                },
+                "weight": 100000
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

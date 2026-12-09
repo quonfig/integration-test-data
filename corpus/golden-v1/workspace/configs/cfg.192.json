@@ -1,0 +1,49 @@
+{
+  "id": "1192",
+  "projectId": "golden",
+  "key": "cfg.192",
+  "type": "config",
+  "valueType": "bool",
+  "sendToClientSdk": true,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": ".id",
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "bool",
+                  "value": null
+                },
+                "weight": 741
+              },
+              {
+                "value": {
+                  "type": "bool",
+                  "value": false
+                },
+                "weight": 741
+              },
+              {
+                "value": {
+                  "confidential": true,
+                  "type": "bool",
+                  "value": true
+                },
+                "weight": 741
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

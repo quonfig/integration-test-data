@@ -1,0 +1,74 @@
+{
+  "id": "1298",
+  "projectId": "golden",
+  "key": "cfg.298",
+  "type": "log_level",
+  "valueType": "log_level",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE",
+            "propertyName": "prefab.current-time",
+            "valueToMatch": {
+              "type": "string",
+              "value": "2.0.0-beta.1"
+            }
+          }
+        ],
+        "value": {
+          "type": "log_level",
+          "value": "FATAL"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_STARTS_WITH_ONE_OF",
+            "propertyName": "device.os",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "u2"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "log_level",
+          "value": "DEBUG"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_BEFORE",
+            "propertyName": "user.created"
+          }
+        ],
+        "value": {
+          "type": "log_level",
+          "value": "WARN"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "NOT_A_REAL_OPERATOR",
+            "propertyName": "org.tier",
+            "valueToMatch": {
+              "type": "string",
+              "value": "enterprise"
+            }
+          }
+        ],
+        "value": {
+          "type": "log_level",
+          "value": "DEBUG"
+        }
+      }
+    ]
+  }
+}

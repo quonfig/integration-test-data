@@ -1,0 +1,129 @@
+{
+  "id": "1218",
+  "projectId": "golden",
+  "key": "cfg.218",
+  "type": "config",
+  "valueType": "duration",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "Production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "PROP_GREATER_THAN_OR_EQUAL",
+              "propertyName": "request.status",
+              "valueToMatch": {
+                "type": "double",
+                "value": "42.0"
+              }
+            },
+            {
+              "operator": "ALWAYS_TRUE",
+              "propertyName": "user.",
+              "valueToMatch": {
+                "type": "string",
+                "value": "alice@example.com"
+              }
+            }
+          ],
+          "value": {
+            "type": "duration",
+            "value": "PT5S"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_ENDS_WITH_ONE_OF",
+              "propertyName": "user.created",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "2020-01-01T00:00:00Z"
+                ]
+              }
+            }
+          ],
+          "value": {
+            "type": "duration",
+            "value": "PT0.5S"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_DOES_NOT_END_WITH_ONE_OF",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": []
+              }
+            }
+          ],
+          "value": {
+            "type": "duration",
+            "value": "PT5S"
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_SEMVER_LESS_THAN",
+            "propertyName": ""
+          }
+        ],
+        "value": {
+          "type": "duration",
+          "value": "P1D"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "IS_PRESENT",
+            "propertyName": "user.version"
+          }
+        ],
+        "value": {
+          "type": "duration",
+          "value": "P1D"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_IS_ONE_OF",
+            "propertyName": "device.version",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "2020-01-01T00:00:00Z"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "duration",
+          "value": "PT5S"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "duration",
+          "value": "PT5S"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "id": "1314",
+  "projectId": "golden",
+  "key": "cfg.314",
+  "type": "config",
+  "valueType": "duration",
+  "sendToClientSdk": true,
+  "environments": [
+    {
+      "id": "Production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "PROP_SEMVER_EQUAL",
+              "propertyName": "",
+              "valueToMatch": {
+                "type": "string",
+                "value": "2.0.0"
+              }
+            },
+            {
+              "operator": "IN_SEG",
+              "propertyName": "device.os",
+              "valueToMatch": {
+                "type": "string",
+                "value": "seg.13"
+              }
+            },
+            {
+              "operator": "HIERARCHICAL_MATCH",
+              "propertyName": "user.id",
+              "valueToMatch": {
+                "type": "string",
+                "value": "ios"
+              }
+            }
+          ],
+          "value": {
+            "type": "weighted_values",
+            "value": {
+              "weightedValues": [
+                {
+                  "value": {
+                    "confidential": true,
+                    "type": "provided",
+                    "value": {
+                      "lookup": "GOLD_JSON",
+                      "source": "ENV_VAR"
+                    }
+                  },
+                  "weight": 86867
+                },
+                {
+                  "value": {
+                    "type": "duration",
+                    "value": "PT5S"
+                  },
+                  "weight": 13133
+                }
+              ]
+            }
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE",
+              "propertyName": "user.version",
+              "valueToMatch": {
+                "type": "string",
+                "value": "bob@corp.io"
+              }
+            },
+            {
+              "operator": "PROP_MATCHES",
+              "valueToMatch": {
+                "type": "string",
+                "value": "("
+              }
+            }
+          ],
+          "value": {
+            "type": "string",
+            "value": "1577836800000"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_STARTS_WITH_ONE_OF",
+              "propertyName": "user.email",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "1577836800000",
+                  "2999-01-01T00:00:00Z",
+                  "enterprise"
+                ]
+              }
+            }
+          ],
+          "value": {
+            "type": "duration",
+            "value": "PT5S"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "double",
+            "value": "3.0"
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE",
+            "propertyName": "reforge.current-time",
+            "valueToMatch": {
+              "type": "string",
+              "value": "pro"
+            }
+          }
+        ],
+        "value": {
+          "type": "duration",
+          "value": ""
+        }
+      },
+      {
+        "criteria": [],
+        "value": {
+          "decryptWith": "some.key",
+          "type": "duration",
+          "value": "PT0.5S"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "duration",
+          "value": "PT5S"
+        }
+      }
+    ]
+  }
+}

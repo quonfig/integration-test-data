@@ -1,0 +1,55 @@
+{
+  "id": "1269",
+  "projectId": "golden",
+  "key": "cfg.269",
+  "type": "config",
+  "valueType": "int",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "Production",
+      "rules": []
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "request.method",
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "int",
+                  "value": "not-an-int"
+                },
+                "weight": 225
+              },
+              {
+                "value": {
+                  "type": "int",
+                  "value": "not-an-int"
+                },
+                "weight": 225
+              },
+              {
+                "value": {
+                  "confidential": true,
+                  "type": "int",
+                  "value": "9007199254740993"
+                },
+                "weight": 225
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

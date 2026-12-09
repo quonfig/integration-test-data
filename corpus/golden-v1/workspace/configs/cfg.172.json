@@ -1,0 +1,55 @@
+{
+  "id": "1172",
+  "projectId": "golden",
+  "key": "cfg.172",
+  "type": "config",
+  "valueType": "bool",
+  "sendToClientSdk": true,
+  "environments": [
+    {
+      "id": "Staging",
+      "rules": [
+        {
+          "criteria": [],
+          "value": {
+            "type": "string_list",
+            "value": [
+              "enterprise",
+              "1234567",
+              "1234567"
+            ]
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "provided",
+            "value": {
+              "lookup": "GOLD_MISSING",
+              "source": "ENV_VAR"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "bool",
+          "value": false
+        }
+      }
+    ]
+  }
+}

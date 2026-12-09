@@ -1,0 +1,89 @@
+{
+  "id": "1034",
+  "projectId": "golden",
+  "key": "cfg.34",
+  "type": "config",
+  "valueType": "string",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "IN_SEG",
+            "propertyName": "org.tier",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.4"
+            }
+          }
+        ],
+        "value": {
+          "decryptWith": "some.key",
+          "type": "string",
+          "value": "android"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_IS_ONE_OF",
+            "propertyName": ".id",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "pro",
+                "pro",
+                ""
+              ]
+            }
+          },
+          {
+            "operator": "PROP_DOES_NOT_START_WITH_ONE_OF",
+            "propertyName": "device.os",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": []
+            }
+          }
+        ],
+        "value": {
+          "type": "double",
+          "value": "not-a-double"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_IS_ONE_OF",
+            "propertyName": "plan",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": []
+            }
+          },
+          {
+            "operator": "PROP_LESS_THAN",
+            "propertyName": "user.age",
+            "valueToMatch": {
+              "type": "int",
+              "value": "500"
+            }
+          },
+          {
+            "operator": "PROP_SEMVER_LESS_THAN",
+            "propertyName": "user.created",
+            "valueToMatch": {
+              "type": "string",
+              "value": "bob@corp.io"
+            }
+          }
+        ],
+        "value": {
+          "type": "string",
+          "value": "pro"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "id": "1028",
+  "projectId": "golden",
+  "key": "cfg.28",
+  "type": "config",
+  "valueType": "log_level",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "Production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "IN_SEG",
+              "propertyName": "ghost.prop",
+              "valueToMatch": {
+                "type": "string",
+                "value": "seg.6"
+              }
+            }
+          ],
+          "value": {
+            "type": "log_level",
+            "value": "DEBUG"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_CONTAINS_ONE_OF",
+              "propertyName": "key",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "pro",
+                  "u3"
+                ]
+              }
+            }
+          ],
+          "value": {
+            "type": "log_level",
+            "value": "INFO"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_DOES_NOT_START_WITH_ONE_OF",
+              "propertyName": "key",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": []
+              }
+            }
+          ],
+          "value": {
+            "type": "log_level",
+            "value": "FATAL"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "log_level",
+            "value": "WARN"
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": []
+  }
+}

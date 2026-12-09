@@ -1,0 +1,95 @@
+{
+  "id": "1245",
+  "projectId": "golden",
+  "key": "cfg.245",
+  "type": "config",
+  "valueType": "bool",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "Production",
+      "rules": []
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_IS_ONE_OF",
+            "propertyName": "user.tags",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "42",
+                "2.0.0-beta.1",
+                "42"
+              ]
+            }
+          },
+          {
+            "operator": "PROP_DOES_NOT_CONTAIN_ONE_OF",
+            "propertyName": "user.a.b",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": []
+            }
+          }
+        ],
+        "value": {
+          "type": "bool",
+          "value": true
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "NOT_A_REAL_OPERATOR",
+            "propertyName": "org.tier",
+            "valueToMatch": {
+              "type": "string",
+              "value": "2999-01-01T00:00:00Z"
+            }
+          }
+        ],
+        "value": {
+          "type": "bool",
+          "value": true
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_IS_ONE_OF",
+            "propertyName": "user.tags",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "1577836800000",
+                "u3"
+              ]
+            }
+          },
+          {
+            "operator": "IN_INT_RANGE"
+          }
+        ],
+        "value": {
+          "type": "int",
+          "value": "-21"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "bool",
+          "value": false
+        }
+      }
+    ]
+  }
+}

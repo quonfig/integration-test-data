@@ -1,0 +1,111 @@
+{
+  "id": "1279",
+  "projectId": "golden",
+  "key": "cfg.279",
+  "type": "config",
+  "valueType": "string",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "Production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "PROP_IS_ONE_OF",
+              "propertyName": "user.tags",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "",
+                  "42",
+                  "42"
+                ]
+              }
+            },
+            {
+              "operator": "PROP_MATCHES",
+              "propertyName": "user.plan",
+              "valueToMatch": {
+                "type": "provided",
+                "value": {
+                  "lookup": "GOLD_MISSING",
+                  "source": "ENV_VAR"
+                }
+              }
+            }
+          ],
+          "value": {
+            "type": "string",
+            "value": "1234567"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "string",
+            "value": "2020-01-01T00:00:00Z"
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_GREATER_THAN_OR_EQUAL",
+            "propertyName": "plan",
+            "valueToMatch": {
+              "type": "int",
+              "value": "400"
+            }
+          }
+        ],
+        "value": {
+          "type": "string",
+          "value": "alice@example.com"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_GREATER_THAN_OR_EQUAL",
+            "propertyName": "plan",
+            "valueToMatch": {
+              "type": "double",
+              "value": "121.5"
+            }
+          }
+        ],
+        "value": {
+          "type": "string",
+          "value": "android"
+        }
+      },
+      {
+        "criteria": [],
+        "value": {
+          "type": "string_list",
+          "value": [
+            "ios",
+            "android",
+            ""
+          ]
+        }
+      },
+      {
+        "criteria": [],
+        "value": {
+          "type": "string",
+          "value": "OPTIONS"
+        }
+      }
+    ]
+  }
+}

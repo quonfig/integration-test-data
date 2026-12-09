@@ -1,0 +1,102 @@
+{
+  "id": "1241",
+  "projectId": "golden",
+  "key": "cfg.241",
+  "type": "feature_flag",
+  "valueType": "log_level",
+  "sendToClientSdk": true,
+  "environments": [
+    {
+      "id": "Staging",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "PROP_IS_ONE_OF",
+              "propertyName": "request.method",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "2020-01-01T00:00:00Z"
+                ]
+              }
+            },
+            {
+              "operator": "PROP_CONTAINS_ONE_OF",
+              "propertyName": "request.method",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "1577836800000",
+                  "true",
+                  "u1"
+                ]
+              }
+            }
+          ],
+          "value": {
+            "type": "log_level",
+            "value": "ERROR"
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "NOT_A_REAL_OPERATOR",
+            "propertyName": "user.",
+            "valueToMatch": {
+              "type": "int",
+              "value": "not-an-int"
+            }
+          }
+        ],
+        "value": {
+          "decryptWith": "some.key",
+          "type": "log_level",
+          "value": "INFO"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "org.key",
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "log_level",
+                  "value": "FATAL"
+                },
+                "weight": 628
+              },
+              {
+                "value": {
+                  "type": "log_level",
+                  "value": "TRACE"
+                },
+                "weight": 628
+              },
+              {
+                "value": {
+                  "type": "log_level",
+                  "value": "FATAL"
+                },
+                "weight": 628
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

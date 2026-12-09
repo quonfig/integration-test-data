@@ -1,0 +1,81 @@
+{
+  "id": "1176",
+  "projectId": "golden",
+  "key": "cfg.176",
+  "type": "config",
+  "valueType": "bool",
+  "sendToClientSdk": true,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "IN_SEG",
+            "propertyName": "user."
+          },
+          {
+            "operator": "PROP_AFTER",
+            "valueToMatch": {
+              "type": "string",
+              "value": "2999-01-01T00:00:00Z"
+            }
+          }
+        ],
+        "value": {
+          "type": "string_list",
+          "value": [
+            "android"
+          ]
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_IS_ONE_OF",
+            "propertyName": "user.tags",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "2.0.0-beta.1",
+                "1.2.3"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "bool",
+          "value": false
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_CONTAINS_ONE_OF",
+            "propertyName": "user.age",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "true"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "bool",
+          "value": false
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "bool",
+          "value": false
+        }
+      }
+    ]
+  }
+}

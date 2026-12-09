@@ -1,0 +1,117 @@
+{
+  "id": "1009",
+  "projectId": "golden",
+  "key": "cfg.9",
+  "type": "config",
+  "valueType": "bool",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "Staging",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "PROP_BEFORE",
+              "propertyName": "user.created",
+              "valueToMatch": {
+                "type": "string",
+                "value": "OPTIONS"
+              }
+            }
+          ],
+          "value": {
+            "type": "bool",
+            "value": false
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_STARTS_WITH_ONE_OF",
+              "propertyName": "user.a.b",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "1.2.3",
+                  "free",
+                  "true"
+                ]
+              }
+            },
+            {
+              "operator": "PROP_SEMVER_LESS_THAN",
+              "propertyName": "device.version",
+              "valueToMatch": {
+                "type": "string",
+                "value": "2.0.0-rc.1"
+              }
+            }
+          ],
+          "value": {
+            "type": "weighted_values",
+            "value": {
+              "weightedValues": [
+                {
+                  "value": {
+                    "type": "bool",
+                    "value": false
+                  },
+                  "weight": 0
+                },
+                {
+                  "value": {
+                    "type": "bool",
+                    "value": true
+                  },
+                  "weight": 19579
+                },
+                {
+                  "value": {
+                    "type": "int",
+                    "value": "107"
+                  },
+                  "weight": 80421
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_IS_ONE_OF",
+            "propertyName": "org.key",
+            "valueToMatch": {
+              "type": "provided",
+              "value": {
+                "lookup": "GOLD_BAD_INT",
+                "source": "ENV_VAR"
+              }
+            }
+          }
+        ],
+        "value": {
+          "type": "bool",
+          "value": false
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "bool",
+          "value": false
+        }
+      }
+    ]
+  }
+}

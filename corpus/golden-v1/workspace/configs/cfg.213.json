@@ -1,0 +1,57 @@
+{
+  "id": "1213",
+  "projectId": "golden",
+  "key": "cfg.213",
+  "type": "config",
+  "valueType": "bool",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [],
+        "value": {
+          "type": "provided",
+          "value": {
+            "lookup": "GOLD_DOUBLE",
+            "source": "ENV_VAR"
+          }
+        }
+      },
+      {
+        "criteria": [],
+        "value": {
+          "confidential": true,
+          "type": "provided",
+          "value": {
+            "lookup": "GOLD_MISSING",
+            "source": "ENV_VAR"
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "NOT_IN_SEG",
+            "propertyName": ".id",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.18"
+            }
+          },
+          {
+            "operator": "PROP_LESS_THAN",
+            "propertyName": "request.status",
+            "valueToMatch": {
+              "type": "int",
+              "value": "399"
+            }
+          }
+        ],
+        "value": {
+          "type": "bool",
+          "value": true
+        }
+      }
+    ]
+  }
+}

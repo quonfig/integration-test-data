@@ -1,0 +1,195 @@
+{
+  "id": "1035",
+  "projectId": "golden",
+  "key": "cfg.35",
+  "type": "config",
+  "valueType": "string_list",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "Production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "IN_SEG",
+              "propertyName": "user.email",
+              "valueToMatch": {
+                "type": "string",
+                "value": "seg.missing"
+              }
+            }
+          ],
+          "value": {
+            "type": "string_list",
+            "value": [
+              "ios"
+            ]
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_STARTS_WITH_ONE_OF",
+              "propertyName": "org.tier",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "u2",
+                  "1234567",
+                  "2.0.0-beta.1"
+                ]
+              }
+            },
+            {
+              "operator": "PROP_LESS_THAN",
+              "propertyName": "device.version",
+              "valueToMatch": {
+                "type": "double",
+                "value": "123.75"
+              }
+            }
+          ],
+          "value": {
+            "type": "weighted_values",
+            "value": {
+              "hashByPropertyName": "user.a",
+              "weightedValues": [
+                {
+                  "value": {
+                    "type": "duration",
+                    "value": "garbage"
+                  },
+                  "weight": 100000
+                }
+              ]
+            }
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "IN_INT_RANGE",
+              "propertyName": "ghost.prop",
+              "valueToMatch": {
+                "type": "int_range",
+                "value": {
+                  "start": 100
+                }
+              }
+            }
+          ],
+          "value": {
+            "type": "string_list",
+            "value": [
+              "u3",
+              "pro",
+              "2.0.0"
+            ]
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "string_list",
+            "value": [
+              "bob@corp.io"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "HIERARCHICAL_MATCH",
+            "propertyName": "org.tier",
+            "valueToMatch": {
+              "type": "string",
+              "value": "OPTIONS"
+            }
+          }
+        ],
+        "value": {
+          "type": "log_level",
+          "value": "TRACE"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_GREATER_THAN_OR_EQUAL",
+            "valueToMatch": {
+              "type": "double",
+              "value": "30.5"
+            }
+          },
+          {
+            "operator": "PROP_CONTAINS_ONE_OF",
+            "propertyName": "device.os",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": []
+            }
+          },
+          {
+            "operator": "ALWAYS_TRUE",
+            "propertyName": "plan",
+            "valueToMatch": {
+              "type": "string",
+              "value": "GET"
+            }
+          }
+        ],
+        "value": {
+          "decryptWith": "some.key",
+          "type": "string_list",
+          "value": [
+            "not-semver",
+            "u2"
+          ]
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_MATCHES",
+            "propertyName": "request.method"
+          }
+        ],
+        "value": {
+          "type": "string_list",
+          "value": [
+            "ios"
+          ]
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "IN_SEG",
+            "propertyName": "user.created",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.23"
+            }
+          }
+        ],
+        "value": {
+          "type": "string_list",
+          "value": [
+            "pro",
+            "u3"
+          ]
+        }
+      }
+    ]
+  }
+}

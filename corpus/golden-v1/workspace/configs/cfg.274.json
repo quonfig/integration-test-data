@@ -1,0 +1,105 @@
+{
+  "id": "1274",
+  "projectId": "golden",
+  "key": "cfg.274",
+  "type": "config",
+  "valueType": "bool",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "Production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE",
+              "propertyName": "org.id",
+              "valueToMatch": {
+                "type": "string",
+                "value": "true"
+              }
+            },
+            {
+              "operator": "ALWAYS_TRUE",
+              "propertyName": "user.plan",
+              "valueToMatch": {
+                "type": "string",
+                "value": ""
+              }
+            }
+          ],
+          "value": {
+            "type": "bool",
+            "value": false
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "IN_INT_RANGE",
+              "propertyName": "user.age",
+              "valueToMatch": {
+                "type": "int_range",
+                "value": {
+                  "end": 389,
+                  "start": 1
+                }
+              }
+            }
+          ],
+          "value": {
+            "type": "bool",
+            "value": false
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "IS_PRESENT",
+            "propertyName": "user.email",
+            "valueToMatch": {
+              "type": "string",
+              "value": "2020-01-01T00:00:00Z"
+            }
+          }
+        ],
+        "value": {
+          "type": "bool",
+          "value": true
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_IS_ONE_OF",
+            "propertyName": "request.method",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": []
+            }
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "ghost.prop",
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "bool",
+                  "value": true
+                },
+                "weight": 771
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

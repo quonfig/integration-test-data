@@ -1,0 +1,167 @@
+{
+  "id": "1174",
+  "projectId": "golden",
+  "key": "cfg.174",
+  "type": "log_level",
+  "valueType": "log_level",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "Production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "IN_INT_RANGE",
+              "propertyName": "user.age",
+              "valueToMatch": {
+                "type": "int_range",
+                "value": {
+                  "end": 186,
+                  "start": 2
+                }
+              }
+            },
+            {
+              "operator": "PROP_LESS_THAN",
+              "propertyName": "request.status",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "",
+                  "1234567",
+                  "GET"
+                ]
+              }
+            }
+          ],
+          "value": {
+            "type": "provided",
+            "value": {
+              "lookup": "GOLD_JSON",
+              "source": "ENV_VAR"
+            }
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "weighted_values",
+            "value": {
+              "hashByPropertyName": "ghost.prop",
+              "weightedValues": [
+                {
+                  "value": {
+                    "type": "provided",
+                    "value": {
+                      "lookup": "GOLD_LIST",
+                      "source": "ENV_VAR"
+                    }
+                  },
+                  "weight": 724
+                },
+                {
+                  "value": {
+                    "type": "log_level",
+                    "value": "FATAL"
+                  },
+                  "weight": 724
+                },
+                {
+                  "value": {
+                    "type": "provided",
+                    "value": {
+                      "lookup": "GOLD_MISSING",
+                      "source": "ENV_VAR"
+                    }
+                  },
+                  "weight": 724
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_DOES_NOT_MATCH",
+            "propertyName": "user.plan",
+            "valueToMatch": {
+              "type": "string",
+              "value": "^\\d+$"
+            }
+          }
+        ],
+        "value": {
+          "type": "provided",
+          "value": {
+            "lookup": "GOLD_MISSING",
+            "source": "ENV_VAR"
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_GREATER_THAN",
+            "propertyName": "user.email",
+            "valueToMatch": {
+              "type": "int",
+              "value": "404"
+            }
+          }
+        ],
+        "value": {
+          "type": "provided",
+          "value": {
+            "lookup": "GOLD_INT",
+            "source": "ENV_VAR"
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_DOES_NOT_CONTAIN_ONE_OF",
+            "propertyName": "",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": []
+            }
+          },
+          {
+            "operator": "IN_SEG",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.11"
+            }
+          }
+        ],
+        "value": {
+          "type": "log_level",
+          "value": "TRACE"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "log_level",
+          "value": "ERROR"
+        }
+      }
+    ]
+  }
+}

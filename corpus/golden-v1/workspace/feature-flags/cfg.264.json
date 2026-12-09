@@ -1,0 +1,64 @@
+{
+  "id": "1264",
+  "projectId": "golden",
+  "key": "cfg.264",
+  "type": "feature_flag",
+  "valueType": "bool",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "Production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "PROP_LESS_THAN_OR_EQUAL",
+              "propertyName": "request.status",
+              "valueToMatch": {
+                "type": "int",
+                "value": "399"
+              }
+            },
+            {
+              "operator": "PROP_IS_ONE_OF",
+              "propertyName": "user.tags",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "u3"
+                ]
+              }
+            }
+          ],
+          "value": {
+            "type": "bool",
+            "value": false
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_GREATER_THAN_OR_EQUAL",
+              "propertyName": "quonfig.current-time",
+              "valueToMatch": {
+                "type": "int",
+                "value": "100"
+              }
+            },
+            {
+              "operator": "PROP_MATCHES",
+              "propertyName": "user.email"
+            }
+          ],
+          "value": {
+            "type": "bool",
+            "value": true
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": []
+  }
+}

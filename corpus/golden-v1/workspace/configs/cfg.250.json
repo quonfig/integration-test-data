@@ -1,0 +1,143 @@
+{
+  "id": "1250",
+  "projectId": "golden",
+  "key": "cfg.250",
+  "type": "config",
+  "valueType": "double",
+  "sendToClientSdk": true,
+  "environments": [
+    {
+      "id": "Staging",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "PROP_GREATER_THAN_OR_EQUAL",
+              "propertyName": "org.tier",
+              "valueToMatch": {
+                "type": "int",
+                "value": "399"
+              }
+            },
+            {
+              "operator": "PROP_GREATER_THAN_OR_EQUAL",
+              "propertyName": "user.age",
+              "valueToMatch": {
+                "type": "int",
+                "value": "500"
+              }
+            },
+            {
+              "operator": "PROP_DOES_NOT_CONTAIN_ONE_OF",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "GET"
+                ]
+              }
+            }
+          ],
+          "value": {
+            "type": "mystery_type",
+            "value": {
+              "a": 2,
+              "nested": {
+                "l": [
+                  "enterprise"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE",
+              "propertyName": "user.version",
+              "valueToMatch": {
+                "type": "string",
+                "value": "ios"
+              }
+            }
+          ],
+          "value": {
+            "confidential": true,
+            "type": "provided",
+            "value": {
+              "lookup": "GOLD_BAD_INT",
+              "source": "OTHER"
+            }
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "double",
+            "value": "114.0"
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_AFTER",
+            "propertyName": "quonfig.current-time",
+            "valueToMatch": {
+              "type": "string",
+              "value": "2999-01-01T00:00:00Z"
+            }
+          },
+          {
+            "operator": "HIERARCHICAL_MATCH",
+            "propertyName": "request.status",
+            "valueToMatch": {
+              "type": "string",
+              "value": "u1"
+            }
+          }
+        ],
+        "value": {
+          "type": "double",
+          "value": "113.5"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_SEMVER_EQUAL",
+            "propertyName": "user.created",
+            "valueToMatch": {
+              "type": "int",
+              "value": "9007199254740993"
+            }
+          },
+          {
+            "operator": "PROP_STARTS_WITH_ONE_OF",
+            "propertyName": "user.plan",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "u3",
+                "42",
+                "OPTIONS"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "confidential": true,
+          "type": "duration",
+          "value": "P1D"
+        }
+      }
+    ]
+  }
+}

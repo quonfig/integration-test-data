@@ -1,0 +1,24 @@
+{
+  "id": "1239",
+  "projectId": "golden",
+  "key": "cfg.239",
+  "type": "config",
+  "valueType": "log_level",
+  "sendToClientSdk": true,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "decryptWith": "some.key",
+          "type": "log_level",
+          "value": "INFO"
+        }
+      }
+    ]
+  }
+}

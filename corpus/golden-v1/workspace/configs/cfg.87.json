@@ -1,0 +1,182 @@
+{
+  "id": "1087",
+  "projectId": "golden",
+  "key": "cfg.87",
+  "type": "config",
+  "valueType": "bool",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "Staging",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "PROP_GREATER_THAN_OR_EQUAL",
+              "propertyName": "user.age",
+              "valueToMatch": {
+                "type": "int",
+                "value": "400"
+              }
+            }
+          ],
+          "value": {
+            "type": "bool",
+            "value": false
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "weighted_values",
+            "value": {
+              "weightedValues": [
+                {
+                  "value": {
+                    "type": "provided",
+                    "value": {
+                      "lookup": "GOLD_DUR",
+                      "source": "ENV_VAR"
+                    }
+                  },
+                  "weight": 903
+                },
+                {
+                  "value": {
+                    "type": "bool",
+                    "value": true
+                  },
+                  "weight": 903
+                },
+                {
+                  "value": {
+                    "type": "provided",
+                    "value": {
+                      "lookup": "GOLD_BAD_INT",
+                      "source": "ENV_VAR"
+                    }
+                  },
+                  "weight": 903
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_MATCHES",
+            "propertyName": "org.tier",
+            "valueToMatch": {
+              "type": "string",
+              "value": "^u\\d$"
+            }
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "key",
+            "weightedValues": [
+              {
+                "value": {
+                  "confidential": true,
+                  "type": "provided",
+                  "value": {
+                    "lookup": "GOLD_MISSING",
+                    "source": "ENV_VAR"
+                  }
+                },
+                "weight": 40178
+              },
+              {
+                "value": {
+                  "type": "bool",
+                  "value": true
+                },
+                "weight": 33082
+              },
+              {
+                "value": {
+                  "confidential": true,
+                  "type": "provided",
+                  "value": {
+                    "lookup": "GOLD_STR",
+                    "source": "OTHER"
+                  }
+                },
+                "weight": 26740
+              }
+            ]
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE",
+            "propertyName": "user.email",
+            "valueToMatch": {
+              "type": "string",
+              "value": "pro"
+            }
+          }
+        ],
+        "value": {
+          "type": "bool",
+          "value": true
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "provided",
+                  "value": {
+                    "lookup": "GOLD_DOUBLE",
+                    "source": "OTHER"
+                  }
+                },
+                "weight": 157
+              },
+              {
+                "value": {
+                  "type": "bool",
+                  "value": false
+                },
+                "weight": 157
+              },
+              {
+                "value": {
+                  "type": "provided",
+                  "value": {
+                    "lookup": "GOLD_LIST",
+                    "source": "ENV_VAR"
+                  }
+                },
+                "weight": 157
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

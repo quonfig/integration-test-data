@@ -1,0 +1,23 @@
+{
+  "id": "1105",
+  "projectId": "golden",
+  "key": "cfg.105",
+  "type": "config",
+  "valueType": "log_level",
+  "sendToClientSdk": true,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "log_level",
+          "value": "FATAL"
+        }
+      }
+    ]
+  }
+}

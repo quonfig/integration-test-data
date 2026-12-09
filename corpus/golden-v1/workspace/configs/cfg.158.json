@@ -1,0 +1,49 @@
+{
+  "id": "1158",
+  "projectId": "golden",
+  "key": "cfg.158",
+  "type": "config",
+  "valueType": "log_level",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_GREATER_THAN",
+            "propertyName": "request.status",
+            "valueToMatch": {
+              "type": "double",
+              "value": "18.25"
+            }
+          },
+          {
+            "operator": "PROP_IS_NOT_ONE_OF",
+            "propertyName": "plan",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "2020-01-01T00:00:00Z"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "log_level",
+          "value": "ERROR"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "log_level",
+          "value": "FATAL"
+        }
+      }
+    ]
+  }
+}

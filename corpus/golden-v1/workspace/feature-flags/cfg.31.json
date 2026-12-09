@@ -1,0 +1,148 @@
+{
+  "id": "1031",
+  "projectId": "golden",
+  "key": "cfg.31",
+  "type": "feature_flag",
+  "valueType": "bool",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_DOES_NOT_START_WITH_ONE_OF",
+            "propertyName": "user.email",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": []
+            }
+          },
+          {
+            "operator": "IN_INT_RANGE",
+            "propertyName": ".id",
+            "valueToMatch": {
+              "type": "json",
+              "value": 9
+            }
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "bool",
+                  "value": true
+                },
+                "weight": 199
+              },
+              {
+                "value": {
+                  "type": "bool",
+                  "value": true
+                },
+                "weight": 199
+              }
+            ]
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_GREATER_THAN_OR_EQUAL",
+            "propertyName": "device.version"
+          },
+          {
+            "operator": "PROP_STARTS_WITH_ONE_OF",
+            "propertyName": "user.id",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "android"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "provided",
+          "value": {
+            "lookup": "GOLD_INT",
+            "source": "ENV_VAR"
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "HIERARCHICAL_MATCH",
+            "propertyName": "user.",
+            "valueToMatch": {
+              "type": "string",
+              "value": "free"
+            }
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "user.created",
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "bool",
+                  "value": false
+                },
+                "weight": 768
+              },
+              {
+                "value": {
+                  "type": "provided",
+                  "value": {
+                    "lookup": "GOLD_BAD_INT",
+                    "source": "ENV_VAR"
+                  }
+                },
+                "weight": 768
+              },
+              {
+                "value": {
+                  "type": "bool",
+                  "value": true
+                },
+                "weight": 768
+              }
+            ]
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_GREATER_THAN_OR_EQUAL",
+            "propertyName": "request.status",
+            "valueToMatch": {
+              "type": "int",
+              "value": "195"
+            }
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "bool",
+                  "value": false
+                },
+                "weight": 100000
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

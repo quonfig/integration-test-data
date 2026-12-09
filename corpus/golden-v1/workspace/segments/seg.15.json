@@ -1,0 +1,78 @@
+{
+  "id": "s-seg.15",
+  "projectId": "golden",
+  "key": "seg.15",
+  "type": "segment",
+  "valueType": "bool",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "NOT_A_REAL_OPERATOR",
+            "propertyName": "request.method",
+            "valueToMatch": {
+              "type": "string",
+              "value": "2020-01-01T00:00:00Z"
+            }
+          },
+          {
+            "operator": "PROP_LESS_THAN",
+            "propertyName": "request.status",
+            "valueToMatch": {
+              "type": "double",
+              "value": "9.25"
+            }
+          }
+        ],
+        "value": {
+          "type": "log_level",
+          "value": "ERROR"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_ENDS_WITH_ONE_OF",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "true",
+                "free"
+              ]
+            }
+          },
+          {
+            "operator": "PROP_IS_ONE_OF",
+            "propertyName": "user.plan",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "ios"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "bool",
+          "value": true
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "provided",
+          "value": {
+            "lookup": "GOLD_DOUBLE",
+            "source": "ENV_VAR"
+          }
+        }
+      }
+    ]
+  }
+}

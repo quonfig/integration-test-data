@@ -1,0 +1,142 @@
+{
+  "id": "1089",
+  "projectId": "golden",
+  "key": "cfg.89",
+  "type": "feature_flag",
+  "valueType": "bool",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "Production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "PROP_STARTS_WITH_ONE_OF",
+              "propertyName": "org.key",
+              "valueToMatch": {
+                "type": "provided",
+                "value": {
+                  "lookup": "GOLD_BAD_INT",
+                  "source": "ENV_VAR"
+                }
+              }
+            }
+          ],
+          "value": {
+            "type": "weighted_values",
+            "value": {
+              "weightedValues": [
+                {
+                  "value": {
+                    "type": "provided",
+                    "value": {
+                      "lookup": "GOLD_BOOL",
+                      "source": "ENV_VAR"
+                    }
+                  },
+                  "weight": 327
+                }
+              ]
+            }
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_STARTS_WITH_ONE_OF",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": []
+              }
+            },
+            {
+              "operator": "PROP_STARTS_WITH_ONE_OF",
+              "propertyName": "org.tier",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "OPTIONS",
+                  "u1",
+                  "pro"
+                ]
+              }
+            }
+          ],
+          "value": {
+            "type": "bool",
+            "value": true
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_IS_ONE_OF",
+              "propertyName": "user.plan",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "alice@example.com"
+                ]
+              }
+            }
+          ],
+          "value": {
+            "type": "bool",
+            "value": false
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "weighted_values",
+            "value": {
+              "weightedValues": [
+                {
+                  "value": {
+                    "type": "bool",
+                    "value": false
+                  },
+                  "weight": 8936
+                },
+                {
+                  "value": {
+                    "type": "bool",
+                    "value": true
+                  },
+                  "weight": 37887
+                },
+                {
+                  "value": {
+                    "type": "bool",
+                    "value": true
+                  },
+                  "weight": 53177
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "bool",
+          "value": true
+        }
+      }
+    ]
+  }
+}

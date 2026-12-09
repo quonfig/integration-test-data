@@ -1,0 +1,115 @@
+{
+  "id": "1187",
+  "projectId": "golden",
+  "key": "cfg.187",
+  "type": "config",
+  "valueType": "bool",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "Production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "PROP_BEFORE",
+              "propertyName": "user.created",
+              "valueToMatch": {
+                "type": "string",
+                "value": "free"
+              }
+            },
+            {
+              "operator": "IS_PRESENT",
+              "propertyName": "",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "u3",
+                  "2020-01-01T00:00:00Z"
+                ]
+              }
+            },
+            {
+              "operator": "PROP_IS_ONE_OF",
+              "propertyName": "user.a",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "",
+                  "2020-01-01T00:00:00Z",
+                  "bob@corp.io"
+                ]
+              }
+            }
+          ],
+          "value": {
+            "type": "bool",
+            "value": false
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_MATCHES",
+              "propertyName": "key",
+              "valueToMatch": {
+                "type": "string",
+                "value": "^u\\d$"
+              }
+            },
+            {
+              "operator": "ALWAYS_TRUE",
+              "propertyName": "org.id",
+              "valueToMatch": {
+                "type": "string",
+                "value": "2.0.0"
+              }
+            }
+          ],
+          "value": {
+            "type": "bool",
+            "value": false
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "IN_SEG",
+              "propertyName": "request.status",
+              "valueToMatch": {
+                "type": "string",
+                "value": "seg.8"
+              }
+            },
+            {
+              "operator": "IN_SEG",
+              "propertyName": "user.created",
+              "valueToMatch": {
+                "type": "string",
+                "value": "seg.missing"
+              }
+            }
+          ],
+          "value": {
+            "type": "provided",
+            "value": {
+              "lookup": "GOLD_INT",
+              "source": "ENV_VAR"
+            }
+          }
+        },
+        {
+          "criteria": [],
+          "value": {
+            "type": "bool",
+            "value": false
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": []
+  }
+}

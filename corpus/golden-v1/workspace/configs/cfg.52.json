@@ -1,0 +1,154 @@
+{
+  "id": "1052",
+  "projectId": "golden",
+  "key": "cfg.52",
+  "type": "config",
+  "valueType": "double",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "Production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "NOT_SET",
+              "propertyName": "device.version",
+              "valueToMatch": {
+                "type": "string",
+                "value": "2020-01-01T00:00:00Z"
+              }
+            },
+            {
+              "operator": "PROP_SEMVER_EQUAL",
+              "propertyName": "user.version",
+              "valueToMatch": {
+                "type": "string",
+                "value": "2.0.0-rc.1"
+              }
+            },
+            {
+              "operator": "PROP_GREATER_THAN",
+              "propertyName": "request.status",
+              "valueToMatch": {
+                "type": "double",
+                "value": "0.25"
+              }
+            }
+          ],
+          "value": {
+            "type": "double",
+            "value": "33.375"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE",
+              "propertyName": "user.tags",
+              "valueToMatch": {
+                "type": "string",
+                "value": "u1"
+              }
+            },
+            {
+              "operator": "PROP_MATCHES",
+              "propertyName": "device.version",
+              "valueToMatch": {
+                "type": "string",
+                "value": "("
+              }
+            }
+          ],
+          "value": {
+            "type": "weighted_values",
+            "value": {
+              "hashByPropertyName": "request.status",
+              "weightedValues": [
+                {
+                  "value": {
+                    "type": "provided",
+                    "value": {
+                      "lookup": "GOLD_MISSING",
+                      "source": "ENV_VAR"
+                    }
+                  },
+                  "weight": 100000
+                },
+                {
+                  "value": {
+                    "type": "double",
+                    "value": "1e300"
+                  },
+                  "weight": 0
+                },
+                {
+                  "value": {
+                    "type": "double",
+                    "value": "1e300"
+                  },
+                  "weight": 0
+                }
+              ]
+            }
+          }
+        },
+        {
+          "criteria": [],
+          "value": {
+            "type": "double",
+            "value": "1e300"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "NOT_A_REAL_OPERATOR",
+              "propertyName": "org.key",
+              "valueToMatch": {
+                "type": "string",
+                "value": "alice@example.com"
+              }
+            },
+            {
+              "operator": "PROP_IS_ONE_OF",
+              "propertyName": "device.os",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": []
+              }
+            }
+          ],
+          "value": {
+            "type": "double",
+            "value": "not-a-double"
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_AFTER",
+            "propertyName": "request.status",
+            "valueToMatch": {
+              "confidential": true,
+              "type": "provided",
+              "value": {
+                "lookup": "GOLD_DUR",
+                "source": "ENV_VAR"
+              }
+            }
+          }
+        ],
+        "value": {
+          "type": "double",
+          "value": "2.5"
+        }
+      }
+    ]
+  }
+}

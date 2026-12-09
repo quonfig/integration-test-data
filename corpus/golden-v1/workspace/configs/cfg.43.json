@@ -1,0 +1,57 @@
+{
+  "id": "1043",
+  "projectId": "golden",
+  "key": "cfg.43",
+  "type": "config",
+  "valueType": "log_level",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "IN_SEG",
+            "propertyName": "user.created",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.2"
+            }
+          },
+          {
+            "operator": "PROP_IS_ONE_OF",
+            "propertyName": "device.os",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "2.0.0",
+                "u3"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "string_list",
+          "value": [
+            "GET",
+            "free"
+          ]
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "confidential": true,
+          "type": "provided",
+          "value": {
+            "lookup": "GOLD_DUR",
+            "source": "ENV_VAR"
+          }
+        }
+      }
+    ]
+  }
+}

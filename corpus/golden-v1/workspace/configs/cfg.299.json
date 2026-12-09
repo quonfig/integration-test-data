@@ -1,0 +1,39 @@
+{
+  "id": "1299",
+  "projectId": "golden",
+  "key": "cfg.299",
+  "type": "config",
+  "valueType": "string",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_SEMVER_LESS_THAN",
+            "propertyName": "key",
+            "valueToMatch": {
+              "type": "string",
+              "value": "1577836800000"
+            }
+          }
+        ],
+        "value": {
+          "type": "string",
+          "value": null
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "string",
+          "value": "2.0.0"
+        }
+      }
+    ]
+  }
+}

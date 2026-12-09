@@ -1,0 +1,116 @@
+{
+  "id": "1025",
+  "projectId": "golden",
+  "key": "cfg.25",
+  "type": "config",
+  "valueType": "json",
+  "sendToClientSdk": true,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "NOT_A_REAL_OPERATOR",
+            "propertyName": "ghost.prop",
+            "valueToMatch": {
+              "type": "string",
+              "value": "42"
+            }
+          },
+          {
+            "operator": "PROP_LESS_THAN",
+            "propertyName": "user.",
+            "valueToMatch": {
+              "type": "int",
+              "value": "502"
+            }
+          }
+        ],
+        "value": {
+          "type": "json",
+          "value": 32
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_DOES_NOT_START_WITH_ONE_OF",
+            "propertyName": "user.created",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": []
+            }
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "weightedValues": [
+              {
+                "value": {
+                  "confidential": true,
+                  "type": "json",
+                  "value": {
+                    "a": 0,
+                    "nested": {
+                      "l": [
+                        "2020-01-01T00:00:00Z",
+                        "android",
+                        "2999-01-01T00:00:00Z"
+                      ]
+                    }
+                  }
+                },
+                "weight": 326
+              },
+              {
+                "value": {
+                  "confidential": true,
+                  "type": "json",
+                  "value": 8
+                },
+                "weight": 326
+              }
+            ]
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "IS_PRESENT",
+            "propertyName": "user.email",
+            "valueToMatch": {
+              "type": "string",
+              "value": ""
+            }
+          }
+        ],
+        "value": {
+          "type": "json",
+          "value": 17
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "json",
+          "value": {
+            "a": 0,
+            "nested": {
+              "l": [
+                "2020-01-01T00:00:00Z",
+                "enterprise",
+                "u3"
+              ]
+            }
+          }
+        }
+      }
+    ]
+  }
+}

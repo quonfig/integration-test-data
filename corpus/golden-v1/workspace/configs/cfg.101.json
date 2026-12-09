@@ -1,0 +1,86 @@
+{
+  "id": "1101",
+  "projectId": "golden",
+  "key": "cfg.101",
+  "type": "config",
+  "valueType": "int",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "Staging",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE",
+              "propertyName": "user.plan",
+              "valueToMatch": {
+                "type": "string",
+                "value": "alice@example.com"
+              }
+            },
+            {
+              "operator": "IS_NOT_PRESENT",
+              "propertyName": "device.os",
+              "valueToMatch": {
+                "type": "string",
+                "value": "u2"
+              }
+            }
+          ],
+          "value": {
+            "type": "double",
+            "value": "1e300"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_AFTER",
+              "propertyName": "user.created",
+              "valueToMatch": {
+                "type": "int",
+                "value": "1577836800000"
+              }
+            }
+          ],
+          "value": {
+            "type": "weighted_values",
+            "value": {
+              "weightedValues": [
+                {
+                  "value": {
+                    "type": "int",
+                    "value": "-70"
+                  },
+                  "weight": 75
+                },
+                {
+                  "value": {
+                    "type": "int",
+                    "value": "9007199254740993"
+                  },
+                  "weight": 75
+                }
+              ]
+            }
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "int",
+            "value": "401"
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": []
+  }
+}

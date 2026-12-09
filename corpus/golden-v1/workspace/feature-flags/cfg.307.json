@@ -1,0 +1,92 @@
+{
+  "id": "1307",
+  "projectId": "golden",
+  "key": "cfg.307",
+  "type": "feature_flag",
+  "valueType": "bool",
+  "sendToClientSdk": true,
+  "environments": [
+    {
+      "id": "Production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "PROP_IS_ONE_OF",
+              "propertyName": "user.tags",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "alice@example.com",
+                  "OPTIONS",
+                  "2.0.0"
+                ]
+              }
+            },
+            {
+              "operator": "PROP_IS_ONE_OF",
+              "propertyName": "user.tags",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "true",
+                  "2999-01-01T00:00:00Z",
+                  ""
+                ]
+              }
+            },
+            {
+              "operator": "PROP_IS_ONE_OF",
+              "propertyName": "user.id",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "true"
+                ]
+              }
+            }
+          ],
+          "value": {
+            "type": "bool",
+            "value": true
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_GREATER_THAN_OR_EQUAL",
+              "propertyName": "user.",
+              "valueToMatch": {
+                "type": "double",
+                "value": "17.75"
+              }
+            }
+          ],
+          "value": {
+            "confidential": true,
+            "type": "provided",
+            "value": {
+              "lookup": "GOLD_BAD_INT",
+              "source": "ENV_VAR"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "bool",
+          "value": false
+        }
+      }
+    ]
+  }
+}

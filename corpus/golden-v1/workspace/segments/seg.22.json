@@ -1,0 +1,39 @@
+{
+  "id": "s-seg.22",
+  "projectId": "golden",
+  "key": "seg.22",
+  "type": "segment",
+  "valueType": "bool",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_SEMVER_GREATER_THAN",
+            "propertyName": "user.version",
+            "valueToMatch": {
+              "type": "string",
+              "value": "not-semver"
+            }
+          }
+        ],
+        "value": {
+          "type": "bool",
+          "value": false
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "bool",
+          "value": false
+        }
+      }
+    ]
+  }
+}

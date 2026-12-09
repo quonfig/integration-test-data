@@ -1,0 +1,39 @@
+{
+  "id": "1030",
+  "projectId": "golden",
+  "key": "cfg.30",
+  "type": "config",
+  "valueType": "duration",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_LESS_THAN",
+            "propertyName": "org.tier",
+            "valueToMatch": {
+              "type": "double",
+              "value": "0.25"
+            }
+          }
+        ],
+        "value": {
+          "type": "duration",
+          "value": "PT0.5S"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "duration",
+          "value": "PT5S"
+        }
+      }
+    ]
+  }
+}

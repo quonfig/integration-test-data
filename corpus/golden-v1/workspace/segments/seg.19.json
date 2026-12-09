@@ -1,0 +1,11 @@
+{
+  "id": "s-seg.19",
+  "projectId": "golden",
+  "key": "seg.19",
+  "type": "segment",
+  "valueType": "bool",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": []
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "1139",
+  "projectId": "golden",
+  "key": "cfg.139",
+  "type": "config",
+  "valueType": "double",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "double",
+          "value": "not-a-double"
+        }
+      }
+    ]
+  }
+}

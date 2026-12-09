@@ -1,0 +1,36 @@
+{
+  "id": "1156",
+  "projectId": "golden",
+  "key": "cfg.156",
+  "type": "log_level",
+  "valueType": "log_level",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "bool",
+                  "value": true
+                },
+                "weight": 768
+              },
+              {
+                "value": {
+                  "type": "log_level",
+                  "value": "TRACE"
+                },
+                "weight": 768
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

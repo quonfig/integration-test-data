@@ -1,0 +1,28 @@
+{
+  "id": "1134",
+  "projectId": "golden",
+  "key": "cfg.134",
+  "type": "log_level",
+  "valueType": "log_level",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "NOT_IN_SEG",
+            "propertyName": "user.email",
+            "valueToMatch": {
+              "type": "bool",
+              "value": true
+            }
+          }
+        ],
+        "value": {
+          "type": "duration",
+          "value": "PT5S"
+        }
+      }
+    ]
+  }
+}

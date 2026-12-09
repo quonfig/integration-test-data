@@ -1,0 +1,61 @@
+{
+  "id": "1221",
+  "projectId": "golden",
+  "key": "cfg.221",
+  "type": "config",
+  "valueType": "double",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "Staging",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "IS_PRESENT",
+              "propertyName": "ghost.prop"
+            }
+          ],
+          "value": {
+            "type": "double",
+            "value": "2.5"
+          }
+        },
+        {
+          "criteria": [],
+          "value": {
+            "type": "double",
+            "value": "1e300"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "double",
+            "value": "58.625"
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_SEMVER_EQUAL",
+            "propertyName": "device.version"
+          }
+        ],
+        "value": {
+          "type": "double",
+          "value": null
+        }
+      }
+    ]
+  }
+}

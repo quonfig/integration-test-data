@@ -1,0 +1,11 @@
+{
+  "id": "1093",
+  "projectId": "golden",
+  "key": "cfg.93",
+  "type": "feature_flag",
+  "valueType": "bool",
+  "sendToClientSdk": true,
+  "default": {
+    "rules": []
+  }
+}

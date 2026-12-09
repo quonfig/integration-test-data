@@ -1,0 +1,36 @@
+{
+  "id": "1210",
+  "projectId": "golden",
+  "key": "cfg.210",
+  "type": "config",
+  "valueType": "json",
+  "sendToClientSdk": true,
+  "environments": [
+    {
+      "id": "Production",
+      "rules": []
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "json",
+          "value": {
+            "a": 0,
+            "nested": {
+              "l": [
+                "ios"
+              ]
+            }
+          }
+        }
+      }
+    ]
+  }
+}

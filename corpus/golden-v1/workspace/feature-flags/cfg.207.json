@@ -1,0 +1,88 @@
+{
+  "id": "1207",
+  "projectId": "golden",
+  "key": "cfg.207",
+  "type": "feature_flag",
+  "valueType": "bool",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "Production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE",
+              "propertyName": "org.tier",
+              "valueToMatch": {
+                "type": "string",
+                "value": "GET"
+              }
+            },
+            {
+              "operator": "PROP_IS_ONE_OF",
+              "propertyName": "user.tags"
+            }
+          ],
+          "value": {
+            "type": "bool",
+            "value": true
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_SEMVER_LESS_THAN",
+              "propertyName": "reforge.current-time",
+              "valueToMatch": {
+                "type": "string",
+                "value": "u3"
+              }
+            },
+            {
+              "operator": "PROP_IS_ONE_OF",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": []
+              }
+            }
+          ],
+          "value": {
+            "type": "string",
+            "value": "ios"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "string_list",
+            "value": [
+              "alice@example.com",
+              "1.2.3"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "confidential": true,
+          "type": "bool",
+          "value": false
+        }
+      }
+    ]
+  }
+}

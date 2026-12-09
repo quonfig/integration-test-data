@@ -1,0 +1,41 @@
+{
+  "id": "1183",
+  "projectId": "golden",
+  "key": "cfg.183",
+  "type": "config",
+  "valueType": "double",
+  "sendToClientSdk": true,
+  "environments": [
+    {
+      "id": "Production",
+      "rules": []
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "HIERARCHICAL_MATCH",
+            "propertyName": "request.method"
+          }
+        ],
+        "value": {
+          "type": "double",
+          "value": "19.25"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "double",
+          "value": "3.0"
+        }
+      }
+    ]
+  }
+}

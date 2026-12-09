@@ -1,0 +1,29 @@
+{
+  "id": "s-seg.18",
+  "projectId": "golden",
+  "key": "seg.18",
+  "type": "segment",
+  "valueType": "bool",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_LESS_THAN_OR_EQUAL",
+            "propertyName": "request.status",
+            "valueToMatch": {
+              "type": "double",
+              "value": "18.25"
+            }
+          }
+        ],
+        "value": {
+          "decryptWith": "some.key",
+          "type": "bool",
+          "value": true
+        }
+      }
+    ]
+  }
+}

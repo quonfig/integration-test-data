@@ -1,0 +1,28 @@
+{
+  "id": "1037",
+  "projectId": "golden",
+  "key": "cfg.37",
+  "type": "config",
+  "valueType": "log_level",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "IS_PRESENT",
+            "propertyName": "user.email",
+            "valueToMatch": {
+              "type": "string",
+              "value": "u3"
+            }
+          }
+        ],
+        "value": {
+          "type": "log_level",
+          "value": "WARN"
+        }
+      }
+    ]
+  }
+}

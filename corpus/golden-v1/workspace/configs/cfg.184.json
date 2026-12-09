@@ -1,0 +1,39 @@
+{
+  "id": "1184",
+  "projectId": "golden",
+  "key": "cfg.184",
+  "type": "config",
+  "valueType": "json",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_SEMVER_GREATER_THAN",
+            "propertyName": "user.version",
+            "valueToMatch": {
+              "type": "string",
+              "value": "1.2.3"
+            }
+          }
+        ],
+        "value": {
+          "type": "json",
+          "value": 91
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "json",
+          "value": {}
+        }
+      }
+    ]
+  }
+}

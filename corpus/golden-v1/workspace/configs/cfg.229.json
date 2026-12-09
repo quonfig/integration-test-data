@@ -1,0 +1,89 @@
+{
+  "id": "1229",
+  "projectId": "golden",
+  "key": "cfg.229",
+  "type": "config",
+  "valueType": "double",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "NOT_SET",
+            "propertyName": "request.method",
+            "valueToMatch": {
+              "type": "string",
+              "value": "1234567"
+            }
+          },
+          {
+            "operator": "PROP_GREATER_THAN_OR_EQUAL",
+            "propertyName": "request.status",
+            "valueToMatch": {
+              "type": "int",
+              "value": "100"
+            }
+          }
+        ],
+        "value": {
+          "type": "string",
+          "value": "GET"
+        }
+      },
+      {
+        "criteria": [],
+        "value": {
+          "type": "double",
+          "value": "3.0"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "NOT_SET",
+            "propertyName": "quonfig.current-time",
+            "valueToMatch": {
+              "type": "string",
+              "value": "pro"
+            }
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "user.email",
+            "weightedValues": [
+              {
+                "value": {
+                  "confidential": true,
+                  "type": "double",
+                  "value": "118.875"
+                },
+                "weight": 725
+              },
+              {
+                "value": {
+                  "type": "double",
+                  "value": "2.5"
+                },
+                "weight": 725
+              }
+            ]
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "double",
+          "value": "1e300"
+        }
+      }
+    ]
+  }
+}

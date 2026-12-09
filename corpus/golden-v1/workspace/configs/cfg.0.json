@@ -1,0 +1,29 @@
+{
+  "id": "1000",
+  "projectId": "golden",
+  "key": "cfg.0",
+  "type": "config",
+  "valueType": "string_list",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "Production",
+      "rules": []
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "string_list",
+          "value": []
+        }
+      }
+    ]
+  }
+}

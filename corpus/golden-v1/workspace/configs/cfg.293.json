@@ -1,0 +1,49 @@
+{
+  "id": "1293",
+  "projectId": "golden",
+  "key": "cfg.293",
+  "type": "config",
+  "valueType": "log_level",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_IS_NOT_ONE_OF",
+            "propertyName": "request.method",
+            "valueToMatch": {
+              "type": "bool",
+              "value": true
+            }
+          }
+        ],
+        "value": {
+          "type": "log_level",
+          "value": null
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "log_level",
+                  "value": "ERROR"
+                },
+                "weight": 663
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

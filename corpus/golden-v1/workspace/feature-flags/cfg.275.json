@@ -1,0 +1,134 @@
+{
+  "id": "1275",
+  "projectId": "golden",
+  "key": "cfg.275",
+  "type": "feature_flag",
+  "valueType": "bool",
+  "sendToClientSdk": true,
+  "environments": [
+    {
+      "id": "Staging",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "IS_NOT_PRESENT",
+              "propertyName": "org.key",
+              "valueToMatch": {
+                "type": "string",
+                "value": "2.0.0-beta.1"
+              }
+            }
+          ],
+          "value": {
+            "type": "bool",
+            "value": true
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "confidential": true,
+            "type": "bool",
+            "value": false
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_ENDS_WITH_ONE_OF",
+            "propertyName": "org.id",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "not-semver",
+                "android"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "reforge.current-time",
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "log_level",
+                  "value": "FATAL"
+                },
+                "weight": 381
+              },
+              {
+                "value": {
+                  "confidential": true,
+                  "type": "bool",
+                  "value": true
+                },
+                "weight": 381
+              }
+            ]
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "NOT_IN_SEG",
+            "propertyName": "request.method",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.23"
+            }
+          },
+          {
+            "operator": "IN_INT_RANGE",
+            "propertyName": "user.age",
+            "valueToMatch": {
+              "type": "int_range",
+              "value": {
+                "end": 500
+              }
+            }
+          }
+        ],
+        "value": {
+          "type": "mystery_type",
+          "value": {}
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "IS_PRESENT",
+            "propertyName": "device.os",
+            "valueToMatch": {
+              "type": "string",
+              "value": "enterprise"
+            }
+          }
+        ],
+        "value": {
+          "type": "string_list",
+          "value": []
+        }
+      },
+      {
+        "criteria": [],
+        "value": {
+          "type": "bool",
+          "value": false
+        }
+      }
+    ]
+  }
+}

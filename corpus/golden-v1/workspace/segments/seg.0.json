@@ -1,0 +1,39 @@
+{
+  "id": "s-seg.0",
+  "projectId": "golden",
+  "key": "seg.0",
+  "type": "segment",
+  "valueType": "bool",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "HIERARCHICAL_MATCH",
+            "propertyName": "",
+            "valueToMatch": {
+              "type": "string",
+              "value": "1577836800000"
+            }
+          }
+        ],
+        "value": {
+          "type": "bool",
+          "value": false
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "bool",
+          "value": true
+        }
+      }
+    ]
+  }
+}

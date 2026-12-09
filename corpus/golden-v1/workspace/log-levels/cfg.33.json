@@ -1,0 +1,16 @@
+{
+  "projectId": "golden",
+  "key": "cfg.33",
+  "type": "log_level",
+  "valueType": "log_level",
+  "sendToClientSdk": true,
+  "environments": [
+    {
+      "id": "Staging",
+      "rules": []
+    }
+  ],
+  "default": {
+    "rules": []
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "1054",
+  "projectId": "golden",
+  "key": "cfg.54",
+  "type": "config",
+  "valueType": "log_level",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "user.version",
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "log_level",
+                  "value": "ERROR"
+                },
+                "weight": 100000
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

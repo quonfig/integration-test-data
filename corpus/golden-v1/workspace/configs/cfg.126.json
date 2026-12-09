@@ -1,0 +1,42 @@
+{
+  "id": "1126",
+  "projectId": "golden",
+  "key": "cfg.126",
+  "type": "config",
+  "valueType": "log_level",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "Production",
+      "rules": []
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [],
+        "value": {
+          "type": "log_level",
+          "value": "ERROR"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "IS_PRESENT",
+            "propertyName": "user.email",
+            "valueToMatch": {
+              "type": "string",
+              "value": "bob@corp.io"
+            }
+          }
+        ],
+        "value": {
+          "decryptWith": "some.key",
+          "type": "bool",
+          "value": true
+        }
+      }
+    ]
+  }
+}

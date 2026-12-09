@@ -1,0 +1,29 @@
+{
+  "id": "1295",
+  "projectId": "golden",
+  "key": "cfg.295",
+  "type": "config",
+  "valueType": "string",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "Staging",
+      "rules": []
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "string",
+          "value": "1234567"
+        }
+      }
+    ]
+  }
+}

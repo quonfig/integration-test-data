@@ -1,0 +1,37 @@
+{
+  "id": "1065",
+  "projectId": "golden",
+  "key": "cfg.65",
+  "type": "config",
+  "valueType": "int",
+  "sendToClientSdk": true,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_MATCHES",
+            "propertyName": "prefab.current-time",
+            "valueToMatch": {
+              "type": "string",
+              "value": "pro|free"
+            }
+          },
+          {
+            "operator": "NOT_SET",
+            "propertyName": "plan",
+            "valueToMatch": {
+              "type": "string",
+              "value": "42"
+            }
+          }
+        ],
+        "value": {
+          "decryptWith": "some.key",
+          "type": "int",
+          "value": "665"
+        }
+      }
+    ]
+  }
+}

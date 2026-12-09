@@ -1,0 +1,107 @@
+{
+  "id": "1117",
+  "projectId": "golden",
+  "key": "cfg.117",
+  "type": "config",
+  "valueType": "bool",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "Staging",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "IN_SEG",
+              "propertyName": "user.tags",
+              "valueToMatch": {
+                "type": "duration",
+                "value": "P1D"
+              }
+            }
+          ],
+          "value": {
+            "type": "weighted_values",
+            "value": {
+              "hashByPropertyName": "device.version",
+              "weightedValues": [
+                {
+                  "value": {
+                    "type": "bool",
+                    "value": true
+                  },
+                  "weight": 432
+                },
+                {
+                  "value": {
+                    "type": "provided",
+                    "value": {
+                      "lookup": "GOLD_LIST",
+                      "source": "ENV_VAR"
+                    }
+                  },
+                  "weight": 432
+                },
+                {
+                  "value": {
+                    "decryptWith": "some.key",
+                    "type": "bool",
+                    "value": false
+                  },
+                  "weight": 432
+                }
+              ]
+            }
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_IS_ONE_OF",
+              "propertyName": "user.tags",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": []
+              }
+            }
+          ],
+          "value": {
+            "type": "double",
+            "value": "6.875"
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "NOT_IN_SEG",
+            "propertyName": "user.plan",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.7"
+            }
+          }
+        ],
+        "value": {
+          "type": "string",
+          "value": "u1"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "bool",
+          "value": true
+        }
+      }
+    ]
+  }
+}

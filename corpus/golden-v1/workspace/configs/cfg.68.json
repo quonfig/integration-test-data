@@ -1,0 +1,44 @@
+{
+  "id": "1068",
+  "projectId": "golden",
+  "key": "cfg.68",
+  "type": "config",
+  "valueType": "json",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_GREATER_THAN",
+            "propertyName": "plan",
+            "valueToMatch": {
+              "type": "int",
+              "value": "497"
+            }
+          }
+        ],
+        "value": {
+          "type": "json",
+          "value": [
+            "android",
+            4,
+            false,
+            null
+          ]
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "mystery_type",
+          "value": 42
+        }
+      }
+    ]
+  }
+}

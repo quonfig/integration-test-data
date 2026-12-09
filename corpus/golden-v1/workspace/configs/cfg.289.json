@@ -1,0 +1,160 @@
+{
+  "id": "1289",
+  "projectId": "golden",
+  "key": "cfg.289",
+  "type": "config",
+  "valueType": "json",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "Production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "PROP_GREATER_THAN_OR_EQUAL",
+              "propertyName": "request.status",
+              "valueToMatch": {
+                "type": "double",
+                "value": "0.25"
+              }
+            }
+          ],
+          "value": {
+            "type": "json",
+            "value": 49
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "string_list",
+            "value": [
+              "pro",
+              "2.0.0-beta.1",
+              "2020-01-01T00:00:00Z"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_BEFORE",
+            "propertyName": "user.email",
+            "valueToMatch": {
+              "type": "string",
+              "value": "2020-01-01T00:00:00Z"
+            }
+          },
+          {
+            "operator": "IN_SEG",
+            "propertyName": "user.a",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.22"
+            }
+          }
+        ],
+        "value": {
+          "type": "json",
+          "value": {}
+        }
+      },
+      {
+        "criteria": [],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "json",
+                  "value": {
+                    "a": 0,
+                    "nested": {
+                      "l": []
+                    }
+                  }
+                },
+                "weight": 100000
+              }
+            ]
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_IS_ONE_OF",
+            "propertyName": "user.tags",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": []
+            }
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "request.method",
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "provided",
+                  "value": {
+                    "lookup": "GOLD_STR",
+                    "source": "ENV_VAR"
+                  }
+                },
+                "weight": 0
+              },
+              {
+                "value": {
+                  "type": "json",
+                  "value": {}
+                },
+                "weight": 100000
+              },
+              {
+                "value": {
+                  "type": "json",
+                  "value": {
+                    "a": 1,
+                    "nested": {
+                      "l": [
+                        "1234567",
+                        "2.0.0-beta.1",
+                        "free"
+                      ]
+                    }
+                  }
+                },
+                "weight": 0
+              }
+            ]
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "json",
+          "value": {}
+        }
+      }
+    ]
+  }
+}

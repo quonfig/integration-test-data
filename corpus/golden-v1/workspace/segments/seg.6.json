@@ -1,0 +1,84 @@
+{
+  "id": "s-seg.6",
+  "projectId": "golden",
+  "key": "seg.6",
+  "type": "segment",
+  "valueType": "bool",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_IS_NOT_ONE_OF",
+            "propertyName": "",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "1234567",
+                "2999-01-01T00:00:00Z"
+              ]
+            }
+          },
+          {
+            "operator": "IN_INT_RANGE",
+            "propertyName": "ghost.prop",
+            "valueToMatch": {
+              "type": "int_range",
+              "value": {
+                "end": 271
+              }
+            }
+          }
+        ],
+        "value": {
+          "type": "bool",
+          "value": true
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "NOT_A_REAL_OPERATOR",
+            "propertyName": "request.status",
+            "valueToMatch": {
+              "type": "string",
+              "value": "u3"
+            }
+          }
+        ],
+        "value": {
+          "type": "bool",
+          "value": false
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "IN_INT_RANGE",
+            "propertyName": "user.age"
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "request.method",
+            "weightedValues": [
+              {
+                "value": {
+                  "confidential": true,
+                  "type": "provided",
+                  "value": {
+                    "lookup": "GOLD_LIST",
+                    "source": "ENV_VAR"
+                  }
+                },
+                "weight": 100000
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

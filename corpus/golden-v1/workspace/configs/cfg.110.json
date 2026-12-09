@@ -1,0 +1,87 @@
+{
+  "projectId": "golden",
+  "key": "cfg.110",
+  "type": "config",
+  "valueType": "log_level",
+  "sendToClientSdk": true,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "IN_SEG",
+            "propertyName": "user.version",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.16"
+            }
+          },
+          {
+            "operator": "IN_INT_RANGE",
+            "propertyName": "user.id",
+            "valueToMatch": {
+              "type": "int_range",
+              "value": {
+                "end": 21,
+                "start": 400
+              }
+            }
+          }
+        ],
+        "value": {
+          "type": "log_level",
+          "value": "ERROR"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "NOT_A_REAL_OPERATOR",
+            "propertyName": "org.id",
+            "valueToMatch": {
+              "type": "string",
+              "value": "bob@corp.io"
+            }
+          },
+          {
+            "operator": "PROP_STARTS_WITH_ONE_OF",
+            "propertyName": "user.created",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "GET",
+                "alice@example.com",
+                "1234567"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "log_level",
+          "value": "TRACE"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "log_level",
+                  "value": "FATAL"
+                },
+                "weight": 100000
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

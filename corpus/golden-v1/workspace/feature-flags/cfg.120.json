@@ -1,0 +1,80 @@
+{
+  "id": "1120",
+  "projectId": "golden",
+  "key": "cfg.120",
+  "type": "feature_flag",
+  "valueType": "bool",
+  "sendToClientSdk": true,
+  "environments": [
+    {
+      "id": "Production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "PROP_STARTS_WITH_ONE_OF",
+              "propertyName": "request.method",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "1234567"
+                ]
+              }
+            },
+            {
+              "operator": "PROP_LESS_THAN_OR_EQUAL",
+              "propertyName": "prefab.current-time",
+              "valueToMatch": {
+                "type": "double",
+                "value": "101.0"
+              }
+            },
+            {
+              "operator": "PROP_GREATER_THAN_OR_EQUAL",
+              "propertyName": ".id",
+              "valueToMatch": {
+                "type": "double",
+                "value": "17.75"
+              }
+            }
+          ],
+          "value": {
+            "type": "weighted_values",
+            "value": {
+              "weightedValues": [
+                {
+                  "value": {
+                    "type": "string",
+                    "value": "u2"
+                  },
+                  "weight": 82880
+                },
+                {
+                  "value": {
+                    "type": "bool",
+                    "value": false
+                  },
+                  "weight": 0
+                },
+                {
+                  "value": {
+                    "confidential": true,
+                    "type": "provided",
+                    "value": {
+                      "lookup": "GOLD_BAD_INT",
+                      "source": "ENV_VAR"
+                    }
+                  },
+                  "weight": 17120
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": []
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "id": "1147",
+  "projectId": "golden",
+  "key": "cfg.147",
+  "type": "config",
+  "valueType": "string",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "Production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE",
+              "valueToMatch": {
+                "type": "int",
+                "value": "9007199254740993"
+              }
+            }
+          ],
+          "value": {
+            "type": "string",
+            "value": "bob@corp.io"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "HIERARCHICAL_MATCH",
+              "propertyName": "user.a",
+              "valueToMatch": {
+                "type": "string",
+                "value": "enterprise"
+              }
+            }
+          ],
+          "value": {
+            "type": "string",
+            "value": "ios"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_IS_ONE_OF",
+              "propertyName": "org.key",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "1577836800000",
+                  "ios"
+                ]
+              }
+            }
+          ],
+          "value": {
+            "type": "string",
+            "value": ""
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "string",
+            "value": "alice@example.com"
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_GREATER_THAN_OR_EQUAL",
+            "propertyName": "prefab.current-time",
+            "valueToMatch": {
+              "type": "double",
+              "value": "64.5"
+            }
+          }
+        ],
+        "value": {
+          "type": "json",
+          "value": {}
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_SEMVER_EQUAL",
+            "propertyName": "user.version",
+            "valueToMatch": {
+              "type": "string",
+              "value": "2.0.0"
+            }
+          }
+        ],
+        "value": {
+          "type": "string",
+          "value": "android"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "string",
+          "value": "true"
+        }
+      }
+    ]
+  }
+}

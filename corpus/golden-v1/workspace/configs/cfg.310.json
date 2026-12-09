@@ -1,0 +1,59 @@
+{
+  "id": "1310",
+  "projectId": "golden",
+  "key": "cfg.310",
+  "type": "config",
+  "valueType": "string",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "NOT_SET",
+            "propertyName": "reforge.current-time"
+          },
+          {
+            "operator": "PROP_GREATER_THAN_OR_EQUAL",
+            "propertyName": "org.id",
+            "valueToMatch": {
+              "type": "double",
+              "value": "0.25"
+            }
+          }
+        ],
+        "value": {
+          "type": "string",
+          "value": "u1"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_LESS_THAN_OR_EQUAL",
+            "propertyName": "reforge.current-time",
+            "valueToMatch": {
+              "type": "int",
+              "value": "0"
+            }
+          }
+        ],
+        "value": {
+          "type": "string",
+          "value": "alice@example.com"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "string",
+          "value": "bob@corp.io"
+        }
+      }
+    ]
+  }
+}

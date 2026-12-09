@@ -1,0 +1,128 @@
+{
+  "id": "1157",
+  "projectId": "golden",
+  "key": "cfg.157",
+  "type": "config",
+  "valueType": "double",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "Staging",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "IS_PRESENT",
+              "propertyName": "user.id",
+              "valueToMatch": {
+                "type": "string",
+                "value": "alice@example.com"
+              }
+            },
+            {
+              "operator": "PROP_GREATER_THAN",
+              "propertyName": "org.key",
+              "valueToMatch": {
+                "type": "int",
+                "value": "440"
+              }
+            }
+          ],
+          "value": {
+            "type": "double",
+            "value": "2.5"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "double",
+            "value": "1e300"
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [],
+        "value": {
+          "confidential": true,
+          "type": "provided",
+          "value": {
+            "lookup": "GOLD_BAD_INT",
+            "source": "ENV_VAR"
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "IN_SEG",
+            "propertyName": "user.age",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.18"
+            }
+          },
+          {
+            "operator": "NOT_IN_SEG",
+            "propertyName": "reforge.current-time",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.10"
+            }
+          }
+        ],
+        "value": {
+          "confidential": true,
+          "type": "double",
+          "value": "47.5"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "double",
+                  "value": "2.5"
+                },
+                "weight": 40260
+              },
+              {
+                "value": {
+                  "type": "double",
+                  "value": "3.0"
+                },
+                "weight": 55713
+              },
+              {
+                "value": {
+                  "type": "provided",
+                  "value": {
+                    "lookup": "GOLD_BAD_INT",
+                    "source": "ENV_VAR"
+                  }
+                },
+                "weight": 4027
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

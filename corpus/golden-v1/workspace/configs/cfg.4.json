@@ -1,0 +1,66 @@
+{
+  "id": "1004",
+  "projectId": "golden",
+  "key": "cfg.4",
+  "type": "config",
+  "valueType": "double",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_AFTER",
+            "propertyName": "user.created",
+            "valueToMatch": {
+              "type": "int",
+              "value": "1577836800000"
+            }
+          }
+        ],
+        "value": {
+          "type": "double",
+          "value": "1e300"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "double",
+                  "value": "2.5"
+                },
+                "weight": 246
+              },
+              {
+                "value": {
+                  "type": "double",
+                  "value": "3.0"
+                },
+                "weight": 246
+              },
+              {
+                "value": {
+                  "type": "provided",
+                  "value": {
+                    "lookup": "GOLD_BAD_INT",
+                    "source": "ENV_VAR"
+                  }
+                },
+                "weight": 246
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

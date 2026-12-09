@@ -1,0 +1,52 @@
+{
+  "id": "1153",
+  "projectId": "golden",
+  "key": "cfg.153",
+  "type": "config",
+  "valueType": "int",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_GREATER_THAN",
+            "propertyName": "org.tier",
+            "valueToMatch": {
+              "type": "json",
+              "value": [
+                "true",
+                4,
+                false,
+                null
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "int",
+          "value": "9007199254740993"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "IN_INT_RANGE",
+            "propertyName": "user.a.b",
+            "valueToMatch": {
+              "type": "int_range",
+              "value": {
+                "end": 21,
+                "start": 18
+              }
+            }
+          }
+        ],
+        "value": {
+          "type": "int",
+          "value": "499"
+        }
+      }
+    ]
+  }
+}

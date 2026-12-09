@@ -1,0 +1,140 @@
+{
+  "id": "1251",
+  "projectId": "golden",
+  "key": "cfg.251",
+  "type": "config",
+  "valueType": "int",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_LESS_THAN_OR_EQUAL",
+            "propertyName": "request.status",
+            "valueToMatch": {
+              "type": "int",
+              "value": "497"
+            }
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "weightedValues": [
+              {
+                "value": {
+                  "confidential": true,
+                  "type": "int",
+                  "value": "12"
+                },
+                "weight": 79444
+              },
+              {
+                "value": {
+                  "type": "provided",
+                  "value": {
+                    "lookup": "GOLD_INT",
+                    "source": "OTHER"
+                  }
+                },
+                "weight": 20556
+              }
+            ]
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "IS_PRESENT",
+            "propertyName": "device.os",
+            "valueToMatch": {
+              "confidential": true,
+              "type": "provided",
+              "value": {
+                "lookup": "GOLD_LIST",
+                "source": "ENV_VAR"
+              }
+            }
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "ghost.prop",
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "int",
+                  "value": "96"
+                },
+                "weight": 471
+              },
+              {
+                "value": {
+                  "type": "mystery_type",
+                  "value": {}
+                },
+                "weight": 471
+              }
+            ]
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_SEMVER_EQUAL",
+            "valueToMatch": {
+              "type": "string",
+              "value": "2.0.0-rc.1"
+            }
+          },
+          {
+            "operator": "PROP_CONTAINS_ONE_OF",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "pro",
+                "pro",
+                "1577836800000"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "int",
+                  "value": "844"
+                },
+                "weight": 161
+              },
+              {
+                "value": {
+                  "type": "int",
+                  "value": "12"
+                },
+                "weight": 161
+              },
+              {
+                "value": {
+                  "type": "provided",
+                  "value": {
+                    "lookup": "GOLD_DUR",
+                    "source": "ENV_VAR"
+                  }
+                },
+                "weight": 161
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

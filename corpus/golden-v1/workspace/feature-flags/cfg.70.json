@@ -1,0 +1,50 @@
+{
+  "id": "1070",
+  "projectId": "golden",
+  "key": "cfg.70",
+  "type": "feature_flag",
+  "valueType": "bool",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "Production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "IN_INT_RANGE",
+              "propertyName": "request.status",
+              "valueToMatch": {
+                "confidential": true,
+                "type": "provided",
+                "value": {
+                  "lookup": "GOLD_BOOL",
+                  "source": "ENV_VAR"
+                }
+              }
+            }
+          ],
+          "value": {
+            "type": "bool",
+            "value": true
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "bool",
+          "value": true
+        }
+      }
+    ]
+  }
+}

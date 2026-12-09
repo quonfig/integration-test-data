@@ -1,0 +1,11 @@
+{
+  "id": "1272",
+  "projectId": "golden",
+  "key": "cfg.272",
+  "type": "config",
+  "valueType": "log_level",
+  "sendToClientSdk": true,
+  "default": {
+    "rules": []
+  }
+}

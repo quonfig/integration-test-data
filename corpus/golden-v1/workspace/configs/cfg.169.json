@@ -1,0 +1,11 @@
+{
+  "id": "1169",
+  "projectId": "golden",
+  "key": "cfg.169",
+  "type": "config",
+  "valueType": "double",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": []
+  }
+}

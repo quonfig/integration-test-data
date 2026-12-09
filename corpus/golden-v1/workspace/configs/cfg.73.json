@@ -1,0 +1,39 @@
+{
+  "id": "1073",
+  "projectId": "golden",
+  "key": "cfg.73",
+  "type": "config",
+  "valueType": "string_list",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "Production",
+      "rules": []
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [],
+        "value": {
+          "type": "string_list",
+          "value": [
+            "u3",
+            "2.0.0"
+          ]
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "duration",
+          "value": ""
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "id": "1113",
+  "projectId": "golden",
+  "key": "cfg.113",
+  "type": "feature_flag",
+  "valueType": "json",
+  "sendToClientSdk": true,
+  "environments": [
+    {
+      "id": "Production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "IS_PRESENT",
+              "propertyName": "user.id",
+              "valueToMatch": {
+                "type": "string",
+                "value": "u1"
+              }
+            }
+          ],
+          "value": {
+            "type": "mystery_type",
+            "value": 51
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_MATCHES",
+              "propertyName": "org.tier",
+              "valueToMatch": {
+                "type": "string",
+                "value": ".*@example\\.com"
+              }
+            }
+          ],
+          "value": {
+            "type": "weighted_values",
+            "value": {
+              "hashByPropertyName": "device.os",
+              "weightedValues": [
+                {
+                  "value": {
+                    "type": "provided",
+                    "value": {
+                      "lookup": "GOLD_DUR",
+                      "source": "ENV_VAR"
+                    }
+                  },
+                  "weight": 192
+                },
+                {
+                  "value": {
+                    "type": "json",
+                    "value": [
+                      "2020-01-01T00:00:00Z",
+                      2,
+                      false,
+                      null
+                    ]
+                  },
+                  "weight": 192
+                }
+              ]
+            }
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "json",
+            "value": {
+              "a": 1,
+              "nested": {
+                "l": [
+                  "GET",
+                  "alice@example.com"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": []
+  }
+}

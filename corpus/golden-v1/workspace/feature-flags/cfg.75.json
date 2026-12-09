@@ -1,0 +1,68 @@
+{
+  "id": "1075",
+  "projectId": "golden",
+  "key": "cfg.75",
+  "type": "feature_flag",
+  "valueType": "bool",
+  "sendToClientSdk": true,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "IN_INT_RANGE",
+            "propertyName": "request.method",
+            "valueToMatch": {
+              "type": "int_range",
+              "value": {
+                "end": 384,
+                "start": 4
+              }
+            }
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "provided",
+                  "value": {
+                    "lookup": "GOLD_DOUBLE",
+                    "source": "ENV_VAR"
+                  }
+                },
+                "weight": 100000
+              }
+            ]
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "provided",
+                  "value": {
+                    "lookup": "GOLD_BOOL",
+                    "source": "ENV_VAR"
+                  }
+                },
+                "weight": 369
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "id": "1242",
+  "projectId": "golden",
+  "key": "cfg.242",
+  "type": "log_level",
+  "valueType": "log_level",
+  "sendToClientSdk": true,
+  "environments": [
+    {
+      "id": "Staging",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "PROP_GREATER_THAN_OR_EQUAL",
+              "valueToMatch": {
+                "type": "int",
+                "value": "100"
+              }
+            }
+          ],
+          "value": {
+            "type": "weighted_values",
+            "value": {
+              "hashByPropertyName": "user.plan",
+              "weightedValues": [
+                {
+                  "value": {
+                    "type": "string",
+                    "value": "ios"
+                  },
+                  "weight": 584
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": []
+  }
+}
