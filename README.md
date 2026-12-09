@@ -27,6 +27,7 @@ integration-test-data/
 │       ├── segments/
 │       ├── secrets/             # qf1 secrets, written by npm run qf1:sync
 │       └── schemas/
+├── bench/                       # Canonical SDK benchmark workload; see bench/README.md
 ├── generators/                  # Turns the YAML into each SDK's tests (one target per SDK)
 ├── chaos/                       # Cross-SDK network-chaos harness + supervisor contract; see chaos/README.md
 ├── verify-sdk-boot/             # Per-SDK qfg-login boot check

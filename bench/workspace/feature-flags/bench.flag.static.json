@@ -1,0 +1,37 @@
+{
+  "id": "17900000000000001",
+  "projectId": "124",
+  "key": "bench.flag.static",
+  "type": "feature_flag",
+  "valueType": "bool",
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "bool",
+          "value": true
+        }
+      }
+    ]
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "bool",
+        "value": true
+      }
+    },
+    {
+      "value": {
+        "type": "bool",
+        "value": false
+      }
+    }
+  ],
+  "description": "Benchmark flag-static: one ALWAYS_TRUE rule. The floor; what a kill switch costs."
+}

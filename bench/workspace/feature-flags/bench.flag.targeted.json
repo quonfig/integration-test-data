@@ -1,0 +1,157 @@
+{
+  "id": "17900000000000002",
+  "projectId": "124",
+  "key": "bench.flag.targeted",
+  "type": "feature_flag",
+  "valueType": "bool",
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "propertyName": "user.key",
+            "operator": "PROP_IS_ONE_OF",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "acct-0001",
+                "acct-0002",
+                "acct-0003",
+                "acct-0004",
+                "acct-0005",
+                "acct-0006",
+                "acct-0007",
+                "acct-0008",
+                "acct-0009",
+                "acct-0010",
+                "acct-0011",
+                "acct-0012",
+                "acct-0013",
+                "acct-0014",
+                "acct-0015",
+                "acct-0016",
+                "acct-0017",
+                "acct-0018",
+                "acct-0019",
+                "acct-0020",
+                "acct-0021",
+                "acct-0022",
+                "acct-0023",
+                "acct-0024",
+                "acct-0025",
+                "acct-0026",
+                "acct-0027",
+                "acct-0028",
+                "acct-0029",
+                "acct-0030",
+                "acct-0031",
+                "acct-0032",
+                "acct-0033",
+                "acct-0034",
+                "acct-0035",
+                "acct-0036",
+                "acct-0037",
+                "acct-0038",
+                "acct-0039",
+                "acct-0040",
+                "acct-0041",
+                "acct-0042",
+                "acct-0043",
+                "acct-0044",
+                "acct-0045",
+                "acct-0046",
+                "acct-0047",
+                "acct-0048",
+                "acct-0049",
+                "acct-0050"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "bool",
+          "value": true
+        }
+      },
+      {
+        "criteria": [
+          {
+            "propertyName": "",
+            "operator": "IN_SEG",
+            "valueToMatch": {
+              "type": "string",
+              "value": "bench.segment.beta"
+            }
+          }
+        ],
+        "value": {
+          "type": "bool",
+          "value": true
+        }
+      },
+      {
+        "criteria": [
+          {
+            "propertyName": "user.country",
+            "operator": "PROP_IS_ONE_OF",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "US",
+                "CA"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "weightedValues": [
+              {
+                "weight": 25000,
+                "value": {
+                  "type": "bool",
+                  "value": true
+                }
+              },
+              {
+                "weight": 75000,
+                "value": {
+                  "type": "bool",
+                  "value": false
+                }
+              }
+            ],
+            "hashByPropertyName": "user.key"
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "bool",
+          "value": false
+        }
+      }
+    ]
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "bool",
+        "value": true
+      }
+    },
+    {
+      "value": {
+        "type": "bool",
+        "value": false
+      }
+    }
+  ],
+  "description": "Benchmark flag-targeted: user.key one-of 50 keys, then segment bench.segment.beta, then a 25% rollout for US/CA hashed on user.key, then false."
+}
