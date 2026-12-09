@@ -18,7 +18,7 @@ alters any output fails the replay.
 
 | Path | What it is |
 |---|---|
-| `workspace/` | A normal datadir workspace (same layout and JSON shape as `data/integration-tests`): `quonfig.json`, `configs/`, `feature-flags/`, `log-levels/`, `segments/`. 320 configs and 24 segments. |
+| `workspace/` | A normal datadir workspace (same layout and JSON shape as `data/integration-tests`): `quonfig.json`, `configs/`, `feature-flags/`, `log-levels/`, `segments/`. 320 configs and 24 segments. Like `data/integration-tests`, it does not pass `qfg verify`, on purpose: it holds documents the verifier rejects (unknown operators and value types, wrong-shaped operands, missing segments, out-of-grammar values) so that how SDKs evaluate them is pinned too. |
 | `cases.jsonl.gz` | Gzipped JSON lines. Line 1 is the header, then one case per line. |
 | `generator/` | The Go program that writes both, and a reference replay through sdk-go. SDK CI never runs it: SDKs only read the data files. |
 
@@ -64,14 +64,19 @@ Build the client once per distinct `global` context (three in this corpus),
 then run every read of the case.
 
 1. **Client.** The SDK's public constructor in datadir mode: datadir
-   `workspace/`, environment `Production`. Telemetry at its **default
-   settings**, so the read path does the same telemetry work it does for a
-   customer: configure an SDK key (any string) and point telemetry at a local
-   sink that answers 2xx to everything (or the SDK's own no-op telemetry
-   sender). Do not turn any telemetry collector on or off. Turn dev-context
-   injection off (`QUONFIG_DEV_CONTEXT` and `~/.quonfig/tokens.json` must not
-   add a context). Clear every other `QUONFIG_*` variable from the process.
-   No `default` on any read.
+   `workspace/`, environment `Production`, no `default` on any read.
+   Telemetry at its **default settings**, the same way `bench/README.md`
+   ("Telemetry", `default`) sets it up, so the read path does the telemetry
+   work it does for a customer: the SDK key `123-production-golden-SDK` (a
+   dummy in the shape some SDKs check), and the SDK's public telemetry-URL
+   option pointing at a local HTTP server that answers 200 to everything and
+   discards the body. Every other telemetry setting stays at its default. Do
+   not inject a custom or no-op sender: the SDK's own sender runs. After the
+   last case, close the clients (which flushes) and check that the sink
+   received at least one POST; if it received none, the replay fails, because
+   it did not run with telemetry on. Turn dev-context injection off
+   (`QUONFIG_DEV_CONTEXT` and `~/.quonfig/tokens.json` must not add a
+   context) and clear every other `QUONFIG_*` variable from the process.
 2. **Context tiers, not pre-merged.** These are the tiers
    `tests/eval/context_precedence.yaml` uses, so the SDK's own merge rule is
    what runs:

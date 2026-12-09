@@ -26,6 +26,7 @@ import (
 	"runtime/debug"
 	"sort"
 	"strings"
+	"sync/atomic"
 
 	quonfig "github.com/quonfig/sdk-go/v2"
 )
@@ -154,7 +155,7 @@ func newClient(workspace, sinkURL string, global *quonfig.ContextSet, logger *sl
 	opts := []quonfig.Option{
 		quonfig.WithDataDir(workspace),
 		quonfig.WithEnvironment(corpusEnv),
-		quonfig.WithSdkKey("golden-corpus-replay"),
+		quonfig.WithSdkKey(replaySdkKey),
 		quonfig.WithTelemetryURL(sinkURL),
 		quonfig.WithQuonfigUserContext(false),
 		quonfig.WithLogger(logger),
@@ -165,11 +166,28 @@ func newClient(workspace, sinkURL string, global *quonfig.ContextSet, logger *sl
 	return quonfig.NewClient(opts...)
 }
 
-func noopSink() *httptest.Server {
-	return httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+// replaySdkKey is a dummy key in the <id>-<environment>-<secret>-SDK shape
+// (some SDKs check the shape), as bench/README.md uses. It never leaves the
+// machine: telemetry goes to the local sink.
+const replaySdkKey = "123-production-golden-SDK"
+
+// sink is the local telemetry endpoint: it answers 200 to everything,
+// discards the body and counts POSTs.
+type sink struct {
+	*httptest.Server
+	posts atomic.Int64
+}
+
+func noopSink() *sink {
+	s := &sink{}
+	s.Server = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		_, _ = io.Copy(io.Discard, r.Body)
+		if r.Method == http.MethodPost {
+			s.posts.Add(1)
+		}
 		w.WriteHeader(http.StatusOK)
 	}))
+	return s
 }
 
 func writeWorkspace(dir string, docs []*doc) error {
@@ -593,7 +611,12 @@ func replay(dir string, maxFail int) error {
 		workspace: filepath.Join(dir, hdr.Workspace), sinkURL: sink.URL,
 		logger: slog.New(slog.NewTextHandler(io.Discard, nil)), clients: map[string]*quonfig.Client{},
 	}
-	defer pool.close()
+	closed := false
+	defer func() {
+		if !closed {
+			pool.close()
+		}
+	}()
 
 	total, passed, readsN, shown := 0, 0, 0, 0
 	for sc.Scan() {
@@ -656,7 +679,15 @@ func replay(dir string, maxFail int) error {
 	if err := sc.Err(); err != nil {
 		return err
 	}
-	fmt.Printf("sdk-go %s: %d/%d cases passed (%d reads)\n", sdkVersion(), passed, total, readsN)
+	// Closing flushes telemetry. A replay whose client sent none did not run
+	// with telemetry at default settings.
+	pool.close()
+	closed = true
+	fmt.Printf("sdk-go %s: %d/%d cases passed (%d reads); telemetry sink received %d POSTs\n",
+		sdkVersion(), passed, total, readsN, sink.posts.Load())
+	if sink.posts.Load() == 0 {
+		return fmt.Errorf("the telemetry sink received no POST: telemetry was not at default settings")
+	}
 	if total != hdr.Cases {
 		return fmt.Errorf("corpus header says %d cases, file has %d", hdr.Cases, total)
 	}
