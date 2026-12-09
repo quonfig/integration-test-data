@@ -116,7 +116,7 @@
             "propertyName": "user.created",
             "valueToMatch": {
               "type": "int",
-              "value": "9007199254740993"
+              "value": "9007199254740991"
             }
           },
           {

@@ -21,7 +21,7 @@
         "value": {
           "type": "weighted_values",
           "value": {
-            "hashByPropertyName": "user.email",
+            "hashByPropertyName": "user.version",
             "weightedValues": [
               {
                 "value": {
@@ -72,7 +72,7 @@
         "value": {
           "type": "weighted_values",
           "value": {
-            "hashByPropertyName": "plan",
+            "hashByPropertyName": "user.id",
             "weightedValues": [
               {
                 "value": {

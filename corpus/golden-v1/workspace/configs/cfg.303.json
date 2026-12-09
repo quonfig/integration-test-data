@@ -32,7 +32,7 @@
           "value": {
             "type": "weighted_values",
             "value": {
-              "hashByPropertyName": "user.a",
+              "hashByPropertyName": "ghost.prop",
               "weightedValues": [
                 {
                   "value": {
@@ -178,7 +178,7 @@
         "value": {
           "type": "weighted_values",
           "value": {
-            "hashByPropertyName": ".id",
+            "hashByPropertyName": "device.os",
             "weightedValues": [
               {
                 "value": {

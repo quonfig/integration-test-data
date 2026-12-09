@@ -64,7 +64,7 @@
         "value": {
           "type": "weighted_values",
           "value": {
-            "hashByPropertyName": "user.version",
+            "hashByPropertyName": "request.method",
             "weightedValues": [
               {
                 "value": {

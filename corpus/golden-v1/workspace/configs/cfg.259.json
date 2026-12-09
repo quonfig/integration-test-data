@@ -83,7 +83,7 @@
         "value": {
           "type": "weighted_values",
           "value": {
-            "hashByPropertyName": "user.email",
+            "hashByPropertyName": "user.a.b",
             "weightedValues": [
               {
                 "value": {

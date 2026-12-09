@@ -15,7 +15,7 @@
         "value": {
           "type": "weighted_values",
           "value": {
-            "hashByPropertyName": "org.key",
+            "hashByPropertyName": "user.version",
             "weightedValues": [
               {
                 "value": {

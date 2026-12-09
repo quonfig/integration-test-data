@@ -34,7 +34,7 @@
           "value": {
             "type": "weighted_values",
             "value": {
-              "hashByPropertyName": "reforge.current-time",
+              "hashByPropertyName": "org.id",
               "weightedValues": [
                 {
                   "value": {

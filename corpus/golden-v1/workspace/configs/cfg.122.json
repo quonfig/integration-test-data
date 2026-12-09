@@ -21,7 +21,7 @@
         "value": {
           "type": "weighted_values",
           "value": {
-            "hashByPropertyName": "ghost.prop",
+            "hashByPropertyName": "device.version",
             "weightedValues": [
               {
                 "value": {

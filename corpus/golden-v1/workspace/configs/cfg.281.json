@@ -62,7 +62,7 @@
           "value": {
             "type": "weighted_values",
             "value": {
-              "hashByPropertyName": "org.key",
+              "hashByPropertyName": "org.id",
               "weightedValues": [
                 {
                   "value": {
@@ -96,7 +96,7 @@
         "value": {
           "type": "weighted_values",
           "value": {
-            "hashByPropertyName": "user.",
+            "hashByPropertyName": "ghost.prop",
             "weightedValues": [
               {
                 "value": {

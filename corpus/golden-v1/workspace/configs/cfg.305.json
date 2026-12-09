@@ -91,7 +91,7 @@
         "value": {
           "type": "weighted_values",
           "value": {
-            "hashByPropertyName": "request.status",
+            "hashByPropertyName": "user.email",
             "weightedValues": [
               {
                 "value": {

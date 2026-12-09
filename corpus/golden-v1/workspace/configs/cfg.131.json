@@ -30,7 +30,7 @@
           "value": {
             "type": "weighted_values",
             "value": {
-              "hashByPropertyName": "plan",
+              "hashByPropertyName": "user.a.b",
               "weightedValues": [
                 {
                   "value": {

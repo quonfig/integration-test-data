@@ -31,7 +31,7 @@
           "value": {
             "type": "weighted_values",
             "value": {
-              "hashByPropertyName": "ghost.prop",
+              "hashByPropertyName": "request.method",
               "weightedValues": [
                 {
                   "value": {

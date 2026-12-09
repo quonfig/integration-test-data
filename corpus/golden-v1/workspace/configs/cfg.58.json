@@ -23,7 +23,7 @@
           "value": {
             "type": "weighted_values",
             "value": {
-              "hashByPropertyName": "org.id",
+              "hashByPropertyName": "device.version",
               "weightedValues": [
                 {
                   "value": {

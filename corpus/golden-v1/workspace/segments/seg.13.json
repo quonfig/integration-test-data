@@ -21,7 +21,7 @@
         "value": {
           "type": "weighted_values",
           "value": {
-            "hashByPropertyName": "user.a.b",
+            "hashByPropertyName": "user.id",
             "weightedValues": [
               {
                 "value": {

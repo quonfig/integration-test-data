@@ -52,7 +52,7 @@
           "value": {
             "type": "weighted_values",
             "value": {
-              "hashByPropertyName": "ghost.prop",
+              "hashByPropertyName": "user.id",
               "weightedValues": [
                 {
                   "value": {

@@ -46,7 +46,7 @@
           "value": {
             "type": "weighted_values",
             "value": {
-              "hashByPropertyName": "org.tier",
+              "hashByPropertyName": ".id",
               "weightedValues": [
                 {
                   "value": {

@@ -64,7 +64,7 @@
         "value": {
           "type": "weighted_values",
           "value": {
-            "hashByPropertyName": "key",
+            "hashByPropertyName": "plan",
             "weightedValues": [
               {
                 "value": {

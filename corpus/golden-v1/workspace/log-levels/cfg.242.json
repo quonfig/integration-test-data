@@ -22,7 +22,7 @@
           "value": {
             "type": "weighted_values",
             "value": {
-              "hashByPropertyName": "user.plan",
+              "hashByPropertyName": "org.key",
               "weightedValues": [
                 {
                   "value": {

@@ -58,7 +58,7 @@
           "value": {
             "type": "weighted_values",
             "value": {
-              "hashByPropertyName": "plan",
+              "hashByPropertyName": "user.version",
               "weightedValues": [
                 {
                   "value": {

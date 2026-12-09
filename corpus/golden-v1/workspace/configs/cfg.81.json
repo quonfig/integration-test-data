@@ -21,7 +21,7 @@
         "value": {
           "type": "weighted_values",
           "value": {
-            "hashByPropertyName": "reforge.current-time",
+            "hashByPropertyName": "user.age",
             "weightedValues": [
               {
                 "value": {

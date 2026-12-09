@@ -26,7 +26,7 @@
         ],
         "value": {
           "type": "int",
-          "value": "9007199254740993"
+          "value": "9007199254740991"
         }
       },
       {
@@ -45,7 +45,7 @@
         "value": {
           "type": "weighted_values",
           "value": {
-            "hashByPropertyName": "reforge.current-time",
+            "hashByPropertyName": "user.age",
             "weightedValues": [
               {
                 "value": {
@@ -114,7 +114,7 @@
         ],
         "value": {
           "type": "int",
-          "value": "9007199254740993"
+          "value": "9007199254740991"
         }
       }
     ]

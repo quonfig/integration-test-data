@@ -15,7 +15,7 @@
         "value": {
           "type": "weighted_values",
           "value": {
-            "hashByPropertyName": "quonfig.current-time",
+            "hashByPropertyName": "org.key",
             "weightedValues": [
               {
                 "value": {

@@ -16,7 +16,7 @@
         "value": {
           "type": "weighted_values",
           "value": {
-            "hashByPropertyName": "device.version",
+            "hashByPropertyName": "user.plan",
             "weightedValues": [
               {
                 "value": {

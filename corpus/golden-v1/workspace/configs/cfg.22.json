@@ -109,7 +109,7 @@
         "value": {
           "type": "weighted_values",
           "value": {
-            "hashByPropertyName": "user.plan",
+            "hashByPropertyName": "user.age",
             "weightedValues": [
               {
                 "value": {

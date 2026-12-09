@@ -61,7 +61,7 @@
         "value": {
           "type": "weighted_values",
           "value": {
-            "hashByPropertyName": "prefab.current-time",
+            "hashByPropertyName": "org.id",
             "weightedValues": [
               {
                 "value": {
@@ -124,7 +124,7 @@
         "value": {
           "type": "weighted_values",
           "value": {
-            "hashByPropertyName": "user.email",
+            "hashByPropertyName": "org.key",
             "weightedValues": [
               {
                 "value": {

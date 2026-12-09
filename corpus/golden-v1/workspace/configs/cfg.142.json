@@ -47,7 +47,7 @@
         "value": {
           "type": "weighted_values",
           "value": {
-            "hashByPropertyName": "org.id",
+            "hashByPropertyName": "request.method",
             "weightedValues": [
               {
                 "value": {

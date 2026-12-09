@@ -33,7 +33,7 @@
           "value": {
             "type": "weighted_values",
             "value": {
-              "hashByPropertyName": "user.",
+              "hashByPropertyName": "device.version",
               "weightedValues": [
                 {
                   "value": {

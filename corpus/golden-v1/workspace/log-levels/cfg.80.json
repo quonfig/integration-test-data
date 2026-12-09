@@ -108,7 +108,7 @@
         "value": {
           "type": "weighted_values",
           "value": {
-            "hashByPropertyName": "org.tier",
+            "hashByPropertyName": "user.age",
             "weightedValues": [
               {
                 "value": {

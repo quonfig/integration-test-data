@@ -23,7 +23,7 @@
           "value": {
             "type": "weighted_values",
             "value": {
-              "hashByPropertyName": "device.version",
+              "hashByPropertyName": "org.tier",
               "weightedValues": [
                 {
                   "value": {
@@ -89,7 +89,7 @@
           "value": {
             "type": "weighted_values",
             "value": {
-              "hashByPropertyName": "reforge.current-time",
+              "hashByPropertyName": "user.created",
               "weightedValues": [
                 {
                   "value": {

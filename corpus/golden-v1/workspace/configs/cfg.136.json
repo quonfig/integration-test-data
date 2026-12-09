@@ -57,7 +57,7 @@
         "value": {
           "type": "weighted_values",
           "value": {
-            "hashByPropertyName": "device.os",
+            "hashByPropertyName": "device.version",
             "weightedValues": [
               {
                 "value": {

@@ -87,15 +87,18 @@ const listProp = "user.tags"
 const listField = "tags"
 
 // hashProps are the hashByPropertyName candidates: every property except the
-// list-valued one and the empty name. REWORK: the hash input is the
-// property's string form, and a list has none that every SDK shares; and
-// sdk-go reads an empty hashByPropertyName as "no hash property" (random),
-// which is a representation question, not an evaluation one. A weighted value
-// with no hash property omits the field.
+// list-valued one, the empty name and the current-time properties. REWORK:
+// the hash input is the property's string form, and a list has none that
+// every SDK shares; sdk-go reads an empty hashByPropertyName as "no hash
+// property" (random), which is a representation question, not an evaluation
+// one; and SDKs disagree on whether a hash property resolves current-time to
+// the wall clock (sdk-go hashes "", sdk-python and sdk-net hash the current
+// millisecond), which would make the expected output depend on the clock. A
+// weighted value with no hash property omits the field.
 var hashProps = func() []string {
 	var out []string
 	for _, p := range props {
-		if p != listProp && p != "" {
+		if p != listProp && p != "" && !strings.HasSuffix(p, ".current-time") {
 			out = append(out, p)
 		}
 	}
@@ -196,7 +199,10 @@ func (g *gen) plainValue(vt string) interface{} {
 		case 1:
 			return "not-an-int"
 		case 2:
-			return "9007199254740993" // 2^53+1: exact only as a 64-bit int
+			// 2^53-1, the largest int every SDK holds exactly. REWORK: sdk-go's
+			// generator stored 2^53+1, which a JavaScript number cannot hold
+			// and which is outside the int grammar qfg verify accepts.
+			return "9007199254740991"
 		default:
 			return strconv.Itoa(g.r.Intn(1000) - 100)
 		}

@@ -42,7 +42,7 @@
           "value": {
             "type": "weighted_values",
             "value": {
-              "hashByPropertyName": "user.age",
+              "hashByPropertyName": "user.",
               "weightedValues": [
                 {
                   "value": {
@@ -90,7 +90,7 @@
           "value": {
             "type": "weighted_values",
             "value": {
-              "hashByPropertyName": "user.created",
+              "hashByPropertyName": "user.a",
               "weightedValues": [
                 {
                   "value": {

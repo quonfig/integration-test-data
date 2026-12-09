@@ -71,7 +71,7 @@
         "value": {
           "type": "weighted_values",
           "value": {
-            "hashByPropertyName": "user.created",
+            "hashByPropertyName": "request.method",
             "weightedValues": [
               {
                 "value": {

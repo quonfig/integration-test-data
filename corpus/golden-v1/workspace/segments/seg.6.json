@@ -62,7 +62,7 @@
         "value": {
           "type": "weighted_values",
           "value": {
-            "hashByPropertyName": "request.method",
+            "hashByPropertyName": "user.email",
             "weightedValues": [
               {
                 "value": {

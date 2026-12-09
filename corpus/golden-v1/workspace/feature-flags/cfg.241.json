@@ -70,7 +70,7 @@
         "value": {
           "type": "weighted_values",
           "value": {
-            "hashByPropertyName": "org.key",
+            "hashByPropertyName": "plan",
             "weightedValues": [
               {
                 "value": {

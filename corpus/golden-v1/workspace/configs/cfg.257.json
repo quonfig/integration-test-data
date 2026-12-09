@@ -23,7 +23,7 @@
           "value": {
             "type": "weighted_values",
             "value": {
-              "hashByPropertyName": "reforge.current-time",
+              "hashByPropertyName": "user.id",
               "weightedValues": [
                 {
                   "value": {
@@ -110,7 +110,7 @@
         "value": {
           "type": "weighted_values",
           "value": {
-            "hashByPropertyName": "user.age",
+            "hashByPropertyName": "device.version",
             "weightedValues": [
               {
                 "value": {

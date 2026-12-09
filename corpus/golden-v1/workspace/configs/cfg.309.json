@@ -131,7 +131,7 @@
         "value": {
           "type": "weighted_values",
           "value": {
-            "hashByPropertyName": "quonfig.current-time",
+            "hashByPropertyName": ".id",
             "weightedValues": [
               {
                 "value": {

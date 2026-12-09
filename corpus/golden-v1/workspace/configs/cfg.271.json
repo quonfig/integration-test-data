@@ -47,7 +47,7 @@
           "value": {
             "type": "weighted_values",
             "value": {
-              "hashByPropertyName": "request.status",
+              "hashByPropertyName": "user.a",
               "weightedValues": [
                 {
                   "value": {
@@ -102,7 +102,7 @@
         "value": {
           "type": "weighted_values",
           "value": {
-            "hashByPropertyName": "user.a",
+            "hashByPropertyName": "user.id",
             "weightedValues": [
               {
                 "value": {

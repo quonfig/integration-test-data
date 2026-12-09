@@ -37,7 +37,7 @@
         "value": {
           "type": "weighted_values",
           "value": {
-            "hashByPropertyName": "device.version",
+            "hashByPropertyName": "request.status",
             "weightedValues": [
               {
                 "value": {
@@ -103,7 +103,7 @@
         "value": {
           "type": "weighted_values",
           "value": {
-            "hashByPropertyName": "quonfig.current-time",
+            "hashByPropertyName": "user.id",
             "weightedValues": [
               {
                 "value": {

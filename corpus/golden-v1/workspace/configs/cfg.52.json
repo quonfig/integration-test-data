@@ -63,7 +63,7 @@
           "value": {
             "type": "weighted_values",
             "value": {
-              "hashByPropertyName": "request.status",
+              "hashByPropertyName": ".id",
               "weightedValues": [
                 {
                   "value": {

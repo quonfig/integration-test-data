@@ -27,7 +27,7 @@
           "value": {
             "type": "weighted_values",
             "value": {
-              "hashByPropertyName": "user.id",
+              "hashByPropertyName": "org.id",
               "weightedValues": [
                 {
                   "value": {

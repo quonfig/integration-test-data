@@ -50,7 +50,7 @@
           "value": {
             "type": "weighted_values",
             "value": {
-              "hashByPropertyName": "user.id",
+              "hashByPropertyName": "user.created",
               "weightedValues": [
                 {
                   "value": {

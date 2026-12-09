@@ -68,7 +68,7 @@
           "value": {
             "type": "weighted_values",
             "value": {
-              "hashByPropertyName": "user.age",
+              "hashByPropertyName": "ghost.prop",
               "weightedValues": [
                 {
                   "value": {

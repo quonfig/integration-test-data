@@ -16,7 +16,7 @@
         "value": {
           "type": "weighted_values",
           "value": {
-            "hashByPropertyName": "user.id",
+            "hashByPropertyName": "user.plan",
             "weightedValues": [
               {
                 "value": {
@@ -29,7 +29,7 @@
                 "value": {
                   "confidential": true,
                   "type": "int",
-                  "value": "9007199254740993"
+                  "value": "9007199254740991"
                 },
                 "weight": 19
               }

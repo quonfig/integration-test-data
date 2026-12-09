@@ -56,7 +56,7 @@
         "value": {
           "type": "weighted_values",
           "value": {
-            "hashByPropertyName": "prefab.current-time",
+            "hashByPropertyName": "request.status",
             "weightedValues": [
               {
                 "value": {
@@ -85,7 +85,7 @@
         "value": {
           "type": "weighted_values",
           "value": {
-            "hashByPropertyName": "request.status",
+            "hashByPropertyName": "user.created",
             "weightedValues": [
               {
                 "value": {

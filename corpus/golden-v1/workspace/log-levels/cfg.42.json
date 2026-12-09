@@ -96,7 +96,7 @@
           "value": {
             "type": "weighted_values",
             "value": {
-              "hashByPropertyName": "user.email",
+              "hashByPropertyName": "device.version",
               "weightedValues": [
                 {
                   "value": {

@@ -90,7 +90,10 @@ then run every read of the case.
      context with no properties.
 3. **Reads.** Through the public client only:
    - `get` with `type` `STRING`, `INT`, `BOOLEAN`, `DOUBLE`, `STRING_LIST`,
-     `DURATION`, `JSON`: the SDK's typed getter for that type.
+     `DURATION`, `JSON`: the SDK's typed getter for that type, the same
+     getter `tests/eval/get.yaml` uses for that `type` in that SDK's
+     generated tests. In sdk-node, `INT` is `getInt` and `DOUBLE` is
+     `getNumber`.
    - `enabled`: the SDK's feature-enabled check.
 
 ### Context values
@@ -130,16 +133,22 @@ not, `error` is the class of the failure, from the vocabulary
 | `unable_to_decrypt` | a value that cannot be decrypted, including one that carries `decryptWith` | `ErrUnableToDecrypt` |
 
 An SDK whose typed getter returns null without saying why gets the class from
-its public raising or details form of the same read (`get_or_raise`,
-`*OrThrow`, the details API's error); the class must come from the public
-API, not from internals.
+the public raising form of the same read: the form `tests/eval/get_or_raise.yaml`
+drives, with the per-SDK mapping from class to exception (or, in sdk-node,
+to the error message of a client built with `onNoDefault: "error"`) in
+`generators/src/shared/error-mapping.ts`. The class must come from the public
+API, not from internals. Known gap: sdk-python raises `QuonfigKeyNotFoundError`
+for both `missing_default` and `unable_to_coerce_env_var`, so it cannot tell
+them apart until it gets its own coercion error class (that mapping already
+says so); until then it fails the reads whose class is
+`unable_to_coerce_env_var`.
 
 `value` by type:
 
 | Type | `value` |
 |---|---|
 | `STRING` | JSON string |
-| `INT` | JSON integer, exact. Values beyond ±2^53 occur (9007199254740993) and must compare exactly: parse the expected token as a 64-bit integer, not a double. |
+| `INT` | JSON integer, exact. Every one is within ±(2^53-1) (the largest is 9007199254740991), so a JavaScript number holds it exactly. |
 | `BOOLEAN` | `true` / `false` |
 | `DOUBLE` | JSON number in the canonical double form below; compare as binary64 equality |
 | `STRING_LIST` | JSON array of strings, in order |
@@ -160,6 +169,24 @@ and every number written as an integer when it is whole and within ±2^53,
 otherwise as a canonical double. Compare structurally: objects by key set and
 values, arrays in order, numbers by numeric value, regardless of whether your
 JSON parser hands back an integer or a double.
+
+### Hash input of a weighted value
+
+A weighted value with a `hashByPropertyName` picks its variant from a hash of
+the config key followed by the string form of that property's context value.
+Every SDK must build the same string:
+
+| Context value | String form |
+|---|---|
+| missing, or `null` | `""` |
+| string | the string itself |
+| integer | decimal digits, with a leading `-` when negative (`42`, `1234567`) |
+| double | the canonical double form below without the trailing `.0` rule: shortest round-trip digits (`17.75`, `0.25`); a whole double is written as its integer digits (`3`, not `3.0`) |
+| boolean | `true` / `false`, lower case as in JSON |
+
+Lists are never a hash input in this corpus, and neither are the
+`*.current-time` properties (see "Clock-dependent operators"). The hash
+itself is the one `tests/eval/get_weighted_values.yaml` pins.
 
 ### `enabled`
 
@@ -197,7 +224,10 @@ The `*.current-time` properties (`quonfig.current-time`,
 They are only paired with operators whose answer cannot depend on the exact
 millisecond, against far-past and far-future operands (2020-01-01 and
 2999-01-01, small integers), so every case gives the same answer on any day
-between now and 2999.
+between now and 2999. They are never a weighted value's `hashByPropertyName`:
+SDKs disagree on whether a hash property resolves them to the clock (sdk-go
+hashes `""`; sdk-python and sdk-net hash the current millisecond), and either
+way the expected output could not be fixed in a file.
 
 ## Determinism and regenerating
 
@@ -248,6 +278,8 @@ reworked, never silently dropped; the places are marked `REWORK` in
 | Weights 0 to 999, empty weighted lists, all-zero weights | 1 to 3 variants; weights all equal and positive, or summing to exactly 100000 (zeros allowed, at least one positive) | The rollout data model. Empty and all-zero lists hit the evaluator's "should not normally be reached" fallback, which is not a contract. |
 | Weighted values with no hash property inside segments | Segments' weighted values always have a hash property | Keeps each evaluation to one random choice, so `expected_one_of` is exact. Top-level configs keep both kinds. |
 | `hashByPropertyName` drawn from every property, including `""` and `user.tags` | Never `""` (a weighted value with no hash property omits the field) and never `user.tags` | sdk-go reads `""` as "no hash property"; whether an empty name means that is a representation question, not an evaluation one. A list has no shared hash input form. |
+| `hashByPropertyName` of `quonfig.current-time`, `prefab.current-time` or `reforge.current-time` | Never | sdk-go's weighted hash does not treat them as the clock (it hashes `""`), sdk-python and sdk-net do, so the answer would depend on the wall clock in those SDKs. |
+| Stored int `9007199254740993` (2^53+1) | `9007199254740991` (2^53-1) | A JavaScript number cannot hold 2^53+1, and `qfg verify` rejects ints outside ±(2^53-1). |
 | `GOLD_EMPTY=""` | Removed | An empty environment variable cannot be set from inside a .NET process (`tests/eval/get.yaml` documents the same limit). |
 | Context values of Go types int, int64, uint8, float32, json.Number and whole-number float64 | One JSON integer | JSON cannot tell them apart. Doubles in contexts always have a fractional part, so no SDK has to guess whether `5` is an int. |
 | Map-valued context properties | Removed (that draw is a string) | No cross-SDK string or hash form: sdk-go formats a map with `%v` (`map[k:u1]`). |
@@ -268,14 +300,42 @@ rules' operands. Without this, a random context rarely reaches an
 operator's real comparison: on a first draft of this corpus, flipping
 sdk-go's semver less-than comparison went unnoticed.
 
-Kept as they were, because each is expressible in JSON and its answer is
-evaluation behavior every SDK should agree on: unknown operator
+Kept as they were, because each is expressible in JSON: unknown operator
 (`NOT_A_REAL_OPERATOR`), unknown value type (`mystery_type`), a typed value
 whose `value` is `null`, `provided` with a source other than `ENV_VAR`,
 `decryptWith` on a value, `confidential`, missing ids, missing segments,
 segment cycles, invalid regexes, criteria with no property or no
 `valueToMatch`, deliberately wrong `valueToMatch` shapes, the empty key, the
 empty-named context and property names such as `.id`, `user.` and `""`.
+
+## Open cross-SDK questions
+
+The expected outputs for the shapes below are sdk-go's answers, and other
+SDKs are known to answer differently. No existing `tests/eval` case pins
+them. Each is a cross-SDK decision for Jeff; once decided, the rule goes here
+and the SDKs that disagree are fixed (or the shape is dropped and the corpus
+regenerated). Until then a disagreement on one of these is not yet a bug in
+either SDK.
+
+| Shape | sdk-go (the expected output today) | Known disagreement | Where |
+|---|---|---|---|
+| `IN_SEG` / `NOT_IN_SEG` on a segment whose matching rule value is not a clean bool (provided, malformed, `decryptWith`, `mystery_type`, `null`) | not in the segment | sdk-node: in the segment | 10 of 24 segments carry such a value |
+| `provided` with a `source` other than `ENV_VAR` | `type_mismatch` on every getter | sdk-python: `missing_env_var` (raises `QuonfigEnvVarNotSetError`) | 23 documents carry one (for example `cfg.208`) |
+| Property name `""` | the field `""` of the context named `""` | sdk-python: absent | 17 documents test it |
+| `ENV_VAR` provided value in a `log_level` document | the variable's text as it is | sdk-python: upper-cased | `STRING` reads that reach a variable whose text is not upper case (for example `cfg.32`, `cfg.42`, `cfg.171`, `cfg.197`) |
+| `ENV_VAR` provided value in a `json` document | parsed as JSON (`GOLD_INT` gives `42`) | sdk-python: the raw string | for example `cfg.178` |
+| Boolean hash input | `true` / `false` | sdk-python: `True` / `False` (`str()`) | hashed weighted values whose property holds a bool |
+
+Operator edge semantics that are sdk-go's (and sdk-node's, ported from Go)
+and that no `tests/eval` case pins yet: `HIERARCHICAL_MATCH` is a plain string
+prefix (`u10` matches `u1`); `IN_INT_RANGE` accepts numeric strings while the
+greater/less operators do not; `PROP_BEFORE` / `PROP_AFTER` accept only
+RFC 3339 timestamps or integer milliseconds (`2024-06-01` is not a date), and
+truncate fractional milliseconds; `PROP_MATCHES` and `PROP_DOES_NOT_MATCH` are
+both false on a non-string value or an invalid regex; an unknown operator,
+or a criterion with no `valueToMatch`, is false; a typed value whose `value`
+is `null` is `type_mismatch` on every getter; segment keys are readable
+through the typed getters.
 
 ## How well it catches a change
 
@@ -298,9 +358,9 @@ v2.2.1 with one deliberate bug (not checked in):
 
 <!-- coverage:begin (written by `go run . generate`) -->
 
-Generated by `golden-v1.0.0`, seed 20261204, sdk-go v2.2.1. SHA-256 of the decompressed `cases.jsonl`: `c93b622e5998aeb258a5ba183ac5a481c0f3d7c13d8a50f77372e2696b951324`.
+Generated by `golden-v1.0.0`, seed 20261204, sdk-go v2.2.1. SHA-256 of the decompressed `cases.jsonl`: `68c1e8779a20964baaf22983b69c5c11ff8b7dd0fb3aa09a5564cc29a92510f4`.
 
-Cases whose key's rules (or the segments they reference) use each operator:
+Cases whose key's rules (or the segments they reference) use each operator, counting the rules of every environment (Staging rules included, although the replay builds the client for Production and never runs them):
 
 | Operator | Cases |
 |---|---|
@@ -394,13 +454,13 @@ Reads per getter and outcome class (every case runs every getter, so each row su
 
 | Getter | found | missing_default | missing_env_var | one_of | type_mismatch | unable_to_coerce_env_var | unable_to_decrypt | value false | value true |
 |---|---|---|---|---|---|---|---|---|---|
-| get STRING | 4628 | 4481 | 194 | 297 | 9114 | 919 | 367 | 0 | 0 |
-| get INT | 931 | 4481 | 194 | 180 | 12445 | 1402 | 367 | 0 | 0 |
-| get BOOLEAN | 3096 | 4481 | 194 | 315 | 10628 | 919 | 367 | 0 | 0 |
-| get DOUBLE | 1214 | 4481 | 194 | 180 | 12162 | 1402 | 367 | 0 | 0 |
-| get STRING_LIST | 1427 | 4481 | 194 | 162 | 12450 | 919 | 367 | 0 | 0 |
-| get DURATION | 683 | 4481 | 194 | 158 | 12916 | 1201 | 367 | 0 | 0 |
-| get JSON | 1017 | 4481 | 194 | 230 | 12792 | 919 | 367 | 0 | 0 |
-| enabled | 0 | 0 | 0 | 157 | 0 | 0 | 0 | 18420 | 1423 |
+| get STRING | 4625 | 4481 | 187 | 297 | 9125 | 918 | 367 | 0 | 0 |
+| get INT | 936 | 4481 | 187 | 180 | 12453 | 1396 | 367 | 0 | 0 |
+| get BOOLEAN | 3094 | 4481 | 187 | 315 | 10638 | 918 | 367 | 0 | 0 |
+| get DOUBLE | 1222 | 4481 | 187 | 180 | 12167 | 1396 | 367 | 0 | 0 |
+| get STRING_LIST | 1440 | 4481 | 187 | 162 | 12445 | 918 | 367 | 0 | 0 |
+| get DURATION | 686 | 4481 | 187 | 158 | 12926 | 1195 | 367 | 0 | 0 |
+| get JSON | 1016 | 4481 | 187 | 230 | 12801 | 918 | 367 | 0 | 0 |
+| enabled | 0 | 0 | 0 | 157 | 0 | 0 | 0 | 18424 | 1419 |
 
 <!-- coverage:end -->

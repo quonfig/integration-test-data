@@ -132,7 +132,7 @@ func (c *coverage) markdown(cases []byte) string {
 	for _, op := range operators {
 		ops[op] = c.byOperator[op]
 	}
-	table(&b, "Cases whose key's rules (or the segments they reference) use each operator:", "Operator", ops)
+	table(&b, "Cases whose key's rules (or the segments they reference) use each operator, counting the rules of every environment (Staging rules included, although the replay builds the client for Production and never runs them):", "Operator", ops)
 	table(&b, "Cases per document value type:", "valueType", c.byValueType)
 	table(&b, "Cases per document type:", "type", c.byDocType)
 	table(&b, "Cases per context-tier combination (block = read through `withContext(block)`):", "Tiers", c.byTiers)
