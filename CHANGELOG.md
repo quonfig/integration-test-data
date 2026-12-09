@@ -18,6 +18,17 @@ Areas used below:
 
 ## Unreleased
 
+- **Bench** (qfg-hcu43.1): new `bench/` directory, the canonical benchmark
+  workload every backend SDK runs. `bench/workspace/` is a datadir workspace
+  (passes `qfg verify --strict`) holding `bench.flag.static`,
+  `bench.flag.targeted`, segment `bench.segment.beta`, `log-level.app` (the
+  four-rule document from sdk-go's `logLevelEnvelope`) and an unread
+  `bench.config.string`. `bench/scenarios.yaml` defines four scenarios
+  (`flag-static`, `flag-targeted`, `log-level`, `miss`) with their contexts
+  and expected values; `bench/README.md` holds the runner rules and the
+  JSON-lines output format. Self-check: `generators/src/shared/bench-scenarios.test.ts`.
+  Adds files only: nothing under `tests/` or `data/` changed, so the eval
+  corpus is unchanged and no SDK needs to do anything on bump.
 - **Eval corpus**: new `corpus/golden-v1/` (qfg-hcu43.2), the golden
   evaluation corpus: a generated datadir workspace (320 configs, 24
   segments), 20,000 cases in `cases.jsonl.gz` (every typed getter and

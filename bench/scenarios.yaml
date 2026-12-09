@@ -1,0 +1,166 @@
+# Canonical SDK benchmark scenarios (qfg-hcu43.1).
+#
+# Every backend SDK's benchmark runner loads ./workspace through its public
+# datadir loader (environment below) and runs these scenarios through its
+# public typed getter. Rules for the runners are in README.md.
+#
+# Expected results are the same for every SDK. There is no per-SDK exception
+# list: an SDK that returns something else has a bug.
+#
+# Schema:
+#   version:      integer, bumped when a scenario's meaning changes
+#   workspace:    path to the datadir workspace, relative to this file
+#   environment:  environment the runner passes to the datadir client
+#   scenarios[]:
+#     id:             scenario id, reported as "scenario" in runner output
+#     key:            config key read on every operation
+#     getter:         typed getter to call: bool | string
+#     global_context: context set on the client at construction, or null.
+#                     Map of context name -> map of property -> value.
+#     headline_case:  the case the docs table reports
+#     cases[]:
+#       id:       case id, reported as "case" in runner output
+#       context:  per-call context, or null for "no per-call context"
+#       expected: exactly one of
+#                   value: the value the getter must return
+#                   one_of: the value must be one of these (random-per-call
+#                           weighted values with no hash property)
+#                   found: false  the key does not exist; the getter must
+#                           report "not found" in the SDK's normal way
+#
+# Runners check every case's result once, before warmup, and fail the run
+# on a mismatch. A benchmark that returns the wrong answer measures nothing.
+
+version: 1
+workspace: workspace
+environment: Production
+
+scenarios:
+  # The floor: what a kill switch costs. One ALWAYS_TRUE rule, no context.
+  - id: flag-static
+    key: bench.flag.static
+    getter: bool
+    global_context: null
+    headline_case: static
+    cases:
+      - id: static
+        context: null
+        expected:
+          value: true
+
+  # The typical production flag. Rules, in order:
+  #   1. user.key PROP_IS_ONE_OF 50 keys (acct-0001 .. acct-0050) -> true
+  #   2. IN_SEG bench.segment.beta (user.plan one of enterprise, beta) -> true
+  #   3. user.country one of US, CA -> weighted 25% true / 75% false,
+  #      hashed on user.key: murmur3("bench.flag.targeted" + user.key)
+  #   4. ALWAYS_TRUE -> false
+  # Hash fractions: visitor-1 = 0.1271 (true), visitor-2 = 0.7310 (false).
+  # The headline case "default" walks all four rules.
+  - id: flag-targeted
+    key: bench.flag.targeted
+    getter: bool
+    global_context: null
+    headline_case: default
+    cases:
+      - id: listed
+        context:
+          user:
+            key: acct-0037
+            country: DE
+            plan: free
+        expected:
+          value: true
+      - id: segment
+        context:
+          user:
+            key: visitor-3
+            country: DE
+            plan: enterprise
+        expected:
+          value: true
+      - id: rollout-in
+        context:
+          user:
+            key: visitor-1
+            country: US
+            plan: free
+        expected:
+          value: true
+      - id: rollout-out
+        context:
+          user:
+            key: visitor-2
+            country: US
+            plan: free
+        expected:
+          value: false
+      - id: default
+        context:
+          user:
+            key: visitor-3
+            country: DE
+            plan: free
+        expected:
+          value: false
+
+  # The per-request and per-log-line path. Same document as sdk-go's
+  # eval_hot_path_test.go logLevelEnvelope (continuity with sdk-go #58):
+  #   a. request.status >= 400                 -> DEBUG
+  #   b. request.method one of OPTIONS         -> WARN
+  #   c. request.route one of eval-with-context -> weighted 50/50 INFO/WARN,
+  #      no hash property, so random on every evaluation
+  #   d. ALWAYS_TRUE                           -> DEBUG
+  # The headline case "d" walks all four rules.
+  - id: log-level
+    key: log-level.app
+    getter: string
+    global_context:
+      app:
+        key: api
+        role: primary
+    headline_case: d
+    cases:
+      - id: a
+        context:
+          request:
+            status: 500
+            method: GET
+            route: configs
+        expected:
+          value: DEBUG
+      - id: b
+        context:
+          request:
+            status: 204
+            method: OPTIONS
+            route: configs
+        expected:
+          value: WARN
+      - id: c
+        context:
+          request:
+            status: 200
+            method: GET
+            route: eval-with-context
+        expected:
+          one_of: [INFO, WARN]
+      - id: d
+        context:
+          request:
+            status: 200
+            method: GET
+            route: configs
+        expected:
+          value: DEBUG
+
+  # The error path, hit constantly by logger hierarchies walking ancestors.
+  - id: miss
+    key: bench.does.not.exist
+    getter: bool
+    global_context: null
+    headline_case: miss
+    cases:
+      - id: miss
+        context: null
+        expected:
+          found: false
