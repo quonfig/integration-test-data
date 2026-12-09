@@ -1,0 +1,144 @@
+{
+  "id": "1203",
+  "projectId": "golden",
+  "key": "cfg.203",
+  "type": "config",
+  "valueType": "duration",
+  "sendToClientSdk": true,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_IS_ONE_OF",
+            "propertyName": "user.email",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "2020-01-01T00:00:00Z"
+              ]
+            }
+          },
+          {
+            "operator": "PROP_STARTS_WITH_ONE_OF",
+            "propertyName": "plan",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "1234567"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "duration",
+                  "value": "P1D"
+                },
+                "weight": 29270
+              },
+              {
+                "value": {
+                  "type": "duration",
+                  "value": "P1DT6H"
+                },
+                "weight": 65981
+              },
+              {
+                "value": {
+                  "type": "duration",
+                  "value": "P1DT6H"
+                },
+                "weight": 4749
+              }
+            ]
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_IS_ONE_OF",
+            "propertyName": "plan",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "u1",
+                "42"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "duration",
+          "value": "PT5S"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_BEFORE",
+            "propertyName": "user.a.b",
+            "valueToMatch": {
+              "type": "string",
+              "value": "2999-01-01T00:00:00Z"
+            }
+          },
+          {
+            "operator": "PROP_BEFORE",
+            "propertyName": "user.created",
+            "valueToMatch": {
+              "type": "int",
+              "value": "1577836800000"
+            }
+          }
+        ],
+        "value": {
+          "type": "duration",
+          "value": "P1DT6H"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "duration",
+          "value": "PT0.5S"
+        }
+      }
+    ]
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "duration",
+        "value": "P1D"
+      }
+    },
+    {
+      "value": {
+        "type": "duration",
+        "value": "P1DT6H"
+      }
+    },
+    {
+      "value": {
+        "type": "duration",
+        "value": "PT5S"
+      }
+    },
+    {
+      "value": {
+        "type": "duration",
+        "value": "PT0.5S"
+      }
+    }
+  ]
+}

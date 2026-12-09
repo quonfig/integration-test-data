@@ -1,0 +1,45 @@
+{
+  "id": "1137",
+  "projectId": "golden",
+  "key": "cfg.137",
+  "type": "config",
+  "valueType": "log_level",
+  "sendToClientSdk": true,
+  "environments": [
+    {
+      "id": "production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "IN_SEG",
+              "valueToMatch": {
+                "type": "string",
+                "value": "seg.8"
+              }
+            }
+          ],
+          "value": {
+            "type": "log_level",
+            "value": "WARN"
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "log_level",
+          "value": "ERROR"
+        }
+      }
+    ]
+  }
+}

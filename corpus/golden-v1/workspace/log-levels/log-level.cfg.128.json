@@ -1,0 +1,27 @@
+{
+  "id": "1128",
+  "projectId": "golden",
+  "key": "log-level.cfg.128",
+  "type": "log_level",
+  "valueType": "log_level",
+  "sendToClientSdk": true,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "IN_SEG",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.13"
+            }
+          }
+        ],
+        "value": {
+          "type": "log_level",
+          "value": "INFO"
+        }
+      }
+    ]
+  }
+}

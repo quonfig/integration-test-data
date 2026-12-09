@@ -1,0 +1,59 @@
+{
+  "id": "1267",
+  "projectId": "golden",
+  "key": "cfg.267",
+  "type": "config",
+  "valueType": "bool",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_MATCHES",
+            "propertyName": "user.plan",
+            "valueToMatch": {
+              "type": "string",
+              "value": ".*@example\\.com"
+            }
+          },
+          {
+            "operator": "PROP_MATCHES",
+            "propertyName": "user.email",
+            "valueToMatch": {
+              "type": "string",
+              "value": ".*@example\\.com"
+            }
+          }
+        ],
+        "value": {
+          "type": "bool",
+          "value": true
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "IS_PRESENT",
+            "propertyName": "org.key"
+          }
+        ],
+        "value": {
+          "type": "bool",
+          "value": false
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "bool",
+          "value": true
+        }
+      }
+    ]
+  }
+}

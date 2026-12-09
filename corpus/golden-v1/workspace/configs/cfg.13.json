@@ -1,0 +1,43 @@
+{
+  "id": "1013",
+  "projectId": "golden",
+  "key": "cfg.13",
+  "type": "config",
+  "valueType": "json",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "IS_PRESENT",
+            "propertyName": "org.key"
+          }
+        ],
+        "value": {
+          "type": "provided",
+          "value": {
+            "lookup": "GOLD_STR",
+            "source": "ENV_VAR"
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "json",
+          "value": [
+            "1.2.3",
+            4,
+            false,
+            null
+          ]
+        }
+      }
+    ]
+  }
+}

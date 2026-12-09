@@ -1,0 +1,47 @@
+{
+  "id": "1083",
+  "projectId": "golden",
+  "key": "log-level.cfg.83",
+  "type": "log_level",
+  "valueType": "log_level",
+  "sendToClientSdk": true,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_MATCHES",
+            "propertyName": "user.email",
+            "valueToMatch": {
+              "type": "string",
+              "value": "^[0-9]+$"
+            }
+          },
+          {
+            "operator": "PROP_GREATER_THAN_OR_EQUAL",
+            "propertyName": "request.status",
+            "valueToMatch": {
+              "type": "double",
+              "value": "84.5"
+            }
+          }
+        ],
+        "value": {
+          "type": "log_level",
+          "value": "WARN"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "log_level",
+          "value": "DEBUG"
+        }
+      }
+    ]
+  }
+}

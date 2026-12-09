@@ -1,0 +1,94 @@
+{
+  "id": "1119",
+  "projectId": "golden",
+  "key": "cfg.119",
+  "type": "feature_flag",
+  "valueType": "bool",
+  "environments": [
+    {
+      "id": "staging",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "PROP_MATCHES",
+              "propertyName": "user.plan",
+              "valueToMatch": {
+                "type": "string",
+                "value": ""
+              }
+            },
+            {
+              "operator": "IS_NOT_PRESENT",
+              "propertyName": "user.a"
+            }
+          ],
+          "value": {
+            "type": "bool",
+            "value": false
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_GREATER_THAN_OR_EQUAL",
+              "propertyName": "reforge.current-time",
+              "valueToMatch": {
+                "type": "int",
+                "value": "0"
+              }
+            },
+            {
+              "operator": "PROP_IS_ONE_OF",
+              "propertyName": "org.key",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "u3",
+                  "GET"
+                ]
+              }
+            }
+          ],
+          "value": {
+            "type": "bool",
+            "value": true
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "IN_INT_RANGE",
+              "propertyName": "user.tags",
+              "valueToMatch": {
+                "type": "int_range",
+                "value": {
+                  "end": 223
+                }
+              }
+            }
+          ],
+          "value": {
+            "type": "bool",
+            "value": true
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "bool",
+          "value": true
+        }
+      }
+    ]
+  }
+}

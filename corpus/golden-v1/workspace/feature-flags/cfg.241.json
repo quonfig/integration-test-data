@@ -1,0 +1,73 @@
+{
+  "id": "1241",
+  "projectId": "golden",
+  "key": "cfg.241",
+  "type": "feature_flag",
+  "valueType": "bool",
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_STARTS_WITH_ONE_OF",
+            "propertyName": "user.created",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "1234567",
+                "free"
+              ]
+            }
+          },
+          {
+            "operator": "PROP_BEFORE",
+            "propertyName": "org.id",
+            "valueToMatch": {
+              "type": "int",
+              "value": "1577836800000"
+            }
+          }
+        ],
+        "value": {
+          "type": "bool",
+          "value": true
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "bool",
+                  "value": true
+                },
+                "weight": 0
+              },
+              {
+                "value": {
+                  "type": "bool",
+                  "value": true
+                },
+                "weight": 65130
+              },
+              {
+                "value": {
+                  "type": "bool",
+                  "value": true
+                },
+                "weight": 34870
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "id": "1309",
+  "projectId": "golden",
+  "key": "cfg.309",
+  "type": "config",
+  "valueType": "string",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_GREATER_THAN",
+            "propertyName": "device.version",
+            "valueToMatch": {
+              "type": "int",
+              "value": "21"
+            }
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "string",
+                  "value": "u2"
+                },
+                "weight": 30
+              },
+              {
+                "value": {
+                  "type": "string",
+                  "value": "1234567"
+                },
+                "weight": 30
+              },
+              {
+                "value": {
+                  "type": "string",
+                  "value": "1234567"
+                },
+                "weight": 30
+              }
+            ]
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "string",
+          "value": "enterprise"
+        }
+      }
+    ]
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "string",
+        "value": "u2"
+      }
+    },
+    {
+      "value": {
+        "type": "string",
+        "value": "1234567"
+      }
+    },
+    {
+      "value": {
+        "type": "string",
+        "value": "enterprise"
+      }
+    }
+  ]
+}

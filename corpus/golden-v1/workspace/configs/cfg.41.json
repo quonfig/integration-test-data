@@ -1,0 +1,128 @@
+{
+  "id": "1041",
+  "projectId": "golden",
+  "key": "cfg.41",
+  "type": "config",
+  "valueType": "string",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_MATCHES",
+            "propertyName": "quonfig.current-time",
+            "valueToMatch": {
+              "type": "string",
+              "value": "pro|free"
+            }
+          },
+          {
+            "operator": "PROP_ENDS_WITH_ONE_OF",
+            "propertyName": "org.key",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "free",
+                "enterprise"
+              ]
+            }
+          },
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "org.tier",
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "string",
+                  "value": "u1"
+                },
+                "weight": 779
+              },
+              {
+                "value": {
+                  "type": "string",
+                  "value": "OPTIONS"
+                },
+                "weight": 779
+              },
+              {
+                "value": {
+                  "type": "string",
+                  "value": "enterprise"
+                },
+                "weight": 779
+              }
+            ]
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_CONTAINS_ONE_OF",
+            "propertyName": "user.id",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "ios"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "string",
+          "value": "android"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "string",
+          "value": "u2"
+        }
+      }
+    ]
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "string",
+        "value": "u1"
+      }
+    },
+    {
+      "value": {
+        "type": "string",
+        "value": "OPTIONS"
+      }
+    },
+    {
+      "value": {
+        "type": "string",
+        "value": "enterprise"
+      }
+    },
+    {
+      "value": {
+        "type": "string",
+        "value": "android"
+      }
+    },
+    {
+      "value": {
+        "type": "string",
+        "value": "u2"
+      }
+    }
+  ]
+}

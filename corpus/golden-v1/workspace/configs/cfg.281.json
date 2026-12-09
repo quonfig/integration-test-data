@@ -1,0 +1,64 @@
+{
+  "id": "1281",
+  "projectId": "golden",
+  "key": "cfg.281",
+  "type": "config",
+  "valueType": "log_level",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "NOT_IN_SEG",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.16"
+            }
+          }
+        ],
+        "value": {
+          "type": "log_level",
+          "value": "WARN"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_IS_ONE_OF",
+            "propertyName": "user.plan",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "pro",
+                ""
+              ]
+            }
+          },
+          {
+            "operator": "NOT_IN_SEG",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.9"
+            }
+          }
+        ],
+        "value": {
+          "type": "log_level",
+          "value": "ERROR"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "log_level",
+          "value": "ERROR"
+        }
+      }
+    ]
+  }
+}

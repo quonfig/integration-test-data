@@ -1,0 +1,181 @@
+{
+  "id": "1157",
+  "projectId": "golden",
+  "key": "cfg.157",
+  "type": "config",
+  "valueType": "double",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "production",
+      "rules": [
+        {
+          "criteria": [],
+          "value": {
+            "type": "double",
+            "value": "102.625"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_GREATER_THAN",
+              "propertyName": "user.a.b",
+              "valueToMatch": {
+                "type": "int",
+                "value": "382"
+              }
+            },
+            {
+              "operator": "PROP_DOES_NOT_END_WITH_ONE_OF",
+              "propertyName": "key",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "true",
+                  "u3",
+                  "free"
+                ]
+              }
+            }
+          ],
+          "value": {
+            "type": "double",
+            "value": "3.0"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_GREATER_THAN_OR_EQUAL",
+              "propertyName": "user.age",
+              "valueToMatch": {
+                "type": "int",
+                "value": "99"
+              }
+            }
+          ],
+          "value": {
+            "type": "double",
+            "value": "2.5"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "double",
+            "value": "1e300"
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_DOES_NOT_CONTAIN_ONE_OF",
+            "propertyName": "org.key",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "alice@example.com",
+                "OPTIONS",
+                "u1"
+              ]
+            }
+          },
+          {
+            "operator": "PROP_SEMVER_GREATER_THAN",
+            "propertyName": "device.version",
+            "valueToMatch": {
+              "type": "string",
+              "value": "2.0.0-rc.1"
+            }
+          },
+          {
+            "operator": "PROP_DOES_NOT_START_WITH_ONE_OF",
+            "propertyName": "org.tier",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "u3"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "user.email",
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "double",
+                  "value": "2.5"
+                },
+                "weight": 231
+              },
+              {
+                "value": {
+                  "confidential": true,
+                  "type": "double",
+                  "value": "17.875"
+                },
+                "weight": 231
+              }
+            ]
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "double",
+          "value": "3.0"
+        }
+      }
+    ]
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "double",
+        "value": "2.5"
+      }
+    },
+    {
+      "value": {
+        "type": "double",
+        "value": "17.875"
+      }
+    },
+    {
+      "value": {
+        "type": "double",
+        "value": "3.0"
+      }
+    },
+    {
+      "value": {
+        "type": "double",
+        "value": "102.625"
+      }
+    },
+    {
+      "value": {
+        "type": "double",
+        "value": "1e300"
+      }
+    }
+  ]
+}

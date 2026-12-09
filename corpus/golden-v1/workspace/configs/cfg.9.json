@@ -1,0 +1,128 @@
+{
+  "id": "1009",
+  "projectId": "golden",
+  "key": "cfg.9",
+  "type": "config",
+  "valueType": "json",
+  "sendToClientSdk": true,
+  "environments": [
+    {
+      "id": "production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "json",
+            "value": {
+              "a": 0,
+              "nested": {
+                "l": [
+                  "free",
+                  "pro"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "user.email",
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "json",
+                  "value": [
+                    "1234567",
+                    7,
+                    true,
+                    null
+                  ]
+                },
+                "weight": 658
+              },
+              {
+                "value": {
+                  "type": "json",
+                  "value": [
+                    "pro",
+                    0,
+                    false,
+                    null
+                  ]
+                },
+                "weight": 658
+              },
+              {
+                "value": {
+                  "type": "json",
+                  "value": 24
+                },
+                "weight": 658
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "json",
+        "value": [
+          "1234567",
+          7,
+          true,
+          null
+        ]
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": [
+          "pro",
+          0,
+          false,
+          null
+        ]
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": 24
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": {
+          "a": 0,
+          "nested": {
+            "l": [
+              "free",
+              "pro"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

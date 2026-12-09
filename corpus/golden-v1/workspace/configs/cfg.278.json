@@ -1,0 +1,111 @@
+{
+  "id": "1278",
+  "projectId": "golden",
+  "key": "cfg.278",
+  "type": "config",
+  "valueType": "duration",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_GREATER_THAN_OR_EQUAL",
+            "propertyName": "user.age",
+            "valueToMatch": {
+              "type": "double",
+              "value": "17.75"
+            }
+          }
+        ],
+        "value": {
+          "type": "duration",
+          "value": "P1D"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_STARTS_WITH_ONE_OF",
+            "propertyName": "ghost.prop",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "u1"
+              ]
+            }
+          },
+          {
+            "operator": "PROP_GREATER_THAN_OR_EQUAL",
+            "propertyName": "request.status",
+            "valueToMatch": {
+              "type": "int",
+              "value": "500"
+            }
+          }
+        ],
+        "value": {
+          "type": "duration",
+          "value": "PT0.5S"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_LESS_THAN",
+            "propertyName": "org.id",
+            "valueToMatch": {
+              "type": "double",
+              "value": "32.5"
+            }
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "duration",
+                  "value": "PT1H30M"
+                },
+                "weight": 884
+              }
+            ]
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "duration",
+          "value": "PT0.5S"
+        }
+      }
+    ]
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "duration",
+        "value": "P1D"
+      }
+    },
+    {
+      "value": {
+        "type": "duration",
+        "value": "PT0.5S"
+      }
+    },
+    {
+      "value": {
+        "type": "duration",
+        "value": "PT1H30M"
+      }
+    }
+  ]
+}

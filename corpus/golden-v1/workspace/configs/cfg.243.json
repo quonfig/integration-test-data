@@ -1,0 +1,87 @@
+{
+  "id": "1243",
+  "projectId": "golden",
+  "key": "cfg.243",
+  "type": "config",
+  "valueType": "string_list",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "string_list",
+                  "value": [
+                    "1577836800000",
+                    "true",
+                    "not-semver"
+                  ]
+                },
+                "weight": 32484
+              },
+              {
+                "value": {
+                  "type": "string_list",
+                  "value": [
+                    "u2"
+                  ]
+                },
+                "weight": 41806
+              },
+              {
+                "value": {
+                  "type": "string_list",
+                  "value": [
+                    "42",
+                    "2999-01-01T00:00:00Z",
+                    "1.2.3"
+                  ]
+                },
+                "weight": 25710
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "string_list",
+        "value": [
+          "1577836800000",
+          "true",
+          "not-semver"
+        ]
+      }
+    },
+    {
+      "value": {
+        "type": "string_list",
+        "value": [
+          "u2"
+        ]
+      }
+    },
+    {
+      "value": {
+        "type": "string_list",
+        "value": [
+          "42",
+          "2999-01-01T00:00:00Z",
+          "1.2.3"
+        ]
+      }
+    }
+  ]
+}

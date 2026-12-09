@@ -1,0 +1,100 @@
+{
+  "id": "1229",
+  "projectId": "golden",
+  "key": "cfg.229",
+  "type": "config",
+  "valueType": "duration",
+  "sendToClientSdk": true,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_DOES_NOT_CONTAIN_ONE_OF",
+            "propertyName": "user.email",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "1577836800000",
+                "2.0.0-beta.1",
+                "1234567"
+              ]
+            }
+          },
+          {
+            "operator": "PROP_GREATER_THAN_OR_EQUAL",
+            "propertyName": "request.status",
+            "valueToMatch": {
+              "type": "int",
+              "value": "153"
+            }
+          }
+        ],
+        "value": {
+          "type": "duration",
+          "value": "P1DT6H"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_MATCHES",
+            "propertyName": "reforge.current-time",
+            "valueToMatch": {
+              "type": "string",
+              "value": "^u[0-9]$"
+            }
+          },
+          {
+            "operator": "PROP_IS_ONE_OF",
+            "propertyName": "request.method",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "free",
+                "2999-01-01T00:00:00Z",
+                "OPTIONS"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "duration",
+          "value": "PT1H30M"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "IS_NOT_PRESENT",
+            "propertyName": "reforge.current-time"
+          },
+          {
+            "operator": "PROP_SEMVER_LESS_THAN",
+            "propertyName": "user.version",
+            "valueToMatch": {
+              "type": "string",
+              "value": "2.0.0-beta.1"
+            }
+          }
+        ],
+        "value": {
+          "type": "duration",
+          "value": "P1D"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "confidential": true,
+          "type": "duration",
+          "value": "PT5S"
+        }
+      }
+    ]
+  }
+}

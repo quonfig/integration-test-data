@@ -1,0 +1,120 @@
+{
+  "id": "1078",
+  "projectId": "golden",
+  "key": "cfg.78",
+  "type": "config",
+  "valueType": "duration",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "staging",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "IN_SEG",
+              "valueToMatch": {
+                "type": "string",
+                "value": "seg.19"
+              }
+            },
+            {
+              "operator": "PROP_MATCHES",
+              "propertyName": "user.created",
+              "valueToMatch": {
+                "type": "string",
+                "value": "^[0-9]+$"
+              }
+            }
+          ],
+          "value": {
+            "confidential": true,
+            "type": "duration",
+            "value": "P1D"
+          }
+        },
+        {
+          "criteria": [],
+          "value": {
+            "type": "weighted_values",
+            "value": {
+              "weightedValues": [
+                {
+                  "value": {
+                    "type": "duration",
+                    "value": "P1D"
+                  },
+                  "weight": 466
+                },
+                {
+                  "value": {
+                    "type": "duration",
+                    "value": "PT1H30M"
+                  },
+                  "weight": 466
+                },
+                {
+                  "value": {
+                    "type": "duration",
+                    "value": "PT1H30M"
+                  },
+                  "weight": 466
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "IN_SEG",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.16"
+            }
+          },
+          {
+            "operator": "PROP_STARTS_WITH_ONE_OF",
+            "propertyName": "org.id",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "42",
+                "1.2.3"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "duration",
+          "value": "P1DT6H"
+        }
+      }
+    ]
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "duration",
+        "value": "P1DT6H"
+      }
+    },
+    {
+      "value": {
+        "type": "duration",
+        "value": "P1D"
+      }
+    },
+    {
+      "value": {
+        "type": "duration",
+        "value": "PT1H30M"
+      }
+    }
+  ]
+}

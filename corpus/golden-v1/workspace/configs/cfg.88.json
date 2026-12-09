@@ -1,0 +1,95 @@
+{
+  "id": "1088",
+  "projectId": "golden",
+  "key": "cfg.88",
+  "type": "config",
+  "valueType": "duration",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "staging",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "weighted_values",
+            "value": {
+              "weightedValues": [
+                {
+                  "value": {
+                    "type": "duration",
+                    "value": "PT5S"
+                  },
+                  "weight": 870
+                },
+                {
+                  "value": {
+                    "type": "duration",
+                    "value": "PT1H30M"
+                  },
+                  "weight": 870
+                }
+              ]
+            }
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "duration",
+            "value": "PT0.5S"
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "duration",
+          "value": "P1DT6H"
+        }
+      }
+    ]
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "duration",
+        "value": "P1DT6H"
+      }
+    },
+    {
+      "value": {
+        "type": "duration",
+        "value": "PT5S"
+      }
+    },
+    {
+      "value": {
+        "type": "duration",
+        "value": "PT1H30M"
+      }
+    },
+    {
+      "value": {
+        "type": "duration",
+        "value": "PT0.5S"
+      }
+    }
+  ]
+}

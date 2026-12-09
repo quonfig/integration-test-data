@@ -1,0 +1,91 @@
+{
+  "id": "1251",
+  "projectId": "golden",
+  "key": "cfg.251",
+  "type": "config",
+  "valueType": "duration",
+  "sendToClientSdk": true,
+  "environments": [
+    {
+      "id": "production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "IS_PRESENT",
+              "propertyName": "org.key"
+            },
+            {
+              "operator": "PROP_LESS_THAN_OR_EQUAL",
+              "propertyName": "user.created",
+              "valueToMatch": {
+                "type": "int",
+                "value": "218"
+              }
+            }
+          ],
+          "value": {
+            "type": "duration",
+            "value": "PT5S"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "duration",
+            "value": "PT1H30M"
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_IS_ONE_OF",
+            "propertyName": "user.email",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "2999-01-01T00:00:00Z"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "confidential": true,
+          "type": "duration",
+          "value": "P1DT6H"
+        }
+      },
+      {
+        "criteria": [],
+        "value": {
+          "type": "duration",
+          "value": "PT5S"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "confidential": true,
+          "type": "provided",
+          "value": {
+            "lookup": "GOLD_BAD_INT",
+            "source": "ENV_VAR"
+          }
+        }
+      }
+    ]
+  }
+}

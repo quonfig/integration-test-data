@@ -1,0 +1,93 @@
+{
+  "id": "1081",
+  "projectId": "golden",
+  "key": "cfg.81",
+  "type": "config",
+  "valueType": "string_list",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "PROP_GREATER_THAN",
+              "propertyName": "user.age",
+              "valueToMatch": {
+                "type": "int",
+                "value": "34"
+              }
+            }
+          ],
+          "value": {
+            "type": "string_list",
+            "value": [
+              ""
+            ]
+          }
+        },
+        {
+          "criteria": [],
+          "value": {
+            "type": "provided",
+            "value": {
+              "lookup": "GOLD_STR",
+              "source": "ENV_VAR"
+            }
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_LESS_THAN_OR_EQUAL",
+              "propertyName": "plan",
+              "valueToMatch": {
+                "type": "double",
+                "value": "31.5"
+              }
+            }
+          ],
+          "value": {
+            "type": "string_list",
+            "value": [
+              "pro"
+            ]
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "string_list",
+            "value": [
+              "u3"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "IS_NOT_PRESENT",
+            "propertyName": "device.os"
+          }
+        ],
+        "value": {
+          "type": "string_list",
+          "value": [
+            "ios",
+            "ios"
+          ]
+        }
+      }
+    ]
+  }
+}

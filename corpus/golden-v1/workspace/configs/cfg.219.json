@@ -1,0 +1,27 @@
+{
+  "id": "1219",
+  "projectId": "golden",
+  "key": "cfg.219",
+  "type": "config",
+  "valueType": "string_list",
+  "sendToClientSdk": true,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "string_list",
+          "value": [
+            "u1",
+            "u3",
+            "bob@corp.io"
+          ]
+        }
+      }
+    ]
+  }
+}

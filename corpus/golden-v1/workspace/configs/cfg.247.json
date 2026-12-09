@@ -1,0 +1,147 @@
+{
+  "id": "1247",
+  "projectId": "golden",
+  "key": "cfg.247",
+  "type": "config",
+  "valueType": "int",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "int",
+            "value": "12"
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "IN_SEG",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.0"
+            }
+          }
+        ],
+        "value": {
+          "type": "int",
+          "value": "608"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_BEFORE",
+            "propertyName": "user.id",
+            "valueToMatch": {
+              "type": "string",
+              "value": "2020-01-01T00:00:00Z"
+            }
+          }
+        ],
+        "value": {
+          "type": "int",
+          "value": "9007199254740991"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_SEMVER_GREATER_THAN",
+            "propertyName": "device.version",
+            "valueToMatch": {
+              "type": "string",
+              "value": "1.2.3+build.5"
+            }
+          },
+          {
+            "operator": "PROP_DOES_NOT_CONTAIN_ONE_OF",
+            "propertyName": "device.os",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "u1",
+                "1577836800000"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "int",
+          "value": "529"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_GREATER_THAN_OR_EQUAL",
+            "propertyName": "user.age",
+            "valueToMatch": {
+              "type": "int",
+              "value": "542"
+            }
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "user.a.b",
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "int",
+                  "value": "414"
+                },
+                "weight": 100000
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "int",
+        "value": "608"
+      }
+    },
+    {
+      "value": {
+        "type": "int",
+        "value": "9007199254740991"
+      }
+    },
+    {
+      "value": {
+        "type": "int",
+        "value": "529"
+      }
+    },
+    {
+      "value": {
+        "type": "int",
+        "value": "414"
+      }
+    },
+    {
+      "value": {
+        "type": "int",
+        "value": "12"
+      }
+    }
+  ]
+}

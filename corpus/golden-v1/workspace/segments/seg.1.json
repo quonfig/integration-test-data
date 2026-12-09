@@ -1,0 +1,103 @@
+{
+  "id": "s-seg.1",
+  "projectId": "golden",
+  "key": "seg.1",
+  "type": "segment",
+  "valueType": "bool",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_SEMVER_LESS_THAN",
+            "propertyName": "org.key",
+            "valueToMatch": {
+              "type": "string",
+              "value": "2.0.0"
+            }
+          },
+          {
+            "operator": "PROP_IS_ONE_OF",
+            "propertyName": "device.os",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "enterprise",
+                "not-semver"
+              ]
+            }
+          },
+          {
+            "operator": "PROP_SEMVER_GREATER_THAN",
+            "propertyName": "ghost.prop",
+            "valueToMatch": {
+              "type": "string",
+              "value": "2.0.0"
+            }
+          }
+        ],
+        "value": {
+          "type": "bool",
+          "value": false
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "IN_SEG",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.0"
+            }
+          },
+          {
+            "operator": "PROP_IS_NOT_ONE_OF",
+            "propertyName": "user.tags",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "true"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "bool",
+          "value": false
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_IS_ONE_OF",
+            "propertyName": "user.tags",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "OPTIONS",
+                "",
+                "bob@corp.io"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "bool",
+          "value": false
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "bool",
+          "value": true
+        }
+      }
+    ]
+  }
+}

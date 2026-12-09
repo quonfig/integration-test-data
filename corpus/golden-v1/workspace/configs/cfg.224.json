@@ -1,0 +1,170 @@
+{
+  "id": "1224",
+  "projectId": "golden",
+  "key": "cfg.224",
+  "type": "config",
+  "valueType": "duration",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "staging",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "PROP_GREATER_THAN_OR_EQUAL",
+              "propertyName": "user.age",
+              "valueToMatch": {
+                "type": "int",
+                "value": "400"
+              }
+            },
+            {
+              "operator": "IS_PRESENT",
+              "propertyName": "key"
+            }
+          ],
+          "value": {
+            "type": "duration",
+            "value": "PT1H30M"
+          }
+        },
+        {
+          "criteria": [],
+          "value": {
+            "type": "weighted_values",
+            "value": {
+              "hashByPropertyName": "device.version",
+              "weightedValues": [
+                {
+                  "value": {
+                    "type": "duration",
+                    "value": "PT5S"
+                  },
+                  "weight": 100000
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_IS_NOT_ONE_OF",
+            "propertyName": "device.version",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "1.2.3",
+                "u3"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "user.plan",
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "duration",
+                  "value": "P1D"
+                },
+                "weight": 100000
+              }
+            ]
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "IS_NOT_PRESENT",
+            "propertyName": "device.os"
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "duration",
+                  "value": "PT1H30M"
+                },
+                "weight": 100000
+              }
+            ]
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          },
+          {
+            "operator": "PROP_LESS_THAN_OR_EQUAL",
+            "propertyName": "user.age",
+            "valueToMatch": {
+              "type": "double",
+              "value": "124.0"
+            }
+          },
+          {
+            "operator": "PROP_ENDS_WITH_ONE_OF",
+            "propertyName": "key",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "1.2.3",
+                "2020-01-01T00:00:00Z"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "duration",
+          "value": "PT1H30M"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "duration",
+          "value": "PT5S"
+        }
+      }
+    ]
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "duration",
+        "value": "P1D"
+      }
+    },
+    {
+      "value": {
+        "type": "duration",
+        "value": "PT1H30M"
+      }
+    },
+    {
+      "value": {
+        "type": "duration",
+        "value": "PT5S"
+      }
+    }
+  ]
+}

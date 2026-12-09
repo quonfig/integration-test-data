@@ -1,0 +1,66 @@
+{
+  "id": "1173",
+  "projectId": "golden",
+  "key": "cfg.173",
+  "type": "config",
+  "valueType": "log_level",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_SEMVER_EQUAL",
+            "propertyName": "user.version",
+            "valueToMatch": {
+              "type": "string",
+              "value": "2.0.0"
+            }
+          }
+        ],
+        "value": {
+          "type": "log_level",
+          "value": "ERROR"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          },
+          {
+            "operator": "PROP_DOES_NOT_CONTAIN_ONE_OF",
+            "propertyName": "user.age",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "2999-01-01T00:00:00Z",
+                "bob@corp.io"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "log_level",
+          "value": "WARN"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_GREATER_THAN",
+            "propertyName": "user.age",
+            "valueToMatch": {
+              "type": "double",
+              "value": "137.75"
+            }
+          }
+        ],
+        "value": {
+          "type": "log_level",
+          "value": "ERROR"
+        }
+      }
+    ]
+  }
+}

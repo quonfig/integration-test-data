@@ -1,0 +1,90 @@
+{
+  "id": "1318",
+  "projectId": "golden",
+  "key": "cfg.318",
+  "type": "config",
+  "valueType": "json",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_SEMVER_LESS_THAN",
+            "propertyName": "device.version",
+            "valueToMatch": {
+              "type": "string",
+              "value": "1.10.0"
+            }
+          }
+        ],
+        "value": {
+          "type": "json",
+          "value": {
+            "a": 1,
+            "nested": {
+              "l": [
+                "android",
+                "1577836800000",
+                "1.2.3"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "criteria": [],
+        "value": {
+          "type": "json",
+          "value": [
+            "android",
+            6,
+            true,
+            null
+          ]
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_GREATER_THAN",
+            "propertyName": "org.tier",
+            "valueToMatch": {
+              "type": "int",
+              "value": "17"
+            }
+          },
+          {
+            "operator": "IN_SEG",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.17"
+            }
+          }
+        ],
+        "value": {
+          "type": "json",
+          "value": {
+            "a": 4,
+            "nested": {
+              "l": [
+                "1234567"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "json",
+          "value": 22
+        }
+      }
+    ]
+  }
+}

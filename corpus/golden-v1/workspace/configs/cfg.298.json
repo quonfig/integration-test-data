@@ -1,0 +1,114 @@
+{
+  "id": "1298",
+  "projectId": "golden",
+  "key": "cfg.298",
+  "type": "config",
+  "valueType": "log_level",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_DOES_NOT_START_WITH_ONE_OF",
+            "propertyName": "device.os",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "true"
+              ]
+            }
+          },
+          {
+            "operator": "PROP_IS_ONE_OF",
+            "propertyName": "user.id",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "u2",
+                "1577836800000",
+                "1.2.3"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "confidential": true,
+          "type": "log_level",
+          "value": "ERROR"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_DOES_NOT_END_WITH_ONE_OF",
+            "propertyName": "user.id",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "OPTIONS",
+                "1577836800000",
+                "ios"
+              ]
+            }
+          },
+          {
+            "operator": "PROP_ENDS_WITH_ONE_OF",
+            "propertyName": "plan",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                ""
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "provided",
+          "value": {
+            "lookup": "GOLD_BOOL",
+            "source": "ENV_VAR"
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_MATCHES",
+            "propertyName": "ghost.prop",
+            "valueToMatch": {
+              "type": "string",
+              "value": ""
+            }
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "org.tier",
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "log_level",
+                  "value": "ERROR"
+                },
+                "weight": 100000
+              }
+            ]
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "log_level",
+          "value": "TRACE"
+        }
+      }
+    ]
+  }
+}

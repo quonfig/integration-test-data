@@ -1,0 +1,30 @@
+{
+  "id": "1136",
+  "projectId": "golden",
+  "key": "cfg.136",
+  "type": "config",
+  "valueType": "string",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [],
+        "value": {
+          "type": "string",
+          "value": "android"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "string",
+          "value": "bob@corp.io"
+        }
+      }
+    ]
+  }
+}

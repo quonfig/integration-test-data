@@ -1,0 +1,120 @@
+{
+  "id": "1254",
+  "projectId": "golden",
+  "key": "cfg.254",
+  "type": "config",
+  "valueType": "duration",
+  "sendToClientSdk": true,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "IN_SEG",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.10"
+            }
+          },
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "duration",
+          "value": "PT0.5S"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_STARTS_WITH_ONE_OF",
+            "propertyName": "key",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "free"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "duration",
+          "value": "PT0.5S"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          },
+          {
+            "operator": "IN_SEG",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.12"
+            }
+          }
+        ],
+        "value": {
+          "type": "duration",
+          "value": "P1D"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "duration",
+                  "value": "PT5S"
+                },
+                "weight": 100000
+              },
+              {
+                "value": {
+                  "type": "duration",
+                  "value": "P1DT6H"
+                },
+                "weight": 0
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "duration",
+        "value": "PT0.5S"
+      }
+    },
+    {
+      "value": {
+        "type": "duration",
+        "value": "P1D"
+      }
+    },
+    {
+      "value": {
+        "type": "duration",
+        "value": "PT5S"
+      }
+    },
+    {
+      "value": {
+        "type": "duration",
+        "value": "P1DT6H"
+      }
+    }
+  ]
+}

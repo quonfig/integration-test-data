@@ -1,0 +1,113 @@
+{
+  "id": "1005",
+  "projectId": "golden",
+  "key": "cfg.5",
+  "type": "config",
+  "valueType": "json",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "json",
+                  "value": 80
+                },
+                "weight": 822
+              },
+              {
+                "value": {
+                  "type": "json",
+                  "value": {}
+                },
+                "weight": 822
+              }
+            ]
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "json",
+                  "value": [
+                    "2999-01-01T00:00:00Z",
+                    5,
+                    false,
+                    null
+                  ]
+                },
+                "weight": 352
+              },
+              {
+                "value": {
+                  "type": "json",
+                  "value": 58
+                },
+                "weight": 352
+              },
+              {
+                "value": {
+                  "type": "json",
+                  "value": 76
+                },
+                "weight": 352
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "json",
+        "value": 80
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": {}
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": [
+          "2999-01-01T00:00:00Z",
+          5,
+          false,
+          null
+        ]
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": 58
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": 76
+      }
+    }
+  ]
+}

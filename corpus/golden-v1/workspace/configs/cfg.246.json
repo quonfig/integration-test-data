@@ -1,0 +1,75 @@
+{
+  "id": "1246",
+  "projectId": "golden",
+  "key": "cfg.246",
+  "type": "config",
+  "valueType": "json",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "staging",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "weighted_values",
+            "value": {
+              "weightedValues": [
+                {
+                  "value": {
+                    "type": "json",
+                    "value": {}
+                  },
+                  "weight": 725
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "json",
+          "value": [
+            "1.2.3",
+            4,
+            true,
+            null
+          ]
+        }
+      }
+    ]
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "json",
+        "value": [
+          "1.2.3",
+          4,
+          true,
+          null
+        ]
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": {}
+      }
+    }
+  ]
+}

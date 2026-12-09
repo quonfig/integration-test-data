@@ -1,0 +1,90 @@
+{
+  "id": "1250",
+  "projectId": "golden",
+  "key": "cfg.250",
+  "type": "feature_flag",
+  "valueType": "json",
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_DOES_NOT_CONTAIN_ONE_OF",
+            "propertyName": "org.key",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "1234567"
+              ]
+            }
+          },
+          {
+            "operator": "IN_SEG",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.16"
+            }
+          }
+        ],
+        "value": {
+          "type": "json",
+          "value": {}
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "IN_SEG",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.22"
+            }
+          }
+        ],
+        "value": {
+          "type": "json",
+          "value": {}
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_GREATER_THAN_OR_EQUAL",
+            "propertyName": "user.age",
+            "valueToMatch": {
+              "type": "double",
+              "value": "17.75"
+            }
+          },
+          {
+            "operator": "IN_SEG",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.5"
+            }
+          }
+        ],
+        "value": {
+          "type": "json",
+          "value": [
+            "free",
+            5,
+            true,
+            null
+          ]
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "json",
+          "value": {}
+        }
+      }
+    ]
+  }
+}

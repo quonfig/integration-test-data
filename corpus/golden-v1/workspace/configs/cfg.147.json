@@ -1,0 +1,133 @@
+{
+  "id": "1147",
+  "projectId": "golden",
+  "key": "cfg.147",
+  "type": "config",
+  "valueType": "int",
+  "sendToClientSdk": true,
+  "environments": [
+    {
+      "id": "staging",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            },
+            {
+              "operator": "PROP_MATCHES",
+              "propertyName": "user.email",
+              "valueToMatch": {
+                "type": "string",
+                "value": ".*@example\\.com"
+              }
+            }
+          ],
+          "value": {
+            "type": "int",
+            "value": "516"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_IS_NOT_ONE_OF",
+              "propertyName": "user.plan",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  ""
+                ]
+              }
+            }
+          ],
+          "value": {
+            "type": "int",
+            "value": "-7"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "int",
+            "value": "-7"
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_IS_NOT_ONE_OF",
+            "propertyName": "plan",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "2999-01-01T00:00:00Z",
+                "2020-01-01T00:00:00Z",
+                "2.0.0"
+              ]
+            }
+          },
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "int",
+          "value": "63"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_SEMVER_LESS_THAN",
+            "propertyName": "user.created",
+            "valueToMatch": {
+              "type": "string",
+              "value": "2.0.0-beta.1"
+            }
+          },
+          {
+            "operator": "PROP_GREATER_THAN_OR_EQUAL",
+            "propertyName": "user.created",
+            "valueToMatch": {
+              "type": "double",
+              "value": "31.75"
+            }
+          },
+          {
+            "operator": "IS_PRESENT",
+            "propertyName": "user.id"
+          }
+        ],
+        "value": {
+          "type": "provided",
+          "value": {
+            "lookup": "GOLD_DUR",
+            "source": "ENV_VAR"
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "confidential": true,
+          "type": "int",
+          "value": "12"
+        }
+      }
+    ]
+  }
+}

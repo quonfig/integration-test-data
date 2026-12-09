@@ -1,0 +1,167 @@
+{
+  "id": "1162",
+  "projectId": "golden",
+  "key": "cfg.162",
+  "type": "config",
+  "valueType": "int",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "staging",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "int",
+            "value": "469"
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_MATCHES",
+            "propertyName": "user.created",
+            "valueToMatch": {
+              "type": "string",
+              "value": "^u[0-9]$"
+            }
+          },
+          {
+            "operator": "IN_SEG",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.21"
+            }
+          }
+        ],
+        "value": {
+          "type": "int",
+          "value": "-50"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "IN_SEG",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.18"
+            }
+          }
+        ],
+        "value": {
+          "type": "int",
+          "value": "609"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_ENDS_WITH_ONE_OF",
+            "propertyName": "user.id",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "free"
+              ]
+            }
+          },
+          {
+            "operator": "IN_SEG",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.0"
+            }
+          }
+        ],
+        "value": {
+          "type": "int",
+          "value": "9007199254740991"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "user.a",
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "int",
+                  "value": "12"
+                },
+                "weight": 452
+              },
+              {
+                "value": {
+                  "type": "int",
+                  "value": "-7"
+                },
+                "weight": 452
+              },
+              {
+                "value": {
+                  "type": "int",
+                  "value": "12"
+                },
+                "weight": 452
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "int",
+        "value": "-50"
+      }
+    },
+    {
+      "value": {
+        "type": "int",
+        "value": "609"
+      }
+    },
+    {
+      "value": {
+        "type": "int",
+        "value": "9007199254740991"
+      }
+    },
+    {
+      "value": {
+        "type": "int",
+        "value": "12"
+      }
+    },
+    {
+      "value": {
+        "type": "int",
+        "value": "-7"
+      }
+    },
+    {
+      "value": {
+        "type": "int",
+        "value": "469"
+      }
+    }
+  ]
+}

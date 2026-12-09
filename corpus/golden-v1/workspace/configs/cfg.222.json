@@ -1,0 +1,41 @@
+{
+  "id": "1222",
+  "projectId": "golden",
+  "key": "cfg.222",
+  "type": "config",
+  "valueType": "bool",
+  "sendToClientSdk": true,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "device.version",
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "bool",
+                  "value": true
+                },
+                "weight": 2759
+              },
+              {
+                "value": {
+                  "type": "bool",
+                  "value": false
+                },
+                "weight": 97241
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

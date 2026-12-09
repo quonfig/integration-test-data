@@ -1,0 +1,42 @@
+{
+  "id": "1314",
+  "projectId": "golden",
+  "key": "log-level.cfg.314",
+  "type": "log_level",
+  "valueType": "log_level",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "IS_NOT_PRESENT",
+              "propertyName": "device.os"
+            }
+          ],
+          "value": {
+            "type": "log_level",
+            "value": "ERROR"
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "log_level",
+          "value": "WARN"
+        }
+      }
+    ]
+  }
+}

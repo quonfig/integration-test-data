@@ -1,0 +1,84 @@
+{
+  "id": "1007",
+  "projectId": "golden",
+  "key": "cfg.7",
+  "type": "config",
+  "valueType": "json",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_LESS_THAN",
+            "propertyName": "user.age",
+            "valueToMatch": {
+              "type": "int",
+              "value": "239"
+            }
+          }
+        ],
+        "value": {
+          "type": "json",
+          "value": {}
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "IN_SEG",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.3"
+            }
+          }
+        ],
+        "value": {
+          "type": "json",
+          "value": {
+            "a": 0,
+            "nested": {
+              "l": []
+            }
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "IN_SEG",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.10"
+            }
+          }
+        ],
+        "value": {
+          "type": "json",
+          "value": [
+            "pro",
+            2,
+            true,
+            null
+          ]
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "json",
+          "value": {
+            "a": 4,
+            "nested": {
+              "l": []
+            }
+          }
+        }
+      }
+    ]
+  }
+}

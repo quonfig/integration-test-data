@@ -1,0 +1,96 @@
+{
+  "id": "1025",
+  "projectId": "golden",
+  "key": "cfg.25",
+  "type": "config",
+  "valueType": "int",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_DOES_NOT_CONTAIN_ONE_OF",
+            "propertyName": "user.id",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "OPTIONS",
+                "2020-01-01T00:00:00Z"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "int",
+          "value": "9007199254740991"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "IN_INT_RANGE",
+            "propertyName": "user.a",
+            "valueToMatch": {
+              "type": "int_range",
+              "value": {
+                "end": 21,
+                "start": 18
+              }
+            }
+          },
+          {
+            "operator": "PROP_SEMVER_EQUAL",
+            "propertyName": "user.version",
+            "valueToMatch": {
+              "type": "string",
+              "value": "1.2.3+build.5"
+            }
+          },
+          {
+            "operator": "PROP_IS_ONE_OF",
+            "propertyName": "user.email",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "u1",
+                "OPTIONS"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "int",
+          "value": "304"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_GREATER_THAN_OR_EQUAL",
+            "propertyName": "request.status",
+            "valueToMatch": {
+              "type": "double",
+              "value": "6.5"
+            }
+          }
+        ],
+        "value": {
+          "type": "int",
+          "value": "9007199254740991"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "int",
+          "value": "678"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "id": "1129",
+  "projectId": "golden",
+  "key": "cfg.129",
+  "type": "feature_flag",
+  "valueType": "bool",
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_MATCHES",
+            "propertyName": "user.email",
+            "valueToMatch": {
+              "type": "string",
+              "value": "^u[0-9]$"
+            }
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "bool",
+                  "value": false
+                },
+                "weight": 0
+              },
+              {
+                "value": {
+                  "type": "bool",
+                  "value": true
+                },
+                "weight": 0
+              },
+              {
+                "value": {
+                  "type": "bool",
+                  "value": false
+                },
+                "weight": 100000
+              }
+            ]
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          },
+          {
+            "operator": "PROP_IS_NOT_ONE_OF",
+            "propertyName": "user.id",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "1577836800000",
+                "u2",
+                "2.0.0-beta.1"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "bool",
+          "value": true
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "bool",
+          "value": true
+        }
+      }
+    ]
+  }
+}

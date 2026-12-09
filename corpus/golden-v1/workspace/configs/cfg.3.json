@@ -1,0 +1,123 @@
+{
+  "id": "1003",
+  "projectId": "golden",
+  "key": "cfg.3",
+  "type": "config",
+  "valueType": "json",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "user.a.b",
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "json",
+                  "value": 70
+                },
+                "weight": 222
+              }
+            ]
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_AFTER",
+            "propertyName": "user.created",
+            "valueToMatch": {
+              "type": "string",
+              "value": "2024-06-01T12:00:00Z"
+            }
+          },
+          {
+            "operator": "PROP_STARTS_WITH_ONE_OF",
+            "propertyName": "key",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "bob@corp.io",
+                ""
+              ]
+            }
+          },
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "provided",
+          "value": {
+            "lookup": "GOLD_STR",
+            "source": "ENV_VAR"
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_BEFORE",
+            "propertyName": "user.created",
+            "valueToMatch": {
+              "type": "int",
+              "value": "1577836800000"
+            }
+          }
+        ],
+        "value": {
+          "type": "json",
+          "value": 80
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          },
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "json",
+          "value": [
+            "u2",
+            1,
+            false,
+            null
+          ]
+        }
+      }
+    ]
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "json",
+        "value": 70
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": 80
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": [
+          "u2",
+          1,
+          false,
+          null
+        ]
+      }
+    }
+  ]
+}

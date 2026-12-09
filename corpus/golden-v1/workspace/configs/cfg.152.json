@@ -1,0 +1,143 @@
+{
+  "id": "1152",
+  "projectId": "golden",
+  "key": "cfg.152",
+  "type": "config",
+  "valueType": "bool",
+  "sendToClientSdk": true,
+  "environments": [
+    {
+      "id": "production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "PROP_LESS_THAN_OR_EQUAL",
+              "propertyName": "request.method",
+              "valueToMatch": {
+                "type": "int",
+                "value": "554"
+              }
+            },
+            {
+              "operator": "PROP_SEMVER_GREATER_THAN",
+              "propertyName": "device.version",
+              "valueToMatch": {
+                "type": "string",
+                "value": "2.0.0-beta.1"
+              }
+            },
+            {
+              "operator": "PROP_GREATER_THAN",
+              "propertyName": "request.status",
+              "valueToMatch": {
+                "type": "int",
+                "value": "15"
+              }
+            }
+          ],
+          "value": {
+            "type": "bool",
+            "value": false
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "weighted_values",
+            "value": {
+              "weightedValues": [
+                {
+                  "value": {
+                    "type": "bool",
+                    "value": false
+                  },
+                  "weight": 36166
+                },
+                {
+                  "value": {
+                    "type": "bool",
+                    "value": true
+                  },
+                  "weight": 63834
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_DOES_NOT_MATCH",
+            "propertyName": "plan",
+            "valueToMatch": {
+              "type": "string",
+              "value": "^u[0-9]$"
+            }
+          }
+        ],
+        "value": {
+          "confidential": true,
+          "type": "provided",
+          "value": {
+            "lookup": "GOLD_DOUBLE",
+            "source": "ENV_VAR"
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "IS_PRESENT",
+            "propertyName": "org.key"
+          },
+          {
+            "operator": "PROP_DOES_NOT_END_WITH_ONE_OF",
+            "propertyName": "user.created",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "1234567"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "bool",
+          "value": false
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "bool",
+          "value": true
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "bool",
+          "value": false
+        }
+      }
+    ]
+  }
+}

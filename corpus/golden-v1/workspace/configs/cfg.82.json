@@ -1,0 +1,138 @@
+{
+  "id": "1082",
+  "projectId": "golden",
+  "key": "cfg.82",
+  "type": "config",
+  "valueType": "double",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "PROP_GREATER_THAN_OR_EQUAL",
+              "propertyName": "request.status",
+              "valueToMatch": {
+                "type": "int",
+                "value": "399"
+              }
+            }
+          ],
+          "value": {
+            "type": "double",
+            "value": "3.0"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "weighted_values",
+            "value": {
+              "weightedValues": [
+                {
+                  "value": {
+                    "type": "double",
+                    "value": "80.125"
+                  },
+                  "weight": 32830
+                },
+                {
+                  "value": {
+                    "type": "double",
+                    "value": "61.0"
+                  },
+                  "weight": 67170
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          },
+          {
+            "operator": "PROP_IS_ONE_OF",
+            "propertyName": "user.plan",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "u1"
+              ]
+            }
+          },
+          {
+            "operator": "PROP_STARTS_WITH_ONE_OF",
+            "propertyName": "plan",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "bob@corp.io",
+                "bob@corp.io"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "double",
+          "value": "117.75"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "double",
+          "value": "74.625"
+        }
+      }
+    ]
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "double",
+        "value": "117.75"
+      }
+    },
+    {
+      "value": {
+        "type": "double",
+        "value": "74.625"
+      }
+    },
+    {
+      "value": {
+        "type": "double",
+        "value": "3.0"
+      }
+    },
+    {
+      "value": {
+        "type": "double",
+        "value": "80.125"
+      }
+    },
+    {
+      "value": {
+        "type": "double",
+        "value": "61.0"
+      }
+    }
+  ]
+}

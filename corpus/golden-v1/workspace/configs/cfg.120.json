@@ -1,0 +1,272 @@
+{
+  "id": "1120",
+  "projectId": "golden",
+  "key": "cfg.120",
+  "type": "config",
+  "valueType": "json",
+  "sendToClientSdk": true,
+  "environments": [
+    {
+      "id": "production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "json",
+            "value": {}
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_DOES_NOT_CONTAIN_ONE_OF",
+            "propertyName": "user.email",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "android",
+                "1.2.3"
+              ]
+            }
+          },
+          {
+            "operator": "PROP_MATCHES",
+            "propertyName": "org.tier",
+            "valueToMatch": {
+              "type": "string",
+              "value": "^(pro|free)$"
+            }
+          },
+          {
+            "operator": "PROP_GREATER_THAN_OR_EQUAL",
+            "propertyName": "device.version",
+            "valueToMatch": {
+              "type": "double",
+              "value": "9.25"
+            }
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "ghost.prop",
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "json",
+                  "value": {
+                    "a": 2,
+                    "nested": {
+                      "l": []
+                    }
+                  }
+                },
+                "weight": 100000
+              }
+            ]
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_ENDS_WITH_ONE_OF",
+            "propertyName": "org.key",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "2020-01-01T00:00:00Z",
+                "42",
+                "free"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "json",
+                  "value": [
+                    "2020-01-01T00:00:00Z",
+                    6,
+                    false,
+                    null
+                  ]
+                },
+                "weight": 814
+              }
+            ]
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "IN_SEG",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.2"
+            }
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "json",
+                  "value": {
+                    "a": 3,
+                    "nested": {
+                      "l": []
+                    }
+                  }
+                },
+                "weight": 384
+              },
+              {
+                "value": {
+                  "type": "json",
+                  "value": [
+                    "not-semver",
+                    7,
+                    true,
+                    null
+                  ]
+                },
+                "weight": 384
+              },
+              {
+                "value": {
+                  "type": "json",
+                  "value": [
+                    "u1",
+                    4,
+                    true,
+                    null
+                  ]
+                },
+                "weight": 384
+              }
+            ]
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "IN_SEG",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.10"
+            }
+          },
+          {
+            "operator": "PROP_MATCHES",
+            "propertyName": "plan",
+            "valueToMatch": {
+              "type": "string",
+              "value": "^[0-9]+$"
+            }
+          }
+        ],
+        "value": {
+          "type": "json",
+          "value": [
+            "2.0.0",
+            5,
+            true,
+            null
+          ]
+        }
+      }
+    ]
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "json",
+        "value": {
+          "a": 2,
+          "nested": {
+            "l": []
+          }
+        }
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": [
+          "2020-01-01T00:00:00Z",
+          6,
+          false,
+          null
+        ]
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": {
+          "a": 3,
+          "nested": {
+            "l": []
+          }
+        }
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": [
+          "not-semver",
+          7,
+          true,
+          null
+        ]
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": [
+          "u1",
+          4,
+          true,
+          null
+        ]
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": [
+          "2.0.0",
+          5,
+          true,
+          null
+        ]
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": {}
+      }
+    }
+  ]
+}

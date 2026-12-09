@@ -1,0 +1,162 @@
+{
+  "id": "1074",
+  "projectId": "golden",
+  "key": "cfg.74",
+  "type": "config",
+  "valueType": "bool",
+  "sendToClientSdk": true,
+  "environments": [
+    {
+      "id": "production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "IN_SEG",
+              "valueToMatch": {
+                "type": "string",
+                "value": "seg.11"
+              }
+            },
+            {
+              "operator": "PROP_SEMVER_GREATER_THAN",
+              "propertyName": "user.version",
+              "valueToMatch": {
+                "type": "string",
+                "value": "2.0.0"
+              }
+            },
+            {
+              "operator": "IN_INT_RANGE",
+              "propertyName": "user.version",
+              "valueToMatch": {
+                "type": "int_range",
+                "value": {
+                  "end": 86,
+                  "start": 29
+                }
+              }
+            }
+          ],
+          "value": {
+            "type": "bool",
+            "value": false
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_GREATER_THAN_OR_EQUAL",
+              "propertyName": "request.status",
+              "valueToMatch": {
+                "type": "int",
+                "value": "404"
+              }
+            }
+          ],
+          "value": {
+            "type": "weighted_values",
+            "value": {
+              "hashByPropertyName": "ghost.prop",
+              "weightedValues": [
+                {
+                  "value": {
+                    "type": "bool",
+                    "value": false
+                  },
+                  "weight": 12320
+                },
+                {
+                  "value": {
+                    "type": "bool",
+                    "value": true
+                  },
+                  "weight": 0
+                },
+                {
+                  "value": {
+                    "type": "bool",
+                    "value": true
+                  },
+                  "weight": 87680
+                }
+              ]
+            }
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "bool",
+            "value": true
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_LESS_THAN_OR_EQUAL",
+            "propertyName": "prefab.current-time",
+            "valueToMatch": {
+              "type": "double",
+              "value": "17.75"
+            }
+          },
+          {
+            "operator": "PROP_IS_ONE_OF",
+            "propertyName": "user.version",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "2.0.0-beta.1",
+                "u3"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "bool",
+          "value": false
+        }
+      },
+      {
+        "criteria": [],
+        "value": {
+          "type": "provided",
+          "value": {
+            "lookup": "GOLD_BAD_INT",
+            "source": "ENV_VAR"
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_SEMVER_EQUAL",
+            "propertyName": "org.key",
+            "valueToMatch": {
+              "type": "string",
+              "value": "2.0.0-beta.1"
+            }
+          }
+        ],
+        "value": {
+          "confidential": true,
+          "type": "provided",
+          "value": {
+            "lookup": "GOLD_BAD_INT",
+            "source": "ENV_VAR"
+          }
+        }
+      }
+    ]
+  }
+}

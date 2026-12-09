@@ -1,0 +1,200 @@
+{
+  "id": "1000",
+  "projectId": "golden",
+  "key": "cfg.0",
+  "type": "config",
+  "valueType": "duration",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "PROP_DOES_NOT_START_WITH_ONE_OF",
+              "propertyName": "org.id",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "free",
+                  "android"
+                ]
+              }
+            },
+            {
+              "operator": "PROP_GREATER_THAN_OR_EQUAL",
+              "propertyName": "key",
+              "valueToMatch": {
+                "type": "double",
+                "value": "18.25"
+              }
+            }
+          ],
+          "value": {
+            "type": "duration",
+            "value": "P1D"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_SEMVER_EQUAL",
+              "propertyName": "user.age",
+              "valueToMatch": {
+                "type": "string",
+                "value": "1.10.0"
+              }
+            },
+            {
+              "operator": "PROP_DOES_NOT_END_WITH_ONE_OF",
+              "propertyName": "ghost.prop",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "true",
+                  "u1"
+                ]
+              }
+            }
+          ],
+          "value": {
+            "type": "duration",
+            "value": "P1DT6H"
+          }
+        },
+        {
+          "criteria": [],
+          "value": {
+            "type": "duration",
+            "value": "PT0.5S"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "duration",
+            "value": "P1DT6H"
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_DOES_NOT_START_WITH_ONE_OF",
+            "propertyName": "user.email",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "GET",
+                "OPTIONS",
+                "alice@example.com"
+              ]
+            }
+          },
+          {
+            "operator": "PROP_STARTS_WITH_ONE_OF",
+            "propertyName": "ghost.prop",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "2999-01-01T00:00:00Z"
+              ]
+            }
+          },
+          {
+            "operator": "PROP_IS_ONE_OF",
+            "propertyName": "user.tags",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "free",
+                "2.0.0-beta.1",
+                "u2"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "duration",
+          "value": "P1DT6H"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "IN_INT_RANGE",
+            "propertyName": "org.id",
+            "valueToMatch": {
+              "type": "int_range",
+              "value": {
+                "end": 507,
+                "start": 19
+              }
+            }
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "key",
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "duration",
+                  "value": "P1D"
+                },
+                "weight": 418
+              }
+            ]
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "duration",
+          "value": "PT1H30M"
+        }
+      }
+    ]
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "duration",
+        "value": "P1DT6H"
+      }
+    },
+    {
+      "value": {
+        "type": "duration",
+        "value": "P1D"
+      }
+    },
+    {
+      "value": {
+        "type": "duration",
+        "value": "PT1H30M"
+      }
+    },
+    {
+      "value": {
+        "type": "duration",
+        "value": "PT0.5S"
+      }
+    }
+  ]
+}

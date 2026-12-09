@@ -1,0 +1,68 @@
+{
+  "id": "1080",
+  "projectId": "golden",
+  "key": "cfg.80",
+  "type": "config",
+  "valueType": "int",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "PROP_LESS_THAN",
+              "propertyName": "user.age",
+              "valueToMatch": {
+                "type": "int",
+                "value": "500"
+              }
+            },
+            {
+              "operator": "PROP_CONTAINS_ONE_OF",
+              "propertyName": "user.plan",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "pro",
+                  "GET"
+                ]
+              }
+            }
+          ],
+          "value": {
+            "type": "int",
+            "value": "135"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "int",
+            "value": "88"
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "int",
+          "value": "0"
+        }
+      }
+    ]
+  }
+}

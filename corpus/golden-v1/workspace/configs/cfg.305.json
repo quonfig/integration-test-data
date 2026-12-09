@@ -1,0 +1,181 @@
+{
+  "id": "1305",
+  "projectId": "golden",
+  "key": "cfg.305",
+  "type": "config",
+  "valueType": "string_list",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "staging",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "string_list",
+            "value": [
+              "2.0.0"
+            ]
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "IN_SEG",
+              "valueToMatch": {
+                "type": "string",
+                "value": "seg.22"
+              }
+            },
+            {
+              "operator": "PROP_DOES_NOT_MATCH",
+              "propertyName": "device.version",
+              "valueToMatch": {
+                "type": "string",
+                "value": "pro|free"
+              }
+            }
+          ],
+          "value": {
+            "type": "weighted_values",
+            "value": {
+              "weightedValues": [
+                {
+                  "value": {
+                    "type": "string_list",
+                    "value": [
+                      "bob@corp.io",
+                      "u1"
+                    ]
+                  },
+                  "weight": 737
+                }
+              ]
+            }
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_DOES_NOT_CONTAIN_ONE_OF",
+              "propertyName": "plan",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "bob@corp.io"
+                ]
+              }
+            }
+          ],
+          "value": {
+            "type": "string_list",
+            "value": [
+              "2020-01-01T00:00:00Z",
+              "pro"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_IS_NOT_ONE_OF",
+            "propertyName": "user.plan",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "2.0.0",
+                "alice@example.com",
+                "alice@example.com"
+              ]
+            }
+          },
+          {
+            "operator": "PROP_GREATER_THAN_OR_EQUAL",
+            "propertyName": "ghost.prop",
+            "valueToMatch": {
+              "type": "int",
+              "value": "100"
+            }
+          }
+        ],
+        "value": {
+          "type": "string_list",
+          "value": [
+            "1577836800000"
+          ]
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "IS_NOT_PRESENT",
+            "propertyName": "user.email"
+          }
+        ],
+        "value": {
+          "type": "string_list",
+          "value": [
+            "not-semver",
+            "free",
+            "1577836800000"
+          ]
+        }
+      }
+    ]
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "string_list",
+        "value": [
+          "1577836800000"
+        ]
+      }
+    },
+    {
+      "value": {
+        "type": "string_list",
+        "value": [
+          "not-semver",
+          "free",
+          "1577836800000"
+        ]
+      }
+    },
+    {
+      "value": {
+        "type": "string_list",
+        "value": [
+          "2.0.0"
+        ]
+      }
+    },
+    {
+      "value": {
+        "type": "string_list",
+        "value": [
+          "bob@corp.io",
+          "u1"
+        ]
+      }
+    },
+    {
+      "value": {
+        "type": "string_list",
+        "value": [
+          "2020-01-01T00:00:00Z",
+          "pro"
+        ]
+      }
+    }
+  ]
+}

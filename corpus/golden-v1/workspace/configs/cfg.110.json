@@ -1,0 +1,106 @@
+{
+  "id": "1110",
+  "projectId": "golden",
+  "key": "cfg.110",
+  "type": "config",
+  "valueType": "double",
+  "sendToClientSdk": true,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_IS_ONE_OF",
+            "propertyName": "plan",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "OPTIONS",
+                "2020-01-01T00:00:00Z"
+              ]
+            }
+          },
+          {
+            "operator": "IS_PRESENT",
+            "propertyName": "device.os"
+          },
+          {
+            "operator": "PROP_DOES_NOT_START_WITH_ONE_OF",
+            "propertyName": "user.email",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "42"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "confidential": true,
+          "type": "double",
+          "value": "113.75"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_CONTAINS_ONE_OF",
+            "propertyName": "user.id",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "enterprise",
+                "free",
+                "alice@example.com"
+              ]
+            }
+          },
+          {
+            "operator": "PROP_AFTER",
+            "propertyName": "request.method",
+            "valueToMatch": {
+              "type": "string",
+              "value": "2999-01-01T00:00:00Z"
+            }
+          }
+        ],
+        "value": {
+          "type": "double",
+          "value": "2.5"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          },
+          {
+            "operator": "PROP_DOES_NOT_END_WITH_ONE_OF",
+            "propertyName": "request.method",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "true",
+                "GET"
+              ]
+            }
+          },
+          {
+            "operator": "PROP_ENDS_WITH_ONE_OF",
+            "propertyName": "user.a",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "2020-01-01T00:00:00Z"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "double",
+          "value": "1e300"
+        }
+      }
+    ]
+  }
+}

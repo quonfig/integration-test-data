@@ -1,0 +1,57 @@
+{
+  "id": "1286",
+  "projectId": "golden",
+  "key": "cfg.286",
+  "type": "config",
+  "valueType": "duration",
+  "sendToClientSdk": true,
+  "environments": [
+    {
+      "id": "production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "duration",
+            "value": "PT5S"
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "IS_PRESENT",
+            "propertyName": "prefab.current-time"
+          },
+          {
+            "operator": "IS_PRESENT",
+            "propertyName": "user.id"
+          }
+        ],
+        "value": {
+          "type": "duration",
+          "value": "PT0.5S"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "duration",
+          "value": "P1D"
+        }
+      }
+    ]
+  }
+}

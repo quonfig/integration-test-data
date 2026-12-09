@@ -1,0 +1,112 @@
+{
+  "id": "1226",
+  "projectId": "golden",
+  "key": "cfg.226",
+  "type": "feature_flag",
+  "valueType": "duration",
+  "environments": [
+    {
+      "id": "staging",
+      "rules": [
+        {
+          "criteria": [],
+          "value": {
+            "type": "duration",
+            "value": "P1DT6H"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "provided",
+            "value": {
+              "lookup": "GOLD_STR",
+              "source": "ENV_VAR"
+            }
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_LESS_THAN",
+              "propertyName": "user.age",
+              "valueToMatch": {
+                "type": "double",
+                "value": "399.5"
+              }
+            }
+          ],
+          "value": {
+            "type": "weighted_values",
+            "value": {
+              "hashByPropertyName": "key",
+              "weightedValues": [
+                {
+                  "value": {
+                    "type": "duration",
+                    "value": "P1D"
+                  },
+                  "weight": 59318
+                },
+                {
+                  "value": {
+                    "type": "duration",
+                    "value": "P1DT6H"
+                  },
+                  "weight": 40682
+                }
+              ]
+            }
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "provided",
+            "value": {
+              "lookup": "GOLD_DUR",
+              "source": "ENV_VAR"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "duration",
+          "value": "P1D"
+        }
+      }
+    ]
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "duration",
+        "value": "P1D"
+      }
+    },
+    {
+      "value": {
+        "type": "duration",
+        "value": "P1DT6H"
+      }
+    }
+  ]
+}

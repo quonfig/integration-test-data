@@ -1,0 +1,95 @@
+{
+  "id": "1004",
+  "projectId": "golden",
+  "key": "cfg.4",
+  "type": "config",
+  "valueType": "string",
+  "sendToClientSdk": true,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "IS_PRESENT",
+            "propertyName": "device.os"
+          }
+        ],
+        "value": {
+          "type": "string",
+          "value": "u1"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_GREATER_THAN",
+            "propertyName": "user.age",
+            "valueToMatch": {
+              "type": "int",
+              "value": "441"
+            }
+          },
+          {
+            "operator": "PROP_GREATER_THAN_OR_EQUAL",
+            "propertyName": "user.a",
+            "valueToMatch": {
+              "type": "int",
+              "value": "404"
+            }
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "org.id",
+            "weightedValues": [
+              {
+                "value": {
+                  "confidential": true,
+                  "type": "string",
+                  "value": "u1"
+                },
+                "weight": 70014
+              },
+              {
+                "value": {
+                  "type": "string",
+                  "value": "2020-01-01T00:00:00Z"
+                },
+                "weight": 29986
+              }
+            ]
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "provided",
+          "value": {
+            "lookup": "GOLD_MISSING",
+            "source": "ENV_VAR"
+          }
+        }
+      }
+    ]
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "string",
+        "value": "u1"
+      }
+    },
+    {
+      "value": {
+        "type": "string",
+        "value": "2020-01-01T00:00:00Z"
+      }
+    }
+  ]
+}

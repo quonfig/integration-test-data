@@ -1,0 +1,45 @@
+{
+  "id": "s-seg.19",
+  "projectId": "golden",
+  "key": "seg.19",
+  "type": "segment",
+  "valueType": "bool",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [],
+        "value": {
+          "type": "bool",
+          "value": false
+        }
+      },
+      {
+        "criteria": [],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "user.email",
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "bool",
+                  "value": false
+                },
+                "weight": 867
+              },
+              {
+                "value": {
+                  "confidential": true,
+                  "type": "bool",
+                  "value": true
+                },
+                "weight": 867
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

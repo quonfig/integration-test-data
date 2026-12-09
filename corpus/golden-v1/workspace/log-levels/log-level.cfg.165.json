@@ -1,0 +1,148 @@
+{
+  "id": "1165",
+  "projectId": "golden",
+  "key": "log-level.cfg.165",
+  "type": "log_level",
+  "valueType": "log_level",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "staging",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "PROP_IS_ONE_OF",
+              "propertyName": "request.method",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "OPTIONS",
+                  "2.0.0-beta.1",
+                  "pro"
+                ]
+              }
+            }
+          ],
+          "value": {
+            "type": "weighted_values",
+            "value": {
+              "hashByPropertyName": "ghost.prop",
+              "weightedValues": [
+                {
+                  "value": {
+                    "type": "log_level",
+                    "value": "ERROR"
+                  },
+                  "weight": 747
+                },
+                {
+                  "value": {
+                    "type": "log_level",
+                    "value": "FATAL"
+                  },
+                  "weight": 747
+                },
+                {
+                  "value": {
+                    "type": "log_level",
+                    "value": "FATAL"
+                  },
+                  "weight": 747
+                }
+              ]
+            }
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "NOT_IN_SEG",
+              "valueToMatch": {
+                "type": "string",
+                "value": "seg.22"
+              }
+            }
+          ],
+          "value": {
+            "type": "log_level",
+            "value": "FATAL"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_IS_ONE_OF",
+              "propertyName": "user.tags",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "2.0.0",
+                  "u1"
+                ]
+              }
+            },
+            {
+              "operator": "PROP_MATCHES",
+              "propertyName": "user.age",
+              "valueToMatch": {
+                "type": "string",
+                "value": "pro|free"
+              }
+            }
+          ],
+          "value": {
+            "type": "log_level",
+            "value": "ERROR"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "weighted_values",
+            "value": {
+              "hashByPropertyName": "user.version",
+              "weightedValues": [
+                {
+                  "value": {
+                    "type": "log_level",
+                    "value": "TRACE"
+                  },
+                  "weight": 573
+                },
+                {
+                  "value": {
+                    "confidential": true,
+                    "type": "log_level",
+                    "value": "DEBUG"
+                  },
+                  "weight": 573
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "confidential": true,
+          "type": "log_level",
+          "value": "WARN"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "id": "1186",
+  "projectId": "golden",
+  "key": "log-level.cfg.186",
+  "type": "log_level",
+  "valueType": "log_level",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_BEFORE",
+            "propertyName": "user.created",
+            "valueToMatch": {
+              "type": "string",
+              "value": "2024-06-01T12:00:00Z"
+            }
+          },
+          {
+            "operator": "PROP_CONTAINS_ONE_OF",
+            "propertyName": "org.id",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "OPTIONS"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "confidential": true,
+          "type": "log_level",
+          "value": "DEBUG"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_SEMVER_LESS_THAN",
+            "propertyName": "user.version",
+            "valueToMatch": {
+              "type": "string",
+              "value": "1.2.3+build.5"
+            }
+          }
+        ],
+        "value": {
+          "type": "log_level",
+          "value": "ERROR"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_DOES_NOT_START_WITH_ONE_OF",
+            "propertyName": "request.method",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "free",
+                "2999-01-01T00:00:00Z"
+              ]
+            }
+          },
+          {
+            "operator": "IN_SEG",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.18"
+            }
+          }
+        ],
+        "value": {
+          "type": "log_level",
+          "value": "INFO"
+        }
+      },
+      {
+        "criteria": [],
+        "value": {
+          "type": "log_level",
+          "value": "INFO"
+        }
+      }
+    ]
+  }
+}

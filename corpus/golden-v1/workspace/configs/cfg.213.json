@@ -1,0 +1,62 @@
+{
+  "id": "1213",
+  "projectId": "golden",
+  "key": "cfg.213",
+  "type": "config",
+  "valueType": "string_list",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "staging",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "PROP_MATCHES",
+              "propertyName": "user.created",
+              "valueToMatch": {
+                "type": "string",
+                "value": "^(pro|free)$"
+              }
+            }
+          ],
+          "value": {
+            "type": "string_list",
+            "value": [
+              "1577836800000",
+              "GET"
+            ]
+          }
+        },
+        {
+          "criteria": [],
+          "value": {
+            "type": "string_list",
+            "value": [
+              "u2",
+              "2.0.0"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "string_list",
+          "value": [
+            "ios",
+            "2020-01-01T00:00:00Z"
+          ]
+        }
+      }
+    ]
+  }
+}

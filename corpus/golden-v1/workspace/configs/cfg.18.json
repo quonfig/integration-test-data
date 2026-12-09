@@ -1,0 +1,270 @@
+{
+  "id": "1018",
+  "projectId": "golden",
+  "key": "cfg.18",
+  "type": "config",
+  "valueType": "double",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "PROP_IS_ONE_OF",
+              "propertyName": "user.tags",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "1577836800000"
+                ]
+              }
+            }
+          ],
+          "value": {
+            "type": "weighted_values",
+            "value": {
+              "weightedValues": [
+                {
+                  "value": {
+                    "type": "double",
+                    "value": "3.0"
+                  },
+                  "weight": 587
+                },
+                {
+                  "value": {
+                    "type": "double",
+                    "value": "2.5"
+                  },
+                  "weight": 587
+                }
+              ]
+            }
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "IS_NOT_PRESENT",
+              "propertyName": "org.key"
+            },
+            {
+              "operator": "PROP_IS_ONE_OF",
+              "propertyName": "user.created",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "enterprise",
+                  "42",
+                  "OPTIONS"
+                ]
+              }
+            }
+          ],
+          "value": {
+            "type": "weighted_values",
+            "value": {
+              "weightedValues": [
+                {
+                  "value": {
+                    "confidential": true,
+                    "type": "double",
+                    "value": "-0.5"
+                  },
+                  "weight": 436
+                },
+                {
+                  "value": {
+                    "type": "double",
+                    "value": "3.0"
+                  },
+                  "weight": 436
+                },
+                {
+                  "value": {
+                    "type": "double",
+                    "value": "3.0"
+                  },
+                  "weight": 436
+                }
+              ]
+            }
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_GREATER_THAN",
+              "propertyName": "user.age",
+              "valueToMatch": {
+                "type": "double",
+                "value": "17.75"
+              }
+            }
+          ],
+          "value": {
+            "type": "weighted_values",
+            "value": {
+              "weightedValues": [
+                {
+                  "value": {
+                    "type": "double",
+                    "value": "114.625"
+                  },
+                  "weight": 317
+                },
+                {
+                  "value": {
+                    "type": "double",
+                    "value": "69.625"
+                  },
+                  "weight": 317
+                }
+              ]
+            }
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "weighted_values",
+            "value": {
+              "hashByPropertyName": "user.version",
+              "weightedValues": [
+                {
+                  "value": {
+                    "type": "double",
+                    "value": "11.875"
+                  },
+                  "weight": 45941
+                },
+                {
+                  "value": {
+                    "type": "double",
+                    "value": "1e300"
+                  },
+                  "weight": 32159
+                },
+                {
+                  "value": {
+                    "type": "double",
+                    "value": "3.0"
+                  },
+                  "weight": 21900
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_IS_ONE_OF",
+            "propertyName": "device.os",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "2020-01-01T00:00:00Z"
+              ]
+            }
+          },
+          {
+            "operator": "PROP_GREATER_THAN_OR_EQUAL",
+            "propertyName": "device.os",
+            "valueToMatch": {
+              "type": "int",
+              "value": "0"
+            }
+          }
+        ],
+        "value": {
+          "type": "double",
+          "value": "3.0"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_LESS_THAN",
+            "propertyName": "request.status",
+            "valueToMatch": {
+              "type": "int",
+              "value": "500"
+            }
+          }
+        ],
+        "value": {
+          "type": "double",
+          "value": "3.0"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "confidential": true,
+          "type": "double",
+          "value": "1e300"
+        }
+      }
+    ]
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "double",
+        "value": "3.0"
+      }
+    },
+    {
+      "value": {
+        "type": "double",
+        "value": "1e300"
+      }
+    },
+    {
+      "value": {
+        "type": "double",
+        "value": "2.5"
+      }
+    },
+    {
+      "value": {
+        "type": "double",
+        "value": "-0.5"
+      }
+    },
+    {
+      "value": {
+        "type": "double",
+        "value": "114.625"
+      }
+    },
+    {
+      "value": {
+        "type": "double",
+        "value": "69.625"
+      }
+    },
+    {
+      "value": {
+        "type": "double",
+        "value": "11.875"
+      }
+    }
+  ]
+}

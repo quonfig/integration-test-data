@@ -1,0 +1,120 @@
+{
+  "id": "1126",
+  "projectId": "golden",
+  "key": "cfg.126",
+  "type": "config",
+  "valueType": "json",
+  "sendToClientSdk": true,
+  "environments": [
+    {
+      "id": "production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "weighted_values",
+            "value": {
+              "weightedValues": [
+                {
+                  "value": {
+                    "type": "json",
+                    "value": {
+                      "a": 0,
+                      "nested": {
+                        "l": [
+                          "true"
+                        ]
+                      }
+                    }
+                  },
+                  "weight": 353
+                },
+                {
+                  "value": {
+                    "type": "json",
+                    "value": {
+                      "a": 4,
+                      "nested": {
+                        "l": [
+                          "1.2.3",
+                          "bob@corp.io",
+                          "android"
+                        ]
+                      }
+                    }
+                  },
+                  "weight": 353
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "json",
+          "value": [
+            "pro",
+            6,
+            false,
+            null
+          ]
+        }
+      }
+    ]
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "json",
+        "value": [
+          "pro",
+          6,
+          false,
+          null
+        ]
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": {
+          "a": 0,
+          "nested": {
+            "l": [
+              "true"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": {
+          "a": 4,
+          "nested": {
+            "l": [
+              "1.2.3",
+              "bob@corp.io",
+              "android"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

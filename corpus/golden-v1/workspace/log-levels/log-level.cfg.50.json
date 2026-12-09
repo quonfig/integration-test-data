@@ -1,0 +1,63 @@
+{
+  "id": "1050",
+  "projectId": "golden",
+  "key": "log-level.cfg.50",
+  "type": "log_level",
+  "valueType": "log_level",
+  "sendToClientSdk": true,
+  "environments": [
+    {
+      "id": "production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "weighted_values",
+            "value": {
+              "hashByPropertyName": "user.a",
+              "weightedValues": [
+                {
+                  "value": {
+                    "type": "log_level",
+                    "value": "ERROR"
+                  },
+                  "weight": 456
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "IS_NOT_PRESENT",
+            "propertyName": "org.key"
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "log_level",
+                  "value": "FATAL"
+                },
+                "weight": 966
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

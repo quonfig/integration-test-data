@@ -1,0 +1,111 @@
+{
+  "id": "1176",
+  "projectId": "golden",
+  "key": "cfg.176",
+  "type": "config",
+  "valueType": "double",
+  "sendToClientSdk": true,
+  "environments": [
+    {
+      "id": "production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "PROP_BEFORE",
+              "propertyName": "device.version",
+              "valueToMatch": {
+                "type": "string",
+                "value": "2020-01-01T00:00:00Z"
+              }
+            }
+          ],
+          "value": {
+            "type": "double",
+            "value": "2.5"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_BEFORE",
+              "propertyName": "user.age",
+              "valueToMatch": {
+                "type": "int",
+                "value": "1577836800000"
+              }
+            },
+            {
+              "operator": "PROP_LESS_THAN",
+              "propertyName": "user.age",
+              "valueToMatch": {
+                "type": "int",
+                "value": "0"
+              }
+            }
+          ],
+          "value": {
+            "type": "double",
+            "value": "1e300"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "double",
+            "value": "-0.5"
+          }
+        },
+        {
+          "criteria": [],
+          "value": {
+            "type": "double",
+            "value": "1e300"
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_DOES_NOT_END_WITH_ONE_OF",
+            "propertyName": "user.a",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "1577836800000",
+                "android",
+                "alice@example.com"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "double",
+          "value": "14.375"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "provided",
+          "value": {
+            "lookup": "GOLD_DUR",
+            "source": "ENV_VAR"
+          }
+        }
+      }
+    ]
+  }
+}

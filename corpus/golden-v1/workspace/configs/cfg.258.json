@@ -1,0 +1,51 @@
+{
+  "id": "1258",
+  "projectId": "golden",
+  "key": "cfg.258",
+  "type": "config",
+  "valueType": "double",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_CONTAINS_ONE_OF",
+            "propertyName": "org.key",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "GET",
+                "2.0.0-beta.1",
+                "GET"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "double",
+          "value": "1e300"
+        }
+      },
+      {
+        "criteria": [],
+        "value": {
+          "type": "double",
+          "value": "1e300"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "confidential": true,
+          "type": "double",
+          "value": "115.25"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,209 @@
+{
+  "id": "1191",
+  "projectId": "golden",
+  "key": "cfg.191",
+  "type": "config",
+  "valueType": "string",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "staging",
+      "rules": [
+        {
+          "criteria": [],
+          "value": {
+            "type": "weighted_values",
+            "value": {
+              "hashByPropertyName": "org.id",
+              "weightedValues": [
+                {
+                  "value": {
+                    "type": "string",
+                    "value": "not-semver"
+                  },
+                  "weight": 58678
+                },
+                {
+                  "value": {
+                    "type": "string",
+                    "value": "not-semver"
+                  },
+                  "weight": 20871
+                },
+                {
+                  "value": {
+                    "type": "string",
+                    "value": "not-semver"
+                  },
+                  "weight": 20451
+                }
+              ]
+            }
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_GREATER_THAN",
+              "propertyName": "user.age",
+              "valueToMatch": {
+                "type": "int",
+                "value": "399"
+              }
+            }
+          ],
+          "value": {
+            "type": "string",
+            "value": "OPTIONS"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_SEMVER_LESS_THAN",
+              "propertyName": "device.version",
+              "valueToMatch": {
+                "type": "string",
+                "value": "1.10.0"
+              }
+            }
+          ],
+          "value": {
+            "type": "string",
+            "value": "2.0.0-beta.1"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "string",
+            "value": "enterprise"
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          },
+          {
+            "operator": "PROP_SEMVER_EQUAL",
+            "propertyName": "user.version",
+            "valueToMatch": {
+              "type": "string",
+              "value": "2.0.0"
+            }
+          }
+        ],
+        "value": {
+          "type": "string",
+          "value": "GET"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "string",
+          "value": "not-semver"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "string",
+                  "value": "42"
+                },
+                "weight": 66060
+              },
+              {
+                "value": {
+                  "type": "string",
+                  "value": "bob@corp.io"
+                },
+                "weight": 33940
+              },
+              {
+                "value": {
+                  "type": "string",
+                  "value": "2.0.0"
+                },
+                "weight": 0
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "string",
+        "value": "GET"
+      }
+    },
+    {
+      "value": {
+        "type": "string",
+        "value": "not-semver"
+      }
+    },
+    {
+      "value": {
+        "type": "string",
+        "value": "42"
+      }
+    },
+    {
+      "value": {
+        "type": "string",
+        "value": "bob@corp.io"
+      }
+    },
+    {
+      "value": {
+        "type": "string",
+        "value": "2.0.0"
+      }
+    },
+    {
+      "value": {
+        "type": "string",
+        "value": "OPTIONS"
+      }
+    },
+    {
+      "value": {
+        "type": "string",
+        "value": "2.0.0-beta.1"
+      }
+    },
+    {
+      "value": {
+        "type": "string",
+        "value": "enterprise"
+      }
+    }
+  ]
+}

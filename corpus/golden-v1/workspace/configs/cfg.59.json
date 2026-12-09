@@ -1,0 +1,74 @@
+{
+  "id": "1059",
+  "projectId": "golden",
+  "key": "cfg.59",
+  "type": "config",
+  "valueType": "double",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_GREATER_THAN",
+            "propertyName": "quonfig.current-time",
+            "valueToMatch": {
+              "type": "int",
+              "value": "254"
+            }
+          },
+          {
+            "operator": "IN_SEG",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.0"
+            }
+          }
+        ],
+        "value": {
+          "type": "double",
+          "value": "3.0"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_BEFORE",
+            "propertyName": "prefab.current-time",
+            "valueToMatch": {
+              "type": "string",
+              "value": "2024-06-01T12:00:00Z"
+            }
+          }
+        ],
+        "value": {
+          "type": "double",
+          "value": "77.0"
+        }
+      },
+      {
+        "criteria": [],
+        "value": {
+          "type": "double",
+          "value": "1e300"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_SEMVER_EQUAL",
+            "propertyName": "device.version",
+            "valueToMatch": {
+              "type": "string",
+              "value": "1.10.0"
+            }
+          }
+        ],
+        "value": {
+          "type": "double",
+          "value": "-0.5"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "id": "1100",
+  "projectId": "golden",
+  "key": "cfg.100",
+  "type": "feature_flag",
+  "valueType": "string_list",
+  "environments": [
+    {
+      "id": "production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "PROP_IS_ONE_OF",
+              "propertyName": "user.id",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "ios"
+                ]
+              }
+            }
+          ],
+          "value": {
+            "type": "string_list",
+            "value": []
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "IN_SEG",
+              "valueToMatch": {
+                "type": "string",
+                "value": "seg.21"
+              }
+            }
+          ],
+          "value": {
+            "type": "provided",
+            "value": {
+              "lookup": "GOLD_BOOL",
+              "source": "ENV_VAR"
+            }
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "weighted_values",
+            "value": {
+              "hashByPropertyName": "ghost.prop",
+              "weightedValues": [
+                {
+                  "value": {
+                    "type": "string_list",
+                    "value": [
+                      "1234567",
+                      "1.2.3"
+                    ]
+                  },
+                  "weight": 40384
+                },
+                {
+                  "value": {
+                    "type": "string_list",
+                    "value": [
+                      "bob@corp.io"
+                    ]
+                  },
+                  "weight": 59616
+                }
+              ]
+            }
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "IN_SEG",
+              "valueToMatch": {
+                "type": "string",
+                "value": "seg.16"
+              }
+            }
+          ],
+          "value": {
+            "type": "string_list",
+            "value": []
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "IN_SEG",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.21"
+            }
+          }
+        ],
+        "value": {
+          "type": "string_list",
+          "value": [
+            "1.2.3",
+            "1234567",
+            "42"
+          ]
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "string_list",
+          "value": [
+            "not-semver",
+            "42"
+          ]
+        }
+      }
+    ]
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "string_list",
+        "value": [
+          "1.2.3",
+          "1234567",
+          "42"
+        ]
+      }
+    },
+    {
+      "value": {
+        "type": "string_list",
+        "value": [
+          "not-semver",
+          "42"
+        ]
+      }
+    },
+    {
+      "value": {
+        "type": "string_list",
+        "value": []
+      }
+    },
+    {
+      "value": {
+        "type": "string_list",
+        "value": [
+          "1234567",
+          "1.2.3"
+        ]
+      }
+    },
+    {
+      "value": {
+        "type": "string_list",
+        "value": [
+          "bob@corp.io"
+        ]
+      }
+    }
+  ]
+}

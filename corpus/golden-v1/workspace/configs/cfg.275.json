@@ -1,0 +1,100 @@
+{
+  "id": "1275",
+  "projectId": "golden",
+  "key": "cfg.275",
+  "type": "config",
+  "valueType": "int",
+  "sendToClientSdk": true,
+  "environments": [
+    {
+      "id": "production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "weighted_values",
+            "value": {
+              "hashByPropertyName": "user.email",
+              "weightedValues": [
+                {
+                  "value": {
+                    "type": "int",
+                    "value": "531"
+                  },
+                  "weight": 100000
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_DOES_NOT_START_WITH_ONE_OF",
+            "propertyName": "org.tier",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "bob@corp.io",
+                ""
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "int",
+          "value": "886"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_SEMVER_GREATER_THAN",
+            "propertyName": "device.version",
+            "valueToMatch": {
+              "type": "string",
+              "value": "2.0.0"
+            }
+          },
+          {
+            "operator": "IS_NOT_PRESENT",
+            "propertyName": "device.version"
+          }
+        ],
+        "value": {
+          "type": "int",
+          "value": "-50"
+        }
+      }
+    ]
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "int",
+        "value": "886"
+      }
+    },
+    {
+      "value": {
+        "type": "int",
+        "value": "-50"
+      }
+    },
+    {
+      "value": {
+        "type": "int",
+        "value": "531"
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "1167",
+  "projectId": "golden",
+  "key": "cfg.167",
+  "type": "config",
+  "valueType": "bool",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "confidential": true,
+          "type": "bool",
+          "value": false
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "id": "1284",
+  "projectId": "golden",
+  "key": "cfg.284",
+  "type": "config",
+  "valueType": "string_list",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "IN_INT_RANGE",
+            "propertyName": "prefab.current-time",
+            "valueToMatch": {
+              "type": "int_range",
+              "value": {
+                "end": 500,
+                "start": 400
+              }
+            }
+          },
+          {
+            "operator": "PROP_AFTER",
+            "propertyName": "request.status",
+            "valueToMatch": {
+              "type": "string",
+              "value": "2999-01-01T00:00:00Z"
+            }
+          },
+          {
+            "operator": "IN_INT_RANGE",
+            "propertyName": "user.age",
+            "valueToMatch": {
+              "type": "int_range",
+              "value": {
+                "end": 400
+              }
+            }
+          }
+        ],
+        "value": {
+          "type": "string_list",
+          "value": [
+            "enterprise"
+          ]
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "provided",
+          "value": {
+            "lookup": "GOLD_MISSING",
+            "source": "ENV_VAR"
+          }
+        }
+      }
+    ]
+  }
+}

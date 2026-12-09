@@ -1,0 +1,65 @@
+{
+  "id": "1028",
+  "projectId": "golden",
+  "key": "cfg.28",
+  "type": "config",
+  "valueType": "int",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [],
+        "value": {
+          "type": "provided",
+          "value": {
+            "lookup": "GOLD_BAD_INT",
+            "source": "ENV_VAR"
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "ghost.prop",
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "int",
+                  "value": "-7"
+                },
+                "weight": 959
+              },
+              {
+                "value": {
+                  "type": "int",
+                  "value": "9007199254740991"
+                },
+                "weight": 959
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "int",
+        "value": "-7"
+      }
+    },
+    {
+      "value": {
+        "type": "int",
+        "value": "9007199254740991"
+      }
+    }
+  ]
+}

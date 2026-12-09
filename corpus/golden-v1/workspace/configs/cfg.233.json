@@ -1,0 +1,286 @@
+{
+  "id": "1233",
+  "projectId": "golden",
+  "key": "cfg.233",
+  "type": "config",
+  "valueType": "int",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "PROP_ENDS_WITH_ONE_OF",
+              "propertyName": "org.id",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "GET",
+                  "GET"
+                ]
+              }
+            },
+            {
+              "operator": "PROP_GREATER_THAN_OR_EQUAL",
+              "propertyName": "user.a.b",
+              "valueToMatch": {
+                "type": "double",
+                "value": "31.0"
+              }
+            },
+            {
+              "operator": "IS_NOT_PRESENT",
+              "propertyName": "user.id"
+            }
+          ],
+          "value": {
+            "type": "weighted_values",
+            "value": {
+              "weightedValues": [
+                {
+                  "value": {
+                    "type": "int",
+                    "value": "186"
+                  },
+                  "weight": 53289
+                },
+                {
+                  "value": {
+                    "type": "int",
+                    "value": "9007199254740991"
+                  },
+                  "weight": 0
+                },
+                {
+                  "value": {
+                    "type": "int",
+                    "value": "-7"
+                  },
+                  "weight": 46711
+                }
+              ]
+            }
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "IN_INT_RANGE",
+              "propertyName": "user.age",
+              "valueToMatch": {
+                "type": "int_range",
+                "value": {
+                  "end": 53,
+                  "start": 13
+                }
+              }
+            }
+          ],
+          "value": {
+            "type": "int",
+            "value": "9007199254740991"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_MATCHES",
+              "propertyName": "user.email",
+              "valueToMatch": {
+                "type": "string",
+                "value": "^[0-9]+$"
+              }
+            },
+            {
+              "operator": "IN_SEG",
+              "valueToMatch": {
+                "type": "string",
+                "value": "seg.19"
+              }
+            }
+          ],
+          "value": {
+            "type": "provided",
+            "value": {
+              "lookup": "GOLD_STR",
+              "source": "ENV_VAR"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          },
+          {
+            "operator": "PROP_IS_NOT_ONE_OF",
+            "propertyName": "request.status",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "2.0.0",
+                "not-semver"
+              ]
+            }
+          },
+          {
+            "operator": "PROP_BEFORE",
+            "propertyName": "user.created",
+            "valueToMatch": {
+              "type": "string",
+              "value": "2020-01-01T00:00:00Z"
+            }
+          }
+        ],
+        "value": {
+          "type": "int",
+          "value": "12"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "IS_NOT_PRESENT",
+            "propertyName": "device.os"
+          },
+          {
+            "operator": "NOT_IN_SEG",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.6"
+            }
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "int",
+                  "value": "9007199254740991"
+                },
+                "weight": 8256
+              },
+              {
+                "value": {
+                  "type": "int",
+                  "value": "-7"
+                },
+                "weight": 73747
+              },
+              {
+                "value": {
+                  "type": "int",
+                  "value": "-58"
+                },
+                "weight": 17997
+              }
+            ]
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          },
+          {
+            "operator": "PROP_LESS_THAN",
+            "propertyName": "request.status",
+            "valueToMatch": {
+              "type": "int",
+              "value": "400"
+            }
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "org.id",
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "int",
+                  "value": "597"
+                },
+                "weight": 137
+              },
+              {
+                "value": {
+                  "type": "int",
+                  "value": "328"
+                },
+                "weight": 137
+              },
+              {
+                "value": {
+                  "type": "int",
+                  "value": "871"
+                },
+                "weight": 137
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "int",
+        "value": "12"
+      }
+    },
+    {
+      "value": {
+        "type": "int",
+        "value": "9007199254740991"
+      }
+    },
+    {
+      "value": {
+        "type": "int",
+        "value": "-7"
+      }
+    },
+    {
+      "value": {
+        "type": "int",
+        "value": "-58"
+      }
+    },
+    {
+      "value": {
+        "type": "int",
+        "value": "597"
+      }
+    },
+    {
+      "value": {
+        "type": "int",
+        "value": "328"
+      }
+    },
+    {
+      "value": {
+        "type": "int",
+        "value": "871"
+      }
+    },
+    {
+      "value": {
+        "type": "int",
+        "value": "186"
+      }
+    }
+  ]
+}

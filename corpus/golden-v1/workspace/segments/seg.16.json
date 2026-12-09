@@ -1,0 +1,64 @@
+{
+  "id": "s-seg.16",
+  "projectId": "golden",
+  "key": "seg.16",
+  "type": "segment",
+  "valueType": "bool",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_GREATER_THAN_OR_EQUAL",
+            "propertyName": "user.age",
+            "valueToMatch": {
+              "type": "int",
+              "value": "101"
+            }
+          }
+        ],
+        "value": {
+          "type": "bool",
+          "value": false
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_LESS_THAN_OR_EQUAL",
+            "propertyName": "request.method",
+            "valueToMatch": {
+              "type": "int",
+              "value": "17"
+            }
+          },
+          {
+            "operator": "PROP_GREATER_THAN",
+            "propertyName": "device.version",
+            "valueToMatch": {
+              "type": "double",
+              "value": "18.25"
+            }
+          }
+        ],
+        "value": {
+          "confidential": true,
+          "type": "bool",
+          "value": false
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "bool",
+          "value": true
+        }
+      }
+    ]
+  }
+}

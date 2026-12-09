@@ -1,0 +1,87 @@
+{
+  "id": "s-seg.4",
+  "projectId": "golden",
+  "key": "seg.4",
+  "type": "segment",
+  "valueType": "bool",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "IN_SEG",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.0"
+            }
+          },
+          {
+            "operator": "NOT_IN_SEG",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.2"
+            }
+          }
+        ],
+        "value": {
+          "type": "bool",
+          "value": false
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_DOES_NOT_END_WITH_ONE_OF",
+            "propertyName": "org.tier",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "enterprise",
+                "pro"
+              ]
+            }
+          },
+          {
+            "operator": "IS_PRESENT",
+            "propertyName": "device.os"
+          }
+        ],
+        "value": {
+          "type": "bool",
+          "value": false
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "user.age",
+            "weightedValues": [
+              {
+                "value": {
+                  "confidential": true,
+                  "type": "bool",
+                  "value": false
+                },
+                "weight": 77553
+              },
+              {
+                "value": {
+                  "type": "bool",
+                  "value": false
+                },
+                "weight": 22447
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

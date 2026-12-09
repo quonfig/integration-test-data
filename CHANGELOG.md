@@ -29,6 +29,18 @@ Areas used below:
   JSON-lines output format. Self-check: `generators/src/shared/bench-scenarios.test.ts`.
   Adds files only: nothing under `tests/` or `data/` changed, so the eval
   corpus is unchanged and no SDK needs to do anything on bump.
+- **Eval corpus**: new `corpus/golden-v1/` (qfg-hcu43.2), the golden
+  evaluation corpus: a generated datadir workspace (320 configs, 24
+  segments), 20,000 cases in `cases.jsonl.gz` (every typed getter and
+  `enabled` per case, context tiers not pre-merged, expected outputs from
+  sdk-go v2.2.1 as the reference), the Go generator and a reference replay.
+  Valid data only: the workspace passes `qfg verify --strict`. The README
+  defines the canonical output, the hash-input string form, the per-SDK
+  getter and error-class surface, and how SDKs use the corpus: each SDK pins
+  a hash of its own outputs on unmodified code so a performance change that
+  alters any output fails, and cases where it differs from the expected
+  output are reported on bead qfg-gqdob. Additive: no existing file under
+  `tests/` or `data/` changes.
 
 ## v2026.11.30 - 2026-11-30
 

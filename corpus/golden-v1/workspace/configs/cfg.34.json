@@ -1,0 +1,68 @@
+{
+  "id": "1034",
+  "projectId": "golden",
+  "key": "cfg.34",
+  "type": "config",
+  "valueType": "string",
+  "sendToClientSdk": true,
+  "environments": [
+    {
+      "id": "production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "PROP_AFTER",
+              "propertyName": "plan",
+              "valueToMatch": {
+                "type": "string",
+                "value": "2024-06-01T12:00:00Z"
+              }
+            }
+          ],
+          "value": {
+            "type": "provided",
+            "value": {
+              "lookup": "GOLD_STR",
+              "source": "ENV_VAR"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "IN_INT_RANGE",
+            "propertyName": "user.tags",
+            "valueToMatch": {
+              "type": "int_range",
+              "value": {
+                "end": 404,
+                "start": 100
+              }
+            }
+          }
+        ],
+        "value": {
+          "type": "string",
+          "value": "enterprise"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "string",
+          "value": "free"
+        }
+      }
+    ]
+  }
+}

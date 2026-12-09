@@ -1,0 +1,131 @@
+{
+  "id": "1143",
+  "projectId": "golden",
+  "key": "cfg.143",
+  "type": "config",
+  "valueType": "json",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            },
+            {
+              "operator": "PROP_IS_ONE_OF",
+              "propertyName": "request.method",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "2.0.0",
+                  ""
+                ]
+              }
+            }
+          ],
+          "value": {
+            "type": "json",
+            "value": {
+              "a": 0,
+              "nested": {
+                "l": []
+              }
+            }
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            },
+            {
+              "operator": "PROP_IS_ONE_OF",
+              "propertyName": "user.email",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "OPTIONS",
+                  "",
+                  "2020-01-01T00:00:00Z"
+                ]
+              }
+            }
+          ],
+          "value": {
+            "type": "json",
+            "value": {
+              "a": 4,
+              "nested": {
+                "l": []
+              }
+            }
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "json",
+            "value": [
+              "alice@example.com",
+              7,
+              true,
+              null
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_GREATER_THAN",
+            "propertyName": "user.age",
+            "valueToMatch": {
+              "type": "double",
+              "value": "104.0"
+            }
+          }
+        ],
+        "value": {
+          "type": "json",
+          "value": [
+            "u3",
+            0,
+            true,
+            null
+          ]
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "json",
+          "value": {
+            "a": 4,
+            "nested": {
+              "l": [
+                "pro",
+                "1.2.3",
+                "true"
+              ]
+            }
+          }
+        }
+      }
+    ]
+  }
+}

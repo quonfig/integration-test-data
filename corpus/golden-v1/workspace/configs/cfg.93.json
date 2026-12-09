@@ -1,0 +1,176 @@
+{
+  "id": "1093",
+  "projectId": "golden",
+  "key": "cfg.93",
+  "type": "config",
+  "valueType": "json",
+  "sendToClientSdk": true,
+  "environments": [
+    {
+      "id": "production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "PROP_BEFORE",
+              "propertyName": "user.created",
+              "valueToMatch": {
+                "type": "string",
+                "value": "2999-01-01T00:00:00Z"
+              }
+            }
+          ],
+          "value": {
+            "type": "json",
+            "value": {}
+          }
+        },
+        {
+          "criteria": [],
+          "value": {
+            "type": "json",
+            "value": {
+              "a": 0,
+              "nested": {
+                "l": [
+                  "42"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_LESS_THAN",
+              "propertyName": "org.key",
+              "valueToMatch": {
+                "type": "double",
+                "value": "17.75"
+              }
+            }
+          ],
+          "value": {
+            "type": "weighted_values",
+            "value": {
+              "weightedValues": [
+                {
+                  "value": {
+                    "type": "json",
+                    "value": {
+                      "a": 1,
+                      "nested": {
+                        "l": []
+                      }
+                    }
+                  },
+                  "weight": 79343
+                },
+                {
+                  "value": {
+                    "type": "json",
+                    "value": {}
+                  },
+                  "weight": 12970
+                },
+                {
+                  "value": {
+                    "type": "json",
+                    "value": 28
+                  },
+                  "weight": 7687
+                }
+              ]
+            }
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "json",
+            "value": 88
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "json",
+          "value": [
+            "42",
+            5,
+            false,
+            null
+          ]
+        }
+      }
+    ]
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "json",
+        "value": [
+          "42",
+          5,
+          false,
+          null
+        ]
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": {}
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": {
+          "a": 0,
+          "nested": {
+            "l": [
+              "42"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": {
+          "a": 1,
+          "nested": {
+            "l": []
+          }
+        }
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": 28
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": 88
+      }
+    }
+  ]
+}

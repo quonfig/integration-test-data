@@ -1,0 +1,105 @@
+{
+  "id": "1289",
+  "projectId": "golden",
+  "key": "cfg.289",
+  "type": "config",
+  "valueType": "json",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "staging",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "confidential": true,
+            "type": "provided",
+            "value": {
+              "lookup": "GOLD_DUR",
+              "source": "ENV_VAR"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_DOES_NOT_END_WITH_ONE_OF",
+            "propertyName": "device.version",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "android",
+                "true",
+                "not-semver"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "json",
+          "value": {
+            "a": 4,
+            "nested": {
+              "l": [
+                "pro"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "criteria": [],
+        "value": {
+          "type": "json",
+          "value": [
+            "2020-01-01T00:00:00Z",
+            6,
+            false,
+            null
+          ]
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "json",
+          "value": [
+            "not-semver",
+            2,
+            false,
+            null
+          ]
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "json",
+          "value": [
+            "pro",
+            0,
+            true,
+            null
+          ]
+        }
+      }
+    ]
+  }
+}
