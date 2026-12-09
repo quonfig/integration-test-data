@@ -1,85 +1,104 @@
 {
+  "id": "1110",
   "projectId": "golden",
   "key": "cfg.110",
   "type": "config",
-  "valueType": "log_level",
+  "valueType": "double",
   "sendToClientSdk": true,
   "default": {
     "rules": [
       {
         "criteria": [
           {
-            "operator": "IN_SEG",
-            "propertyName": "user.version",
-            "valueToMatch": {
-              "type": "string",
-              "value": "seg.16"
-            }
-          },
-          {
-            "operator": "IN_INT_RANGE",
-            "propertyName": "user.id",
-            "valueToMatch": {
-              "type": "int_range",
-              "value": {
-                "end": 21,
-                "start": 400
-              }
-            }
-          }
-        ],
-        "value": {
-          "type": "log_level",
-          "value": "ERROR"
-        }
-      },
-      {
-        "criteria": [
-          {
-            "operator": "NOT_A_REAL_OPERATOR",
-            "propertyName": "org.id",
-            "valueToMatch": {
-              "type": "string",
-              "value": "bob@corp.io"
-            }
-          },
-          {
-            "operator": "PROP_STARTS_WITH_ONE_OF",
-            "propertyName": "user.created",
+            "operator": "PROP_IS_ONE_OF",
+            "propertyName": "plan",
             "valueToMatch": {
               "type": "string_list",
               "value": [
-                "GET",
-                "alice@example.com",
-                "1234567"
+                "OPTIONS",
+                "2020-01-01T00:00:00Z"
+              ]
+            }
+          },
+          {
+            "operator": "IS_PRESENT",
+            "propertyName": "device.os"
+          },
+          {
+            "operator": "PROP_DOES_NOT_START_WITH_ONE_OF",
+            "propertyName": "user.email",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "42"
               ]
             }
           }
         ],
         "value": {
-          "type": "log_level",
-          "value": "TRACE"
+          "confidential": true,
+          "type": "double",
+          "value": "113.75"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_CONTAINS_ONE_OF",
+            "propertyName": "user.id",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "enterprise",
+                "free",
+                "alice@example.com"
+              ]
+            }
+          },
+          {
+            "operator": "PROP_AFTER",
+            "propertyName": "request.method",
+            "valueToMatch": {
+              "type": "string",
+              "value": "2999-01-01T00:00:00Z"
+            }
+          }
+        ],
+        "value": {
+          "type": "double",
+          "value": "2.5"
         }
       },
       {
         "criteria": [
           {
             "operator": "ALWAYS_TRUE"
+          },
+          {
+            "operator": "PROP_DOES_NOT_END_WITH_ONE_OF",
+            "propertyName": "request.method",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "true",
+                "GET"
+              ]
+            }
+          },
+          {
+            "operator": "PROP_ENDS_WITH_ONE_OF",
+            "propertyName": "user.a",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "2020-01-01T00:00:00Z"
+              ]
+            }
           }
         ],
         "value": {
-          "type": "weighted_values",
-          "value": {
-            "weightedValues": [
-              {
-                "value": {
-                  "type": "log_level",
-                  "value": "FATAL"
-                },
-                "weight": 100000
-              }
-            ]
-          }
+          "type": "double",
+          "value": "1e300"
         }
       }
     ]

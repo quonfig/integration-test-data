@@ -1,0 +1,48 @@
+{
+  "id": "1171",
+  "projectId": "golden",
+  "key": "cfg.171",
+  "type": "config",
+  "valueType": "json",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_SEMVER_EQUAL",
+            "propertyName": "ghost.prop",
+            "valueToMatch": {
+              "type": "string",
+              "value": "1.10.0"
+            }
+          }
+        ],
+        "value": {
+          "type": "json",
+          "value": {}
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "json",
+          "value": {
+            "a": 4,
+            "nested": {
+              "l": [
+                "ios",
+                "1577836800000",
+                ""
+              ]
+            }
+          }
+        }
+      }
+    ]
+  }
+}

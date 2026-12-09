@@ -1,0 +1,40 @@
+{
+  "id": "1090",
+  "projectId": "golden",
+  "key": "cfg.90",
+  "type": "feature_flag",
+  "valueType": "json",
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_IS_NOT_ONE_OF",
+            "propertyName": "user.a.b",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "u1"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "json",
+          "value": 78
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "json",
+          "value": 22
+        }
+      }
+    ]
+  }
+}

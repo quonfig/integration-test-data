@@ -10,76 +10,73 @@
       {
         "criteria": [
           {
-            "operator": "PROP_GREATER_THAN_OR_EQUAL",
-            "propertyName": "user.age",
+            "operator": "IN_SEG",
             "valueToMatch": {
-              "type": "int",
-              "value": "18"
+              "type": "string",
+              "value": "seg.0"
             }
           },
           {
-            "operator": "PROP_CONTAINS_ONE_OF",
-            "propertyName": "request.status",
+            "operator": "NOT_IN_SEG",
             "valueToMatch": {
-              "type": "string_list",
-              "value": [
-                "2.0.0",
-                "2.0.0-beta.1"
-              ]
+              "type": "string",
+              "value": "seg.2"
             }
           }
         ],
         "value": {
           "type": "bool",
-          "value": true
+          "value": false
         }
       },
       {
         "criteria": [
           {
             "operator": "PROP_DOES_NOT_END_WITH_ONE_OF",
-            "propertyName": "user.a.b",
+            "propertyName": "org.tier",
             "valueToMatch": {
               "type": "string_list",
               "value": [
-                "android"
+                "enterprise",
+                "pro"
               ]
             }
+          },
+          {
+            "operator": "IS_PRESENT",
+            "propertyName": "device.os"
+          }
+        ],
+        "value": {
+          "type": "bool",
+          "value": false
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
           }
         ],
         "value": {
           "type": "weighted_values",
           "value": {
-            "hashByPropertyName": "request.method",
+            "hashByPropertyName": "user.age",
             "weightedValues": [
               {
                 "value": {
                   "confidential": true,
-                  "type": "provided",
-                  "value": {
-                    "lookup": "GOLD_BAD_INT",
-                    "source": "OTHER"
-                  }
+                  "type": "bool",
+                  "value": false
                 },
-                "weight": 51259
+                "weight": 77553
               },
               {
                 "value": {
-                  "confidential": true,
-                  "type": "provided",
-                  "value": {
-                    "lookup": "GOLD_INT",
-                    "source": "ENV_VAR"
-                  }
+                  "type": "bool",
+                  "value": false
                 },
-                "weight": 38882
-              },
-              {
-                "value": {
-                  "type": "int",
-                  "value": "9007199254740991"
-                },
-                "weight": 9859
+                "weight": 22447
               }
             ]
           }

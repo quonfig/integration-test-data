@@ -10,40 +10,14 @@
       {
         "criteria": [
           {
-            "operator": "PROP_DOES_NOT_START_WITH_ONE_OF",
-            "propertyName": "user.a.b",
+            "operator": "PROP_IS_ONE_OF",
+            "propertyName": "org.tier",
             "valueToMatch": {
               "type": "string_list",
               "value": [
-                "1234567"
+                "1577836800000",
+                "ios"
               ]
-            }
-          }
-        ],
-        "value": {
-          "type": "weighted_values",
-          "value": {
-            "hashByPropertyName": "user.created",
-            "weightedValues": [
-              {
-                "value": {
-                  "type": "bool",
-                  "value": true
-                },
-                "weight": 153
-              }
-            ]
-          }
-        }
-      },
-      {
-        "criteria": [
-          {
-            "operator": "PROP_IS_NOT_ONE_OF",
-            "propertyName": "key",
-            "valueToMatch": {
-              "type": "string_list",
-              "value": []
             }
           }
         ],
@@ -55,19 +29,52 @@
       {
         "criteria": [
           {
-            "operator": "HIERARCHICAL_MATCH",
-            "propertyName": "user.id",
+            "operator": "IN_SEG",
             "valueToMatch": {
               "type": "string",
-              "value": "1.2.3"
+              "value": "seg.0"
+            }
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "user.a",
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "bool",
+                  "value": false
+                },
+                "weight": 279
+              }
+            ]
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_DOES_NOT_END_WITH_ONE_OF",
+            "propertyName": "key",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "42",
+                "GET",
+                "not-semver"
+              ]
             }
           },
           {
-            "operator": "PROP_SEMVER_GREATER_THAN",
-            "propertyName": "device.version",
+            "operator": "PROP_IS_ONE_OF",
+            "propertyName": "device.os",
             "valueToMatch": {
-              "type": "string",
-              "value": "GET"
+              "type": "string_list",
+              "value": [
+                "enterprise",
+                "android"
+              ]
             }
           }
         ],
@@ -79,15 +86,7 @@
       {
         "criteria": [
           {
-            "operator": "PROP_IS_ONE_OF",
-            "propertyName": "user.",
-            "valueToMatch": {
-              "type": "string_list",
-              "value": [
-                "pro",
-                "not-semver"
-              ]
-            }
+            "operator": "ALWAYS_TRUE"
           }
         ],
         "value": {

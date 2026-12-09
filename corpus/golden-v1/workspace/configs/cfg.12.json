@@ -4,106 +4,42 @@
   "key": "cfg.12",
   "type": "config",
   "valueType": "double",
-  "sendToClientSdk": false,
-  "environments": [
-    {
-      "id": "Production",
-      "rules": [
-        {
-          "criteria": [
-            {
-              "operator": "PROP_ENDS_WITH_ONE_OF",
-              "propertyName": "user.created",
-              "valueToMatch": {
-                "type": "string_list",
-                "value": []
-              }
-            }
-          ],
-          "value": {
-            "type": "double",
-            "value": "2.5"
-          }
-        },
-        {
-          "criteria": [
-            {
-              "operator": "ALWAYS_TRUE",
-              "propertyName": "quonfig.current-time",
-              "valueToMatch": {
-                "type": "string",
-                "value": "free"
-              }
-            },
-            {
-              "operator": "PROP_GREATER_THAN_OR_EQUAL",
-              "propertyName": "request.status",
-              "valueToMatch": {
-                "type": "provided",
-                "value": {
-                  "lookup": "GOLD_JSON",
-                  "source": "ENV_VAR"
-                }
-              }
-            },
-            {
-              "operator": "PROP_GREATER_THAN",
-              "propertyName": "request.status",
-              "valueToMatch": {
-                "type": "double",
-                "value": "18.25"
-              }
-            }
-          ],
-          "value": {
-            "type": "double",
-            "value": "3.0"
-          }
-        },
-        {
-          "criteria": [
-            {
-              "operator": "ALWAYS_TRUE"
-            }
-          ],
-          "value": {
-            "type": "double",
-            "value": "not-a-double"
-          }
-        }
-      ]
-    }
-  ],
+  "sendToClientSdk": true,
   "default": {
     "rules": [
       {
         "criteria": [
           {
-            "operator": "PROP_IS_NOT_ONE_OF",
-            "propertyName": "user.created",
+            "operator": "PROP_GREATER_THAN_OR_EQUAL",
+            "propertyName": "user.email",
+            "valueToMatch": {
+              "type": "int",
+              "value": "20"
+            }
+          },
+          {
+            "operator": "PROP_GREATER_THAN",
+            "propertyName": "plan",
+            "valueToMatch": {
+              "type": "int",
+              "value": "521"
+            }
+          },
+          {
+            "operator": "PROP_DOES_NOT_CONTAIN_ONE_OF",
+            "propertyName": "org.tier",
             "valueToMatch": {
               "type": "string_list",
               "value": [
-                "u3",
-                "2020-01-01T00:00:00Z"
+                "free",
+                "u3"
               ]
             }
           }
         ],
         "value": {
-          "type": "int",
-          "value": "650"
-        }
-      },
-      {
-        "criteria": [
-          {
-            "operator": "ALWAYS_TRUE"
-          }
-        ],
-        "value": {
           "type": "double",
-          "value": "1e300"
+          "value": "-0.5"
         }
       }
     ]

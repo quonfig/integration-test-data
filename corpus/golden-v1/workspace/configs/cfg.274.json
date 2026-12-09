@@ -3,53 +3,29 @@
   "projectId": "golden",
   "key": "cfg.274",
   "type": "config",
-  "valueType": "bool",
-  "sendToClientSdk": false,
+  "valueType": "string_list",
+  "sendToClientSdk": true,
   "environments": [
     {
-      "id": "Production",
+      "id": "staging",
       "rules": [
         {
           "criteria": [
             {
-              "operator": "ALWAYS_TRUE",
-              "propertyName": "org.id",
+              "operator": "NOT_IN_SEG",
               "valueToMatch": {
                 "type": "string",
-                "value": "true"
-              }
-            },
-            {
-              "operator": "ALWAYS_TRUE",
-              "propertyName": "user.plan",
-              "valueToMatch": {
-                "type": "string",
-                "value": ""
+                "value": "seg.14"
               }
             }
           ],
           "value": {
-            "type": "bool",
-            "value": false
-          }
-        },
-        {
-          "criteria": [
-            {
-              "operator": "IN_INT_RANGE",
-              "propertyName": "user.age",
-              "valueToMatch": {
-                "type": "int_range",
-                "value": {
-                  "end": 389,
-                  "start": 1
-                }
-              }
-            }
-          ],
-          "value": {
-            "type": "bool",
-            "value": false
+            "type": "string_list",
+            "value": [
+              "2.0.0-beta.1",
+              "u1",
+              "u1"
+            ]
           }
         }
       ]
@@ -60,44 +36,20 @@
       {
         "criteria": [
           {
-            "operator": "IS_PRESENT",
-            "propertyName": "user.email",
-            "valueToMatch": {
-              "type": "string",
-              "value": "2020-01-01T00:00:00Z"
-            }
-          }
-        ],
-        "value": {
-          "type": "bool",
-          "value": true
-        }
-      },
-      {
-        "criteria": [
+            "operator": "ALWAYS_TRUE"
+          },
           {
-            "operator": "PROP_IS_ONE_OF",
-            "propertyName": "request.method",
+            "operator": "PROP_GREATER_THAN_OR_EQUAL",
+            "propertyName": "user.age",
             "valueToMatch": {
-              "type": "string_list",
-              "value": []
+              "type": "int",
+              "value": "18"
             }
           }
         ],
         "value": {
-          "type": "weighted_values",
-          "value": {
-            "hashByPropertyName": "user.id",
-            "weightedValues": [
-              {
-                "value": {
-                  "type": "bool",
-                  "value": true
-                },
-                "weight": 771
-              }
-            ]
-          }
+          "type": "string_list",
+          "value": []
         }
       }
     ]

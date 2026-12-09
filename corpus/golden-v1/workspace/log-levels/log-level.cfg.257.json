@@ -1,0 +1,74 @@
+{
+  "id": "1257",
+  "projectId": "golden",
+  "key": "log-level.cfg.257",
+  "type": "log_level",
+  "valueType": "log_level",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "staging",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "PROP_IS_ONE_OF",
+              "propertyName": "request.method",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "alice@example.com",
+                  "GET"
+                ]
+              }
+            }
+          ],
+          "value": {
+            "type": "log_level",
+            "value": "DEBUG"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_DOES_NOT_START_WITH_ONE_OF",
+              "propertyName": "user.plan",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "GET",
+                  "OPTIONS",
+                  ""
+                ]
+              }
+            }
+          ],
+          "value": {
+            "type": "log_level",
+            "value": "ERROR"
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_GREATER_THAN_OR_EQUAL",
+            "propertyName": "request.status",
+            "valueToMatch": {
+              "type": "int",
+              "value": "413"
+            }
+          }
+        ],
+        "value": {
+          "type": "log_level",
+          "value": "ERROR"
+        }
+      }
+    ]
+  }
+}

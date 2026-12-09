@@ -1,0 +1,97 @@
+{
+  "id": "1301",
+  "projectId": "golden",
+  "key": "log-level.cfg.301",
+  "type": "log_level",
+  "valueType": "log_level",
+  "sendToClientSdk": true,
+  "environments": [
+    {
+      "id": "production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "PROP_SEMVER_LESS_THAN",
+              "propertyName": "user.created",
+              "valueToMatch": {
+                "type": "string",
+                "value": "1.10.0"
+              }
+            }
+          ],
+          "value": {
+            "type": "weighted_values",
+            "value": {
+              "hashByPropertyName": "plan",
+              "weightedValues": [
+                {
+                  "value": {
+                    "type": "log_level",
+                    "value": "FATAL"
+                  },
+                  "weight": 458
+                },
+                {
+                  "value": {
+                    "type": "log_level",
+                    "value": "INFO"
+                  },
+                  "weight": 458
+                },
+                {
+                  "value": {
+                    "type": "log_level",
+                    "value": "DEBUG"
+                  },
+                  "weight": 458
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_DOES_NOT_START_WITH_ONE_OF",
+            "propertyName": "plan",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "u3"
+              ]
+            }
+          },
+          {
+            "operator": "IN_SEG",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.23"
+            }
+          }
+        ],
+        "value": {
+          "type": "log_level",
+          "value": "INFO"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "confidential": true,
+          "type": "log_level",
+          "value": "WARN"
+        }
+      }
+    ]
+  }
+}

@@ -3,16 +3,86 @@
   "projectId": "golden",
   "key": "cfg.159",
   "type": "config",
-  "valueType": "duration",
+  "valueType": "double",
   "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "weighted_values",
+            "value": {
+              "hashByPropertyName": "user.id",
+              "weightedValues": [
+                {
+                  "value": {
+                    "type": "double",
+                    "value": "16.5"
+                  },
+                  "weight": 30739
+                },
+                {
+                  "value": {
+                    "type": "double",
+                    "value": "3.0"
+                  },
+                  "weight": 10202
+                },
+                {
+                  "value": {
+                    "type": "double",
+                    "value": "-0.5"
+                  },
+                  "weight": 59059
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
   "default": {
     "rules": [
       {
-        "criteria": [],
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
         "value": {
-          "decryptWith": "some.key",
-          "type": "duration",
-          "value": "PT0.5S"
+          "type": "double",
+          "value": "-0.5"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_SEMVER_LESS_THAN",
+            "propertyName": "user.a",
+            "valueToMatch": {
+              "type": "string",
+              "value": "1.2.3"
+            }
+          },
+          {
+            "operator": "PROP_BEFORE",
+            "propertyName": "user.id",
+            "valueToMatch": {
+              "type": "int",
+              "value": "1577836800000"
+            }
+          }
+        ],
+        "value": {
+          "type": "double",
+          "value": "3.0"
         }
       },
       {
@@ -22,10 +92,30 @@
           }
         ],
         "value": {
-          "type": "duration",
-          "value": ""
+          "type": "double",
+          "value": "-0.5"
         }
       }
     ]
-  }
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "double",
+        "value": "-0.5"
+      }
+    },
+    {
+      "value": {
+        "type": "double",
+        "value": "3.0"
+      }
+    },
+    {
+      "value": {
+        "type": "double",
+        "value": "16.5"
+      }
+    }
+  ]
 }

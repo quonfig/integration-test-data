@@ -1,0 +1,23 @@
+{
+  "id": "1215",
+  "projectId": "golden",
+  "key": "cfg.215",
+  "type": "config",
+  "valueType": "int",
+  "sendToClientSdk": true,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "int",
+          "value": "171"
+        }
+      }
+    ]
+  }
+}

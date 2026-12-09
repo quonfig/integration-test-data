@@ -1,0 +1,112 @@
+{
+  "id": "1174",
+  "projectId": "golden",
+  "key": "cfg.174",
+  "type": "feature_flag",
+  "valueType": "bool",
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_ENDS_WITH_ONE_OF",
+            "propertyName": "ghost.prop",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "1.2.3"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "device.os",
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "bool",
+                  "value": true
+                },
+                "weight": 73
+              }
+            ]
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "IN_SEG",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.21"
+            }
+          },
+          {
+            "operator": "IN_SEG",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.3"
+            }
+          },
+          {
+            "operator": "PROP_BEFORE",
+            "propertyName": "user.a",
+            "valueToMatch": {
+              "type": "string",
+              "value": "2024-06-01T12:00:00Z"
+            }
+          }
+        ],
+        "value": {
+          "type": "bool",
+          "value": false
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "bool",
+          "value": false
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_DOES_NOT_START_WITH_ONE_OF",
+            "propertyName": "device.os",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "2.0.0",
+                "pro",
+                "enterprise"
+              ]
+            }
+          },
+          {
+            "operator": "ALWAYS_TRUE"
+          },
+          {
+            "operator": "PROP_GREATER_THAN",
+            "propertyName": "org.id",
+            "valueToMatch": {
+              "type": "int",
+              "value": "404"
+            }
+          }
+        ],
+        "value": {
+          "type": "bool",
+          "value": false
+        }
+      }
+    ]
+  }
+}

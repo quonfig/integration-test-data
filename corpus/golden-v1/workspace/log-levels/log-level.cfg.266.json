@@ -1,0 +1,159 @@
+{
+  "id": "1266",
+  "projectId": "golden",
+  "key": "log-level.cfg.266",
+  "type": "log_level",
+  "valueType": "log_level",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "staging",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "NOT_IN_SEG",
+              "valueToMatch": {
+                "type": "string",
+                "value": "seg.3"
+              }
+            },
+            {
+              "operator": "PROP_GREATER_THAN",
+              "propertyName": "request.status",
+              "valueToMatch": {
+                "type": "double",
+                "value": "399.5"
+              }
+            }
+          ],
+          "value": {
+            "type": "log_level",
+            "value": "TRACE"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_GREATER_THAN_OR_EQUAL",
+              "propertyName": "request.status",
+              "valueToMatch": {
+                "type": "int",
+                "value": "18"
+              }
+            },
+            {
+              "operator": "PROP_LESS_THAN_OR_EQUAL",
+              "propertyName": "device.version",
+              "valueToMatch": {
+                "type": "double",
+                "value": "6.5"
+              }
+            },
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "weighted_values",
+            "value": {
+              "weightedValues": [
+                {
+                  "value": {
+                    "type": "log_level",
+                    "value": "INFO"
+                  },
+                  "weight": 100000
+                }
+              ]
+            }
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "confidential": true,
+            "type": "log_level",
+            "value": "ERROR"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "log_level",
+            "value": "WARN"
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "IS_NOT_PRESENT",
+            "propertyName": "user.tags"
+          },
+          {
+            "operator": "PROP_SEMVER_GREATER_THAN",
+            "propertyName": "org.id",
+            "valueToMatch": {
+              "type": "string",
+              "value": "1.2.3+build.5"
+            }
+          },
+          {
+            "operator": "PROP_SEMVER_GREATER_THAN",
+            "propertyName": "user.email",
+            "valueToMatch": {
+              "type": "string",
+              "value": "2.0.0"
+            }
+          }
+        ],
+        "value": {
+          "type": "log_level",
+          "value": "WARN"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_DOES_NOT_MATCH",
+            "propertyName": "user.plan",
+            "valueToMatch": {
+              "type": "string",
+              "value": ".*@example\\.com"
+            }
+          }
+        ],
+        "value": {
+          "confidential": true,
+          "type": "log_level",
+          "value": "WARN"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "confidential": true,
+          "type": "log_level",
+          "value": "WARN"
+        }
+      }
+    ]
+  }
+}

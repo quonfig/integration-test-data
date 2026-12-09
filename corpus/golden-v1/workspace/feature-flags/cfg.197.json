@@ -1,0 +1,118 @@
+{
+  "id": "1197",
+  "projectId": "golden",
+  "key": "cfg.197",
+  "type": "feature_flag",
+  "valueType": "bool",
+  "environments": [
+    {
+      "id": "staging",
+      "rules": [
+        {
+          "criteria": [],
+          "value": {
+            "confidential": true,
+            "type": "bool",
+            "value": true
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_IS_ONE_OF",
+              "propertyName": "org.tier",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "1234567",
+                  "free"
+                ]
+              }
+            }
+          ],
+          "value": {
+            "type": "weighted_values",
+            "value": {
+              "hashByPropertyName": "user.version",
+              "weightedValues": [
+                {
+                  "value": {
+                    "type": "bool",
+                    "value": false
+                  },
+                  "weight": 47788
+                },
+                {
+                  "value": {
+                    "type": "bool",
+                    "value": true
+                  },
+                  "weight": 52212
+                }
+              ]
+            }
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "confidential": true,
+            "type": "provided",
+            "value": {
+              "lookup": "GOLD_INT",
+              "source": "ENV_VAR"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [],
+        "value": {
+          "type": "bool",
+          "value": false
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "NOT_IN_SEG",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.11"
+            }
+          },
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "bool",
+          "value": false
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "confidential": true,
+          "type": "provided",
+          "value": {
+            "lookup": "GOLD_LIST",
+            "source": "ENV_VAR"
+          }
+        }
+      }
+    ]
+  }
+}

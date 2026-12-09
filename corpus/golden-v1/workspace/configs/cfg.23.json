@@ -4,37 +4,129 @@
   "key": "cfg.23",
   "type": "config",
   "valueType": "json",
-  "sendToClientSdk": false,
+  "sendToClientSdk": true,
+  "environments": [
+    {
+      "id": "staging",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "IS_PRESENT",
+              "propertyName": "user.id"
+            },
+            {
+              "operator": "IN_SEG",
+              "valueToMatch": {
+                "type": "string",
+                "value": "seg.5"
+              }
+            },
+            {
+              "operator": "IS_NOT_PRESENT",
+              "propertyName": "user.email"
+            }
+          ],
+          "value": {
+            "confidential": true,
+            "type": "json",
+            "value": {
+              "a": 1,
+              "nested": {
+                "l": [
+                  ""
+                ]
+              }
+            }
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_IS_NOT_ONE_OF",
+              "propertyName": "plan",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "android"
+                ]
+              }
+            }
+          ],
+          "value": {
+            "type": "json",
+            "value": {
+              "a": 1,
+              "nested": {
+                "l": [
+                  "ios",
+                  "android"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_SEMVER_GREATER_THAN",
+              "propertyName": "user.version",
+              "valueToMatch": {
+                "type": "string",
+                "value": "1.2.3+build.5"
+              }
+            }
+          ],
+          "value": {
+            "type": "weighted_values",
+            "value": {
+              "weightedValues": [
+                {
+                  "value": {
+                    "type": "json",
+                    "value": {
+                      "a": 0,
+                      "nested": {
+                        "l": [
+                          "OPTIONS",
+                          "42"
+                        ]
+                      }
+                    }
+                  },
+                  "weight": 998
+                },
+                {
+                  "value": {
+                    "type": "json",
+                    "value": {}
+                  },
+                  "weight": 998
+                }
+              ]
+            }
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "json",
+            "value": {}
+          }
+        }
+      ]
+    }
+  ],
   "default": {
     "rules": [
       {
         "criteria": [
           {
-            "operator": "PROP_LESS_THAN_OR_EQUAL",
-            "propertyName": "user.age",
-            "valueToMatch": {
-              "type": "double",
-              "value": "25.0"
-            }
-          }
-        ],
-        "value": {
-          "type": "string_list",
-          "value": []
-        }
-      },
-      {
-        "criteria": [
-          {
-            "operator": "PROP_IS_ONE_OF",
-            "propertyName": "org.tier",
-            "valueToMatch": {
-              "type": "string_list",
-              "value": [
-                "GET",
-                "u1"
-              ]
-            }
+            "operator": "ALWAYS_TRUE"
           }
         ],
         "value": {
@@ -42,11 +134,77 @@
           "value": {
             "a": 4,
             "nested": {
-              "l": []
+              "l": [
+                "u1",
+                ""
+              ]
             }
           }
         }
       }
     ]
-  }
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "json",
+        "value": {
+          "a": 4,
+          "nested": {
+            "l": [
+              "u1",
+              ""
+            ]
+          }
+        }
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": {
+          "a": 1,
+          "nested": {
+            "l": [
+              ""
+            ]
+          }
+        }
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": {
+          "a": 1,
+          "nested": {
+            "l": [
+              "ios",
+              "android"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": {
+          "a": 0,
+          "nested": {
+            "l": [
+              "OPTIONS",
+              "42"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": {}
+      }
+    }
+  ]
 }

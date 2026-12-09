@@ -1,0 +1,28 @@
+{
+  "id": "1319",
+  "projectId": "golden",
+  "key": "cfg.319",
+  "type": "config",
+  "valueType": "bool",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_GREATER_THAN_OR_EQUAL",
+            "propertyName": "reforge.current-time",
+            "valueToMatch": {
+              "type": "double",
+              "value": "24.0"
+            }
+          }
+        ],
+        "value": {
+          "type": "bool",
+          "value": false
+        }
+      }
+    ]
+  }
+}

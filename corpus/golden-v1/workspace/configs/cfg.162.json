@@ -3,12 +3,24 @@
   "projectId": "golden",
   "key": "cfg.162",
   "type": "config",
-  "valueType": "bool",
+  "valueType": "int",
   "sendToClientSdk": false,
   "environments": [
     {
-      "id": "Production",
-      "rules": []
+      "id": "staging",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "int",
+            "value": "469"
+          }
+        }
+      ]
     }
   ],
   "default": {
@@ -16,112 +28,64 @@
       {
         "criteria": [
           {
-            "operator": "PROP_SEMVER_GREATER_THAN",
-            "propertyName": "device.version",
+            "operator": "PROP_MATCHES",
+            "propertyName": "user.created",
             "valueToMatch": {
               "type": "string",
-              "value": "2999-01-01T00:00:00Z"
+              "value": "^u[0-9]$"
             }
           },
           {
-            "operator": "ALWAYS_TRUE",
-            "propertyName": "user.",
+            "operator": "IN_SEG",
             "valueToMatch": {
               "type": "string",
-              "value": "1577836800000"
+              "value": "seg.21"
             }
           }
         ],
         "value": {
-          "type": "weighted_values",
-          "value": {
-            "weightedValues": [
-              {
-                "value": {
-                  "type": "bool",
-                  "value": false
-                },
-                "weight": 951
-              },
-              {
-                "value": {
-                  "type": "provided",
-                  "value": {
-                    "lookup": "GOLD_MISSING",
-                    "source": "OTHER"
-                  }
-                },
-                "weight": 951
-              }
-            ]
-          }
+          "type": "int",
+          "value": "-50"
         }
       },
       {
         "criteria": [
           {
-            "operator": "ALWAYS_TRUE",
-            "propertyName": "key",
+            "operator": "IN_SEG",
             "valueToMatch": {
               "type": "string",
-              "value": "1577836800000"
+              "value": "seg.18"
             }
-          },
+          }
+        ],
+        "value": {
+          "type": "int",
+          "value": "609"
+        }
+      },
+      {
+        "criteria": [
           {
-            "operator": "NOT_SET",
-            "propertyName": "quonfig.current-time",
-            "valueToMatch": {
-              "type": "json",
-              "value": {}
-            }
-          },
-          {
-            "operator": "PROP_DOES_NOT_CONTAIN_ONE_OF",
+            "operator": "PROP_ENDS_WITH_ONE_OF",
             "propertyName": "user.id",
             "valueToMatch": {
               "type": "string_list",
-              "value": []
+              "value": [
+                "free"
+              ]
             }
-          }
-        ],
-        "value": {
-          "type": "weighted_values",
-          "value": {
-            "hashByPropertyName": ".id",
-            "weightedValues": [
-              {
-                "value": {
-                  "confidential": true,
-                  "type": "bool",
-                  "value": false
-                },
-                "weight": 40917
-              },
-              {
-                "value": {
-                  "type": "bool",
-                  "value": true
-                },
-                "weight": 59083
-              }
-            ]
-          }
-        }
-      },
-      {
-        "criteria": [
+          },
           {
-            "operator": "PROP_GREATER_THAN_OR_EQUAL",
-            "propertyName": ".id",
+            "operator": "IN_SEG",
             "valueToMatch": {
-              "type": "double",
-              "value": "122.75"
+              "type": "string",
+              "value": "seg.0"
             }
           }
         ],
         "value": {
-          "type": "bool",
-          "value": false
+          "type": "int",
+          "value": "9007199254740991"
         }
       },
       {
@@ -133,18 +97,71 @@
         "value": {
           "type": "weighted_values",
           "value": {
+            "hashByPropertyName": "user.a",
             "weightedValues": [
               {
                 "value": {
-                  "type": "bool",
-                  "value": false
+                  "type": "int",
+                  "value": "12"
                 },
-                "weight": 100000
+                "weight": 452
+              },
+              {
+                "value": {
+                  "type": "int",
+                  "value": "-7"
+                },
+                "weight": 452
+              },
+              {
+                "value": {
+                  "type": "int",
+                  "value": "12"
+                },
+                "weight": 452
               }
             ]
           }
         }
       }
     ]
-  }
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "int",
+        "value": "-50"
+      }
+    },
+    {
+      "value": {
+        "type": "int",
+        "value": "609"
+      }
+    },
+    {
+      "value": {
+        "type": "int",
+        "value": "9007199254740991"
+      }
+    },
+    {
+      "value": {
+        "type": "int",
+        "value": "12"
+      }
+    },
+    {
+      "value": {
+        "type": "int",
+        "value": "-7"
+      }
+    },
+    {
+      "value": {
+        "type": "int",
+        "value": "469"
+      }
+    }
+  ]
 }

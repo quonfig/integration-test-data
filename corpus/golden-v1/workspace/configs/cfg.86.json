@@ -1,66 +1,12 @@
 {
+  "id": "1086",
   "projectId": "golden",
   "key": "cfg.86",
   "type": "config",
-  "valueType": "string_list",
+  "valueType": "int",
   "sendToClientSdk": false,
-  "environments": [
-    {
-      "id": "Staging",
-      "rules": [
-        {
-          "criteria": [
-            {
-              "operator": "ALWAYS_TRUE"
-            }
-          ],
-          "value": {
-            "type": "string_list",
-            "value": []
-          }
-        }
-      ]
-    }
-  ],
   "default": {
     "rules": [
-      {
-        "criteria": [
-          {
-            "operator": "PROP_GREATER_THAN_OR_EQUAL",
-            "propertyName": "request.status",
-            "valueToMatch": {
-              "type": "int",
-              "value": "43"
-            }
-          },
-          {
-            "operator": "PROP_GREATER_THAN_OR_EQUAL",
-            "propertyName": "user.id",
-            "valueToMatch": {
-              "type": "int",
-              "value": "279"
-            }
-          }
-        ],
-        "value": {
-          "type": "string_list",
-          "value": [
-            "u2"
-          ]
-        }
-      },
-      {
-        "criteria": [],
-        "value": {
-          "type": "string_list",
-          "value": [
-            "pro",
-            "OPTIONS",
-            "42"
-          ]
-        }
-      },
       {
         "criteria": [
           {
@@ -68,27 +14,73 @@
             "propertyName": "request.status",
             "valueToMatch": {
               "type": "int",
-              "value": "17"
+              "value": "18"
             }
-          },
-          {
-            "operator": "NOT_A_REAL_OPERATOR",
-            "propertyName": "",
-            "valueToMatch": {
-              "type": "string",
-              "value": "2.0.0-beta.1"
-            }
-          },
-          {
-            "operator": "PROP_GREATER_THAN_OR_EQUAL",
-            "propertyName": "org.id"
           }
         ],
         "value": {
-          "type": "string_list",
-          "value": [
-            "bob@corp.io"
-          ]
+          "type": "provided",
+          "value": {
+            "lookup": "GOLD_BAD_INT",
+            "source": "ENV_VAR"
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_DOES_NOT_CONTAIN_ONE_OF",
+            "propertyName": "device.os",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "2.0.0",
+                "android"
+              ]
+            }
+          },
+          {
+            "operator": "PROP_BEFORE",
+            "propertyName": "user.created",
+            "valueToMatch": {
+              "type": "string",
+              "value": "2024-06-01T12:00:00Z"
+            }
+          },
+          {
+            "operator": "PROP_DOES_NOT_MATCH",
+            "propertyName": "device.os",
+            "valueToMatch": {
+              "type": "string",
+              "value": "pro|free"
+            }
+          }
+        ],
+        "value": {
+          "type": "provided",
+          "value": {
+            "lookup": "GOLD_BAD_INT",
+            "source": "ENV_VAR"
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_MATCHES",
+            "propertyName": "org.tier",
+            "valueToMatch": {
+              "type": "string",
+              "value": ".*@example\\.com"
+            }
+          }
+        ],
+        "value": {
+          "type": "provided",
+          "value": {
+            "lookup": "GOLD_INT",
+            "source": "ENV_VAR"
+          }
         }
       },
       {
@@ -98,11 +90,8 @@
           }
         ],
         "value": {
-          "type": "string_list",
-          "value": [
-            "1.2.3",
-            "free"
-          ]
+          "type": "int",
+          "value": "-69"
         }
       }
     ]

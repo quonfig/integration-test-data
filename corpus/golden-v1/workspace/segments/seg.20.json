@@ -10,27 +10,11 @@
       {
         "criteria": [
           {
-            "operator": "IN_SEG",
-            "propertyName": "user.plan",
-            "valueToMatch": {
-              "type": "string",
-              "value": "seg.4"
-            }
-          },
-          {
             "operator": "PROP_LESS_THAN",
-            "propertyName": "request.status",
+            "propertyName": "user.age",
             "valueToMatch": {
               "type": "double",
-              "value": "117.25"
-            }
-          },
-          {
-            "operator": "PROP_DOES_NOT_MATCH",
-            "propertyName": "user.",
-            "valueToMatch": {
-              "type": "string",
-              "value": "pro|free"
+              "value": "16.0"
             }
           }
         ],
@@ -47,7 +31,7 @@
         ],
         "value": {
           "type": "bool",
-          "value": true
+          "value": false
         }
       }
     ]

@@ -1,0 +1,54 @@
+{
+  "id": "1160",
+  "projectId": "golden",
+  "key": "cfg.160",
+  "type": "config",
+  "valueType": "string",
+  "sendToClientSdk": true,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_IS_ONE_OF",
+            "propertyName": "request.method",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "ios",
+                "GET"
+              ]
+            }
+          },
+          {
+            "operator": "PROP_IS_ONE_OF",
+            "propertyName": "user.age",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "not-semver",
+                "u2"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "string",
+          "value": "2999-01-01T00:00:00Z"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "confidential": true,
+          "type": "string",
+          "value": ""
+        }
+      }
+    ]
+  }
+}

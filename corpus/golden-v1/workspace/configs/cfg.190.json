@@ -3,7 +3,7 @@
   "projectId": "golden",
   "key": "cfg.190",
   "type": "config",
-  "valueType": "log_level",
+  "valueType": "json",
   "sendToClientSdk": false,
   "default": {
     "rules": [
@@ -11,19 +11,37 @@
         "criteria": [
           {
             "operator": "PROP_DOES_NOT_START_WITH_ONE_OF",
-            "propertyName": "device.os",
+            "propertyName": "user.id",
             "valueToMatch": {
               "type": "string_list",
               "value": [
-                "bob@corp.io",
-                "42"
+                "ios",
+                "2999-01-01T00:00:00Z"
               ]
+            }
+          },
+          {
+            "operator": "PROP_LESS_THAN",
+            "propertyName": "org.tier",
+            "valueToMatch": {
+              "type": "int",
+              "value": "330"
             }
           }
         ],
         "value": {
-          "type": "int",
-          "value": "188"
+          "type": "json",
+          "value": {}
+        }
+      },
+      {
+        "criteria": [],
+        "value": {
+          "type": "provided",
+          "value": {
+            "lookup": "GOLD_STR",
+            "source": "ENV_VAR"
+          }
         }
       },
       {
@@ -33,8 +51,8 @@
           }
         ],
         "value": {
-          "type": "log_level",
-          "value": "TRACE"
+          "type": "json",
+          "value": 39
         }
       }
     ]

@@ -8,26 +8,20 @@
   "default": {
     "rules": [
       {
+        "criteria": [],
+        "value": {
+          "type": "bool",
+          "value": false
+        }
+      },
+      {
         "criteria": [
           {
-            "operator": "PROP_IS_NOT_ONE_OF",
-            "propertyName": "",
+            "operator": "PROP_LESS_THAN",
+            "propertyName": "key",
             "valueToMatch": {
-              "type": "string_list",
-              "value": [
-                "1234567",
-                "2999-01-01T00:00:00Z"
-              ]
-            }
-          },
-          {
-            "operator": "IN_INT_RANGE",
-            "propertyName": "ghost.prop",
-            "valueToMatch": {
-              "type": "int_range",
-              "value": {
-                "end": 271
-              }
+              "type": "double",
+              "value": "89.25"
             }
           }
         ],
@@ -39,44 +33,45 @@
       {
         "criteria": [
           {
-            "operator": "NOT_A_REAL_OPERATOR",
-            "propertyName": "request.status",
+            "operator": "PROP_DOES_NOT_MATCH",
+            "propertyName": "org.tier",
             "valueToMatch": {
               "type": "string",
-              "value": "u3"
+              "value": ""
+            }
+          },
+          {
+            "operator": "PROP_DOES_NOT_CONTAIN_ONE_OF",
+            "propertyName": "user.age",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "not-semver"
+              ]
+            }
+          },
+          {
+            "operator": "IN_SEG",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.1"
             }
           }
         ],
         "value": {
           "type": "bool",
-          "value": false
+          "value": true
         }
       },
       {
         "criteria": [
           {
-            "operator": "IN_INT_RANGE",
-            "propertyName": "user.age"
+            "operator": "ALWAYS_TRUE"
           }
         ],
         "value": {
-          "type": "weighted_values",
-          "value": {
-            "hashByPropertyName": "user.email",
-            "weightedValues": [
-              {
-                "value": {
-                  "confidential": true,
-                  "type": "provided",
-                  "value": {
-                    "lookup": "GOLD_LIST",
-                    "source": "ENV_VAR"
-                  }
-                },
-                "weight": 100000
-              }
-            ]
-          }
+          "type": "bool",
+          "value": false
         }
       }
     ]

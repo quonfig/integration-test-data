@@ -1,0 +1,42 @@
+{
+  "id": "1312",
+  "projectId": "golden",
+  "key": "log-level.cfg.312",
+  "type": "log_level",
+  "valueType": "log_level",
+  "sendToClientSdk": true,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_IS_ONE_OF",
+            "propertyName": "key",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "1577836800000",
+                "GET"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "log_level",
+          "value": "ERROR"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "log_level",
+          "value": "ERROR"
+        }
+      }
+    ]
+  }
+}

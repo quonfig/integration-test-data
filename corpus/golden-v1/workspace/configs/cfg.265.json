@@ -1,0 +1,86 @@
+{
+  "id": "1265",
+  "projectId": "golden",
+  "key": "cfg.265",
+  "type": "config",
+  "valueType": "duration",
+  "sendToClientSdk": true,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_GREATER_THAN_OR_EQUAL",
+            "propertyName": "user.age",
+            "valueToMatch": {
+              "type": "int",
+              "value": "400"
+            }
+          }
+        ],
+        "value": {
+          "type": "duration",
+          "value": "PT1H30M"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "IS_NOT_PRESENT",
+            "propertyName": "user.id"
+          },
+          {
+            "operator": "PROP_GREATER_THAN",
+            "propertyName": "ghost.prop",
+            "valueToMatch": {
+              "type": "double",
+              "value": "30.0"
+            }
+          },
+          {
+            "operator": "PROP_LESS_THAN_OR_EQUAL",
+            "propertyName": "user.age",
+            "valueToMatch": {
+              "type": "double",
+              "value": "5.0"
+            }
+          }
+        ],
+        "value": {
+          "type": "duration",
+          "value": "PT5S"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_GREATER_THAN_OR_EQUAL",
+            "propertyName": "request.status",
+            "valueToMatch": {
+              "type": "double",
+              "value": "2.25"
+            }
+          },
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "duration",
+          "value": "P1D"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "duration",
+          "value": "P1D"
+        }
+      }
+    ]
+  }
+}

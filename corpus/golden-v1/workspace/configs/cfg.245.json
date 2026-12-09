@@ -3,12 +3,31 @@
   "projectId": "golden",
   "key": "cfg.245",
   "type": "config",
-  "valueType": "bool",
+  "valueType": "double",
   "sendToClientSdk": false,
   "environments": [
     {
-      "id": "Production",
-      "rules": []
+      "id": "production",
+      "rules": [
+        {
+          "criteria": [],
+          "value": {
+            "type": "double",
+            "value": "3.0"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "double",
+            "value": "74.5"
+          }
+        }
+      ]
     }
   ],
   "default": {
@@ -16,67 +35,45 @@
       {
         "criteria": [
           {
-            "operator": "PROP_IS_ONE_OF",
-            "propertyName": "user.tags",
+            "operator": "PROP_DOES_NOT_END_WITH_ONE_OF",
+            "propertyName": "device.os",
             "valueToMatch": {
               "type": "string_list",
               "value": [
-                "42",
-                "2.0.0-beta.1",
-                "42"
+                "2020-01-01T00:00:00Z",
+                "1.2.3",
+                "android"
               ]
             }
           },
           {
-            "operator": "PROP_DOES_NOT_CONTAIN_ONE_OF",
-            "propertyName": "user.a.b",
+            "operator": "PROP_DOES_NOT_END_WITH_ONE_OF",
+            "propertyName": "device.os",
             "valueToMatch": {
               "type": "string_list",
-              "value": []
+              "value": [
+                "pro",
+                "2.0.0",
+                "true"
+              ]
             }
           }
         ],
         "value": {
-          "type": "bool",
-          "value": true
+          "type": "double",
+          "value": "-0.5"
         }
       },
       {
         "criteria": [
           {
-            "operator": "NOT_A_REAL_OPERATOR",
-            "propertyName": "org.tier",
-            "valueToMatch": {
-              "type": "string",
-              "value": "2999-01-01T00:00:00Z"
-            }
+            "operator": "IS_NOT_PRESENT",
+            "propertyName": "user.age"
           }
         ],
         "value": {
-          "type": "bool",
-          "value": true
-        }
-      },
-      {
-        "criteria": [
-          {
-            "operator": "PROP_IS_ONE_OF",
-            "propertyName": "user.tags",
-            "valueToMatch": {
-              "type": "string_list",
-              "value": [
-                "1577836800000",
-                "u3"
-              ]
-            }
-          },
-          {
-            "operator": "IN_INT_RANGE"
-          }
-        ],
-        "value": {
-          "type": "int",
-          "value": "-21"
+          "type": "double",
+          "value": "2.5"
         }
       },
       {
@@ -86,8 +83,8 @@
           }
         ],
         "value": {
-          "type": "bool",
-          "value": false
+          "type": "double",
+          "value": "2.5"
         }
       }
     ]

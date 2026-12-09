@@ -3,52 +3,12 @@
   "projectId": "golden",
   "key": "cfg.300",
   "type": "config",
-  "valueType": "bool",
+  "valueType": "int",
   "sendToClientSdk": false,
   "environments": [
     {
-      "id": "Production",
+      "id": "staging",
       "rules": [
-        {
-          "criteria": [
-            {
-              "operator": "IN_SEG",
-              "propertyName": "reforge.current-time",
-              "valueToMatch": {
-                "type": "string",
-                "value": "seg.16"
-              }
-            },
-            {
-              "operator": "NOT_IN_SEG",
-              "propertyName": "request.status",
-              "valueToMatch": {
-                "type": "string",
-                "value": "seg.15"
-              }
-            }
-          ],
-          "value": {
-            "confidential": true,
-            "type": "bool",
-            "value": false
-          }
-        },
-        {
-          "criteria": [
-            {
-              "operator": "PROP_AFTER",
-              "valueToMatch": {
-                "type": "int",
-                "value": "1577836800000"
-              }
-            }
-          ],
-          "value": {
-            "type": "bool",
-            "value": null
-          }
-        },
         {
           "criteria": [
             {
@@ -56,8 +16,8 @@
             }
           ],
           "value": {
-            "type": "bool",
-            "value": false
+            "type": "int",
+            "value": "12"
           }
         }
       ]
@@ -68,53 +28,34 @@
       {
         "criteria": [
           {
-            "operator": "HIERARCHICAL_MATCH",
-            "propertyName": "user.id",
+            "operator": "IN_SEG",
             "valueToMatch": {
               "type": "string",
-              "value": "GET"
-            }
-          }
-        ],
-        "value": {
-          "type": "log_level",
-          "value": "DEBUG"
-        }
-      },
-      {
-        "criteria": [
-          {
-            "operator": "PROP_SEMVER_LESS_THAN",
-            "propertyName": "user.age",
-            "valueToMatch": {
-              "type": "string",
-              "value": "1.2.3+build.5"
+              "value": "seg.21"
             }
           },
           {
-            "operator": "PROP_DOES_NOT_CONTAIN_ONE_OF",
-            "propertyName": "ghost.prop",
-            "valueToMatch": {
-              "type": "string_list",
-              "value": [
-                "u3",
-                "1234567",
-                "2.0.0-beta.1"
-              ]
-            }
-          },
-          {
-            "operator": "PROP_SEMVER_GREATER_THAN",
+            "operator": "PROP_SEMVER_EQUAL",
             "propertyName": "device.version",
             "valueToMatch": {
               "type": "string",
-              "value": "enterprise"
+              "value": "1.2.3"
+            }
+          },
+          {
+            "operator": "PROP_IS_ONE_OF",
+            "propertyName": "request.method",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "android"
+              ]
             }
           }
         ],
         "value": {
-          "type": "bool",
-          "value": true
+          "type": "int",
+          "value": "12"
         }
       },
       {
@@ -124,8 +65,19 @@
           }
         ],
         "value": {
-          "type": "bool",
-          "value": false
+          "type": "int",
+          "value": "-7"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "int",
+          "value": "12"
         }
       }
     ]

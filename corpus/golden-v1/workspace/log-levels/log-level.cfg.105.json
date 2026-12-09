@@ -1,0 +1,75 @@
+{
+  "id": "1105",
+  "projectId": "golden",
+  "key": "log-level.cfg.105",
+  "type": "log_level",
+  "valueType": "log_level",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "production",
+      "rules": [
+        {
+          "criteria": [],
+          "value": {
+            "type": "log_level",
+            "value": "ERROR"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "weighted_values",
+            "value": {
+              "hashByPropertyName": "device.version",
+              "weightedValues": [
+                {
+                  "value": {
+                    "type": "log_level",
+                    "value": "WARN"
+                  },
+                  "weight": 206
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_BEFORE",
+            "propertyName": "user.version",
+            "valueToMatch": {
+              "type": "string",
+              "value": "2999-01-01T00:00:00Z"
+            }
+          }
+        ],
+        "value": {
+          "type": "log_level",
+          "value": "WARN"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "log_level",
+          "value": "INFO"
+        }
+      }
+    ]
+  }
+}

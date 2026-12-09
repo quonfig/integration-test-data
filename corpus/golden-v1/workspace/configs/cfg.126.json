@@ -3,40 +3,118 @@
   "projectId": "golden",
   "key": "cfg.126",
   "type": "config",
-  "valueType": "log_level",
-  "sendToClientSdk": false,
+  "valueType": "json",
+  "sendToClientSdk": true,
   "environments": [
     {
-      "id": "Production",
-      "rules": []
+      "id": "production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "weighted_values",
+            "value": {
+              "weightedValues": [
+                {
+                  "value": {
+                    "type": "json",
+                    "value": {
+                      "a": 0,
+                      "nested": {
+                        "l": [
+                          "true"
+                        ]
+                      }
+                    }
+                  },
+                  "weight": 353
+                },
+                {
+                  "value": {
+                    "type": "json",
+                    "value": {
+                      "a": 4,
+                      "nested": {
+                        "l": [
+                          "1.2.3",
+                          "bob@corp.io",
+                          "android"
+                        ]
+                      }
+                    }
+                  },
+                  "weight": 353
+                }
+              ]
+            }
+          }
+        }
+      ]
     }
   ],
   "default": {
     "rules": [
       {
-        "criteria": [],
-        "value": {
-          "type": "log_level",
-          "value": "ERROR"
-        }
-      },
-      {
         "criteria": [
           {
-            "operator": "IS_PRESENT",
-            "propertyName": "user.email",
-            "valueToMatch": {
-              "type": "string",
-              "value": "bob@corp.io"
-            }
+            "operator": "ALWAYS_TRUE"
           }
         ],
         "value": {
-          "decryptWith": "some.key",
-          "type": "bool",
-          "value": true
+          "type": "json",
+          "value": [
+            "pro",
+            6,
+            false,
+            null
+          ]
         }
       }
     ]
-  }
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "json",
+        "value": [
+          "pro",
+          6,
+          false,
+          null
+        ]
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": {
+          "a": 0,
+          "nested": {
+            "l": [
+              "true"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": {
+          "a": 4,
+          "nested": {
+            "l": [
+              "1.2.3",
+              "bob@corp.io",
+              "android"
+            ]
+          }
+        }
+      }
+    }
+  ]
 }

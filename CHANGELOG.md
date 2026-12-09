@@ -33,12 +33,14 @@ Areas used below:
   evaluation corpus: a generated datadir workspace (320 configs, 24
   segments), 20,000 cases in `cases.jsonl.gz` (every typed getter and
   `enabled` per case, context tiers not pre-merged, expected outputs from
-  sdk-go v2.2.1 as the oracle), the Go generator and a reference replay.
-  Every backend SDK must replay it with no exceptions; the README defines
-  the canonical output, the hash-input string form and the per-SDK getter
-  and error-class surface, and lists the open cross-SDK questions whose
-  expected outputs are sdk-go's answer until decided. Additive: no existing
-  file under `tests/` or `data/` changes.
+  sdk-go v2.2.1 as the reference), the Go generator and a reference replay.
+  Valid data only: the workspace passes `qfg verify --strict`. The README
+  defines the canonical output, the hash-input string form, the per-SDK
+  getter and error-class surface, and how SDKs use the corpus: each SDK pins
+  a hash of its own outputs on unmodified code so a performance change that
+  alters any output fails, and cases where it differs from the expected
+  output are reported on bead qfg-gqdob. Additive: no existing file under
+  `tests/` or `data/` changes.
 
 ## v2026.11.30 - 2026-11-30
 

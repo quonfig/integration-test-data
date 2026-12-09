@@ -4,8 +4,101 @@
   "key": "cfg.97",
   "type": "feature_flag",
   "valueType": "bool",
-  "sendToClientSdk": true,
   "default": {
-    "rules": []
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "bool",
+          "value": false
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          },
+          {
+            "operator": "IN_SEG",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.0"
+            }
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "bool",
+                  "value": false
+                },
+                "weight": 23290
+              },
+              {
+                "value": {
+                  "type": "bool",
+                  "value": false
+                },
+                "weight": 21224
+              },
+              {
+                "value": {
+                  "type": "bool",
+                  "value": true
+                },
+                "weight": 55486
+              }
+            ]
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_IS_ONE_OF",
+            "propertyName": "user.plan",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "ios"
+              ]
+            }
+          },
+          {
+            "operator": "IN_SEG",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.9"
+            }
+          }
+        ],
+        "value": {
+          "type": "bool",
+          "value": true
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "IN_SEG",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.22"
+            }
+          }
+        ],
+        "value": {
+          "type": "bool",
+          "value": true
+        }
+      }
+    ]
   }
 }

@@ -1,0 +1,47 @@
+{
+  "id": "1017",
+  "projectId": "golden",
+  "key": "log-level.cfg.17",
+  "type": "log_level",
+  "valueType": "log_level",
+  "sendToClientSdk": true,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "log_level",
+                  "value": "INFO"
+                },
+                "weight": 684
+              },
+              {
+                "value": {
+                  "type": "log_level",
+                  "value": "FATAL"
+                },
+                "weight": 684
+              },
+              {
+                "value": {
+                  "type": "log_level",
+                  "value": "INFO"
+                },
+                "weight": 684
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

@@ -8,9 +8,9 @@ package main
 // The generator started as sdk-go's eval_golden_test.go (qfg-d20qz) and keeps
 // its shape: every operator, every value type, environment and default rules,
 // weighted values with and without a hash property, ENV_VAR provided values,
-// segments including missing ones and cycles. Where that generator relied on
-// Go-only behavior, or produced input a normal datadir workspace cannot hold,
-// it was reworked. Each rework is marked "REWORK" here and listed in the
+// segments. Where that generator relied on Go-only behavior, or produced
+// input Quonfig's write paths reject (every document here passes
+// `qfg verify --strict`), it was reworked. Each rework is marked "REWORK" here and listed in the
 // README.
 
 import (
@@ -27,31 +27,39 @@ const (
 	generatorVersion = "golden-v1.0.0"
 	nSegments        = 24
 	nConfigs         = 320
-	corpusEnv        = "Production"
+	corpusEnv        = "production"
 )
 
+// environments are the workspace's environments, as quonfig.json declares
+// them: lower-case slugs, the form Quonfig writes.
+var environments = []string{"production", "staging"}
+
+// operators are every operator qfg verify accepts that SDKs evaluate.
+// LOOKUP_KEY_IN / LOOKUP_KEY_NOT_IN are accepted by qfg verify but sdk-go does
+// not evaluate them, so they are not drawn. REWORK: sdk-go's generator also
+// drew NOT_SET, HIERARCHICAL_MATCH and an unknown operator, which qfg verify
+// rejects.
 var operators = []string{
-	"NOT_SET", "ALWAYS_TRUE",
+	"ALWAYS_TRUE",
 	"PROP_IS_ONE_OF", "PROP_IS_NOT_ONE_OF",
 	"PROP_STARTS_WITH_ONE_OF", "PROP_DOES_NOT_START_WITH_ONE_OF",
 	"PROP_ENDS_WITH_ONE_OF", "PROP_DOES_NOT_END_WITH_ONE_OF",
 	"PROP_CONTAINS_ONE_OF", "PROP_DOES_NOT_CONTAIN_ONE_OF",
 	"PROP_MATCHES", "PROP_DOES_NOT_MATCH",
-	"HIERARCHICAL_MATCH", "IN_INT_RANGE",
+	"IN_INT_RANGE",
 	"PROP_GREATER_THAN", "PROP_GREATER_THAN_OR_EQUAL",
 	"PROP_LESS_THAN", "PROP_LESS_THAN_OR_EQUAL",
 	"PROP_BEFORE", "PROP_AFTER",
 	"PROP_SEMVER_LESS_THAN", "PROP_SEMVER_EQUAL", "PROP_SEMVER_GREATER_THAN",
 	"IN_SEG", "NOT_IN_SEG",
 	"IS_PRESENT", "IS_NOT_PRESENT",
-	"NOT_A_REAL_OPERATOR",
 }
 
 // clockSafe lists the operators that give a stable answer for "now" against
 // the far-past and far-future operands the generator uses. A current-time
 // property is only ever paired with one of these.
 var clockSafe = map[string]bool{
-	"NOT_SET": true, "ALWAYS_TRUE": true, "IN_INT_RANGE": true,
+	"ALWAYS_TRUE": true, "IN_INT_RANGE": true,
 	"PROP_GREATER_THAN": true, "PROP_GREATER_THAN_OR_EQUAL": true,
 	"PROP_LESS_THAN": true, "PROP_LESS_THAN_OR_EQUAL": true,
 	"PROP_BEFORE": true, "PROP_AFTER": true,
@@ -59,8 +67,22 @@ var clockSafe = map[string]bool{
 	"IS_PRESENT": true, "IS_NOT_PRESENT": true,
 	"PROP_MATCHES": true, "PROP_DOES_NOT_MATCH": true,
 	"PROP_SEMVER_LESS_THAN": true, "PROP_SEMVER_EQUAL": true, "PROP_SEMVER_GREATER_THAN": true,
-	"NOT_A_REAL_OPERATOR": true,
 }
+
+// propertyOperators need a propertyName; every other operator is written
+// without one (ALWAYS_TRUE, IN_SEG, NOT_IN_SEG), as Quonfig writes them.
+var propertyOperators = func() map[string]bool {
+	out := map[string]bool{}
+	for _, op := range operators {
+		if op != "ALWAYS_TRUE" && op != "IN_SEG" && op != "NOT_IN_SEG" {
+			out[op] = true
+		}
+	}
+	return out
+}()
+
+// presenceOperators take no valueToMatch.
+var presenceOperators = map[string]bool{"IS_PRESENT": true, "IS_NOT_PRESENT": true}
 
 // stringifyingOperators turn the context value into one string before
 // comparing. A list-valued context property has no cross-SDK string form
@@ -70,14 +92,13 @@ var stringifyingOperators = map[string]bool{
 	"PROP_STARTS_WITH_ONE_OF": true, "PROP_DOES_NOT_START_WITH_ONE_OF": true,
 	"PROP_ENDS_WITH_ONE_OF": true, "PROP_DOES_NOT_END_WITH_ONE_OF": true,
 	"PROP_CONTAINS_ONE_OF": true, "PROP_DOES_NOT_CONTAIN_ONE_OF": true,
-	"HIERARCHICAL_MATCH": true,
 }
 
 var props = []string{
 	"user.id", "user.email", "user.age", "user.tags", "user.plan", "user.created",
 	"user.version", "user.a.b", "user.a", "org.key", "org.tier", "org.id",
 	"device.os", "device.version", "request.status", "request.method",
-	"key", "plan", "ghost.prop", ".id", "user.", "",
+	"key", "plan", "ghost.prop",
 	"quonfig.current-time", "prefab.current-time", "reforge.current-time",
 }
 
@@ -87,18 +108,16 @@ const listProp = "user.tags"
 const listField = "tags"
 
 // hashProps are the hashByPropertyName candidates: every property except the
-// list-valued one, the empty name and the current-time properties. REWORK:
+// list-valued one and the current-time properties. REWORK:
 // the hash input is the property's string form, and a list has none that
-// every SDK shares; sdk-go reads an empty hashByPropertyName as "no hash
-// property" (random), which is a representation question, not an evaluation
-// one; and SDKs disagree on whether a hash property resolves current-time to
+// every SDK shares; and SDKs disagree on whether a hash property resolves current-time to
 // the wall clock (sdk-go hashes "", sdk-python and sdk-net hash the current
 // millisecond), which would make the expected output depend on the clock. A
 // weighted value with no hash property omits the field.
 var hashProps = func() []string {
 	var out []string
 	for _, p := range props {
-		if p != listProp && p != "" && !strings.HasSuffix(p, ".current-time") {
+		if p != listProp && !strings.HasSuffix(p, ".current-time") {
 			out = append(out, p)
 		}
 	}
@@ -155,6 +174,10 @@ type obj = map[string]interface{}
 type gen struct {
 	r        *rand.Rand
 	segments []string
+	// segPool is the segments a criterion may reference: every earlier
+	// segment while segments are drawn (so references never form a cycle),
+	// every segment for configs.
+	segPool []string
 }
 
 func newGen() *gen { return &gen{r: rand.New(rand.NewSource(corpusSeed))} }
@@ -185,9 +208,12 @@ func storedDouble(f float64) string {
 }
 
 // plainValue returns the "value" field for a typed value of type vt.
-// REWORK: datadir files store int and double values as JSON strings
-// (tests/eval/datadir_value_type.yaml), so they are strings here too. sdk-go's
-// generator mixed raw JSON numbers with strings.
+// Every value is in the grammar qfg verify accepts for its type. REWORK:
+// datadir files store int and double values as JSON strings
+// (tests/eval/datadir_value_type.yaml), so they are strings here too (sdk-go's
+// generator mixed raw JSON numbers with strings), and sdk-go's malformed
+// values ("not-an-int", "not-a-double", "garbage" and "" durations) are gone:
+// no write path accepts them.
 func (g *gen) plainValue(vt string) interface{} {
 	switch vt {
 	case "bool":
@@ -197,11 +223,10 @@ func (g *gen) plainValue(vt string) interface{} {
 		case 0:
 			return "12"
 		case 1:
-			return "not-an-int"
+			return "-7"
 		case 2:
-			// 2^53-1, the largest int every SDK holds exactly. REWORK: sdk-go's
-			// generator stored 2^53+1, which a JavaScript number cannot hold
-			// and which is outside the int grammar qfg verify accepts.
+			// 2^53-1, the largest int qfg verify accepts. REWORK: sdk-go's
+			// generator stored 2^53+1.
 			return "9007199254740991"
 		default:
 			return strconv.Itoa(g.r.Intn(1000) - 100)
@@ -211,7 +236,7 @@ func (g *gen) plainValue(vt string) interface{} {
 		case 0:
 			return "2.5"
 		case 1:
-			return "not-a-double"
+			return "-0.5"
 		case 2:
 			return storedDouble(3.0)
 		case 3:
@@ -224,7 +249,7 @@ func (g *gen) plainValue(vt string) interface{} {
 	case "log_level":
 		return []string{"TRACE", "DEBUG", "INFO", "WARN", "ERROR", "FATAL"}[g.r.Intn(6)]
 	case "duration":
-		return []string{"PT5S", "P1D", "PT0.5S", "garbage", ""}[g.r.Intn(5)]
+		return []string{"PT5S", "P1D", "PT0.5S", "PT1H30M", "P1DT6H"}[g.r.Intn(5)]
 	case "string_list":
 		return g.strs()
 	case "json":
@@ -279,62 +304,78 @@ func (g *gen) weights(n int) []int {
 	return out
 }
 
-// value returns a typed value object for a config whose valueType is vt.
-// depth stops weighted values nesting. inSegment marks a segment's rule
-// value: segments only get hashed weighted values (see README, "Weighted
-// values with no hash property").
-func (g *gen) value(vt string, depth int, inSegment bool) obj {
+// plain returns a typed value of type vt, sometimes marked confidential.
+func (g *gen) plain(vt string) obj {
+	out := obj{"type": vt, "value": g.plainValue(vt)}
+	if g.chance(0.05) {
+		out["confidential"] = true
+	}
+	return out
+}
+
+// value returns a rule value for a document whose valueType is vt: a plain
+// value of that type, a weighted value over plain values of that type, or an
+// ENV_VAR provided value. inSegment marks a segment's rule value: segments
+// only get bool values and hashed weighted bool values (see README, "Weighted
+// values with no hash property"). REWORK: sdk-go's generator also drew values
+// of another type than the document's, an unknown value type, typed values
+// whose value is null, provided values with a source other than ENV_VAR,
+// decryptWith values and non-bool segment values. Quonfig's write paths
+// reject all of them.
+func (g *gen) value(vt string, inSegment bool) obj {
 	roll := g.r.Float64()
 	switch {
-	case roll < 0.12:
-		vt = valueTypes[g.r.Intn(len(valueTypes))] // type mismatch
-	case roll < 0.30 && depth == 0:
+	case roll < 0.18:
 		n := 1 + g.r.Intn(3) // REWORK: never an empty list
 		ws := g.weights(n)
 		wvs := make([]interface{}, n)
 		for i := range wvs {
-			wvs[i] = obj{"weight": ws[i], "value": g.value(vt, depth+1, inSegment)}
+			wvs[i] = obj{"weight": ws[i], "value": g.plain(vt)}
 		}
 		wv := obj{"weightedValues": wvs}
 		if g.chance(0.6) || inSegment {
 			wv["hashByPropertyName"] = hashProps[g.r.Intn(len(hashProps))]
 		}
 		return obj{"type": "weighted_values", "value": wv}
-	case roll < 0.38:
-		source := "ENV_VAR"
-		if g.chance(0.1) {
-			source = "OTHER"
-		}
+	case roll < 0.28 && !inSegment:
 		out := obj{
 			"type":  "provided",
-			"value": obj{"source": source, "lookup": envLookupNames[g.r.Intn(len(envLookupNames))]},
+			"value": obj{"source": "ENV_VAR", "lookup": envLookupNames[g.r.Intn(len(envLookupNames))]},
 		}
 		if g.chance(0.3) {
 			out["confidential"] = true
 		}
 		return out
-	case roll < 0.40:
-		return obj{"type": "mystery_type", "value": g.plainValue("json")}
-	case roll < 0.42:
-		return obj{"type": vt, "value": nil}
 	}
-	out := obj{"type": vt, "value": g.plainValue(vt)}
-	if g.chance(0.05) {
-		out["confidential"] = true
-	}
-	if g.chance(0.02) {
-		out["decryptWith"] = "some.key"
-	}
-	return out
+	return g.plain(vt)
 }
 
-func (g *gen) criterion(inSegment bool) obj {
+// validSemvers are the version operands: semvers without "not-semver",
+// which contexts still carry.
+var validSemvers = semvers[:len(semvers)-1]
+
+// regexes are PROP_MATCHES / PROP_DOES_NOT_MATCH patterns, all inside Quonfig
+// regex v1. REWORK: sdk-go's generator used \d (outside the dialect) and an
+// unbalanced "(".
+var regexes = []string{`^u[0-9]$`, `.*@example\.com`, `^(pro|free)$`, `pro|free`, ``, `^[0-9]+$`}
+
+// criterion returns one criterion. Every criterion is one Quonfig writes:
+// a known operator, a propertyName exactly when the operator needs one, a
+// valueToMatch of the shape qfg verify requires for the operator, and segment
+// references only to the segments in g.segPool. REWORK: sdk-go's generator
+// also drew criteria with no propertyName or no valueToMatch, operands of the
+// wrong shape, invalid semvers, timestamps and regexes, empty int ranges and
+// references to segments that do not exist or that form a cycle.
+func (g *gen) criterion() obj {
 	op := operators[g.r.Intn(len(operators))]
 	if g.chance(0.25) {
 		op = []string{"PROP_IS_ONE_OF", "ALWAYS_TRUE", "IN_SEG", "PROP_GREATER_THAN_OR_EQUAL"}[g.r.Intn(4)]
 	}
+	if (op == "IN_SEG" || op == "NOT_IN_SEG") && len(g.segPool) == 0 {
+		op = "PROP_IS_ONE_OF" // the first segment can reference none
+	}
 	c := obj{"operator": op}
-	if !g.chance(0.05) {
+	if propertyOperators[op] {
 		prop := g.propFor(op)
 		// The current-time properties resolve to the wall clock. Pair them
 		// only with operators whose result cannot depend on the exact
@@ -348,35 +389,34 @@ func (g *gen) criterion(inSegment bool) obj {
 		}
 		c["propertyName"] = prop
 	}
-	if g.chance(0.05) {
-		return c // no valueToMatch at all
+	if op == "ALWAYS_TRUE" || presenceOperators[op] {
+		return c
 	}
 	var vtm obj
 	switch {
-	case g.chance(0.08):
-		// Deliberately the wrong shape for the operator.
-		vtm = g.value(valueTypes[g.r.Intn(len(valueTypes))], 1, inSegment)
 	case strings.Contains(op, "ONE_OF"):
-		vtm = obj{"type": "string_list", "value": g.strs()}
+		list := make([]interface{}, 1+g.r.Intn(3))
+		for i := range list {
+			list[i] = g.str()
+		}
+		vtm = obj{"type": "string_list", "value": list}
 	case op == "PROP_MATCHES" || op == "PROP_DOES_NOT_MATCH":
-		vtm = obj{"type": "string", "value": []string{
-			`^u\d$`, `.*@example\.com`, `(`, `pro|free`, ``, `^\d+$`,
-		}[g.r.Intn(6)]}
-	case strings.Contains(op, "SEMVER") && g.chance(0.7):
-		vtm = obj{"type": "string", "value": semvers[g.r.Intn(len(semvers))]}
-	case op == "HIERARCHICAL_MATCH" || strings.Contains(op, "SEMVER"):
-		vtm = obj{"type": "string", "value": g.str()}
+		vtm = obj{"type": "string", "value": regexes[g.r.Intn(len(regexes))]}
+	case strings.Contains(op, "SEMVER"):
+		vtm = obj{"type": "string", "value": validSemvers[g.r.Intn(len(validSemvers))]}
 	case op == "IN_INT_RANGE":
 		rng := obj{}
 		near := g.chance(0.5) // bounds on the values contexts use
-		if g.chance(0.8) {
+		hasStart := g.chance(0.8)
+		hasEnd := !hasStart || g.chance(0.75) // at least one bound
+		if hasStart {
 			if near {
 				rng["start"] = []int{0, 18, 100, 400}[g.r.Intn(4)]
 			} else {
 				rng["start"] = g.r.Intn(50)
 			}
 		}
-		if g.chance(0.8) {
+		if hasEnd {
 			if near {
 				rng["end"] = []int{21, 400, 404, 500}[g.r.Intn(4)]
 			} else {
@@ -406,14 +446,10 @@ func (g *gen) criterion(inSegment bool) obj {
 		case 2:
 			vtm = obj{"type": "int", "value": "1577836800000"}
 		default:
-			vtm = obj{"type": "string", "value": g.str()}
+			vtm = obj{"type": "string", "value": "2024-06-01T12:00:00Z"}
 		}
 	case op == "IN_SEG" || op == "NOT_IN_SEG":
-		seg := "seg.missing"
-		if len(g.segments) > 0 && !g.chance(0.1) {
-			seg = g.segments[g.r.Intn(len(g.segments))]
-		}
-		vtm = obj{"type": "string", "value": seg}
+		vtm = obj{"type": "string", "value": g.segPool[g.r.Intn(len(g.segPool))]}
 	default:
 		vtm = obj{"type": "string", "value": g.str()}
 	}
@@ -421,8 +457,10 @@ func (g *gen) criterion(inSegment bool) obj {
 	return c
 }
 
+// rules returns 1 to 4 rules (a rule set with no rules is one qfg verify
+// --strict rejects).
 func (g *gen) rules(vt string, inSegment bool) []interface{} {
-	n := g.r.Intn(5)
+	n := 1 + g.r.Intn(4)
 	rules := make([]interface{}, 0, n)
 	for i := 0; i < n; i++ {
 		// 0 to 3 criteria, mostly 1 or 2, so rules match often enough for
@@ -430,26 +468,29 @@ func (g *gen) rules(vt string, inSegment bool) []interface{} {
 		nc := []int{0, 1, 1, 1, 1, 1, 2, 2, 2, 3}[g.r.Intn(10)]
 		crit := make([]interface{}, nc)
 		for j := range crit {
-			crit[j] = g.criterion(inSegment)
+			crit[j] = g.criterion()
 		}
 		if i == n-1 && g.chance(0.7) {
 			crit = []interface{}{obj{"operator": "ALWAYS_TRUE"}}
 		}
-		rules = append(rules, obj{"criteria": crit, "value": g.value(vt, 0, inSegment)})
+		rules = append(rules, obj{"criteria": crit, "value": g.value(vt, inSegment)})
 	}
 	return rules
 }
 
 // doc is one workspace document. Field order follows data/integration-tests.
 type doc struct {
-	ID              string        `json:"id,omitempty"`
-	ProjectID       string        `json:"projectId"`
-	Key             string        `json:"key"`
-	Type            string        `json:"type"`
-	ValueType       string        `json:"valueType"`
-	SendToClientSdk bool          `json:"sendToClientSdk"`
+	ID        string `json:"id"`
+	ProjectID string `json:"projectId"`
+	Key       string `json:"key"`
+	Type      string `json:"type"`
+	ValueType string `json:"valueType"`
+	// SendToClientSdk is omitted on feature flags: qfg verify rejects the
+	// field there.
+	SendToClientSdk *bool         `json:"sendToClientSdk,omitempty"`
 	Environments    []interface{} `json:"environments,omitempty"`
 	Default         obj           `json:"default"`
+	Variants        []interface{} `json:"variants,omitempty"`
 }
 
 // dirFor maps a document type to its workspace directory.
@@ -465,19 +506,69 @@ func dirFor(typ string) string {
 	return "configs"
 }
 
+// variantsFor returns the variants a document must declare: qfg verify
+// requires them when a weighted value's type is not bool or log_level, and
+// then every plain rule value must be one of them. They are the document's
+// distinct plain values in first-seen order, without "confidential" (which
+// verify does not compare). nil when no variants are needed.
+func variantsFor(d *doc) []interface{} {
+	if d.ValueType == "bool" || d.ValueType == "log_level" {
+		return nil
+	}
+	var sets []obj
+	for _, e := range d.Environments {
+		sets = append(sets, e.(obj))
+	}
+	sets = append([]obj{d.Default}, sets...)
+	weighted := false
+	seen := map[string]bool{}
+	var out []interface{}
+	add := func(v obj) {
+		pv := obj{"type": v["type"], "value": v["value"]}
+		b, _ := marshal(pv)
+		if !seen[string(b)] {
+			seen[string(b)] = true
+			out = append(out, obj{"value": pv})
+		}
+	}
+	for _, rs := range sets {
+		for _, r := range rs["rules"].([]interface{}) {
+			v := r.(obj)["value"].(obj)
+			switch v["type"] {
+			case "provided":
+			case "weighted_values":
+				weighted = true
+				for _, wv := range v["value"].(obj)["weightedValues"].([]interface{}) {
+					add(wv.(obj)["value"].(obj))
+				}
+			default:
+				add(v)
+			}
+		}
+	}
+	if !weighted {
+		return nil
+	}
+	return out
+}
+
 // workspace builds the segments and configs. keys is the pool cases draw
-// from: every document key plus a key that does not exist and the empty key.
+// from: every document key plus a key that does not exist.
 func (g *gen) workspace() (docs []*doc, keys []string) {
+	no := false
 	for i := 0; i < nSegments; i++ {
 		g.segments = append(g.segments, fmt.Sprintf("seg.%d", i))
 	}
-	for _, key := range g.segments {
+	for i, key := range g.segments {
+		g.segPool = g.segments[:i]
 		keys = append(keys, key)
 		docs = append(docs, &doc{
 			ID: "s-" + key, ProjectID: "golden", Key: key, Type: "segment", ValueType: "bool",
-			Default: obj{"rules": g.rules("bool", true)},
+			SendToClientSdk: &no,
+			Default:         obj{"rules": g.rules("bool", true)},
 		})
 	}
+	g.segPool = g.segments
 	// REWORK: sdk-go's generator also drew the types "schema" and "" (empty).
 	// A datadir document's type must match its directory and schemas/ is not
 	// loaded by any SDK, so both are drawn as "config". The draw itself is
@@ -485,7 +576,6 @@ func (g *gen) workspace() (docs []*doc, keys []string) {
 	types := []string{"feature_flag", "config", "config", "log_level", "config", "config"}
 	for i := 0; i < nConfigs; i++ {
 		key := fmt.Sprintf("cfg.%d", i)
-		keys = append(keys, key)
 		cfgType := types[g.r.Intn(len(types))]
 		vt := valueTypes[g.r.Intn(len(valueTypes))]
 		switch cfgType {
@@ -495,25 +585,29 @@ func (g *gen) workspace() (docs []*doc, keys []string) {
 			}
 		case "log_level":
 			vt = "log_level"
+			key = "log-level." + key // qfg verify requires the prefix
 		}
+		keys = append(keys, key)
 		d := &doc{
-			ProjectID: "golden", Key: key, Type: cfgType, ValueType: vt,
-			SendToClientSdk: g.chance(0.3),
-			Default:         obj{"rules": g.rules(vt, false)},
+			ID: fmt.Sprintf("%d", 1000+i), ProjectID: "golden", Key: key, Type: cfgType, ValueType: vt,
+			Default: obj{"rules": g.rules(vt, false)},
 		}
-		if !g.chance(0.1) {
-			d.ID = fmt.Sprintf("%d", 1000+i)
+		if send := g.chance(0.3); cfgType != "feature_flag" {
+			d.SendToClientSdk = &send
 		}
 		if g.chance(0.5) {
-			envID := "Production"
+			envID := environments[0]
 			if g.chance(0.3) {
-				envID = "Staging"
+				envID = environments[1]
 			}
 			d.Environments = []interface{}{obj{"id": envID, "rules": g.rules(vt, false)}}
 		}
+		d.Variants = variantsFor(d)
 		docs = append(docs, d)
 	}
-	keys = append(keys, "cfg.does-not-exist", "")
+	// REWORK: sdk-go's generator also read the empty key, which no document
+	// can have.
+	keys = append(keys, "cfg.does-not-exist")
 	return docs, keys
 }
 
@@ -874,8 +968,6 @@ func (g *gen) nearOperand(op string, vtm obj, list bool) (interface{}, bool) {
 			return semvers[g.r.Intn(len(semvers))], true
 		case op == "PROP_BEFORE" || op == "PROP_AFTER":
 			return pickOf(g, sv, "2020-01-01T00:00:00Z", int64(1577836800000), int64(1577836800001)), true
-		case op == "HIERARCHICAL_MATCH":
-			return pickOf(g, sv, sv+".child", sv+"x"), true
 		case strings.Contains(op, "MATCH"):
 			return pickOf(g, "u1", "u10", "alice@example.com", "carol@example.com", "pro", "pro-annual", "Pro", "42"), true
 		}

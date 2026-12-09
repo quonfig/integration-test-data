@@ -3,10 +3,34 @@
   "projectId": "golden",
   "key": "cfg.5",
   "type": "config",
-  "valueType": "bool",
+  "valueType": "json",
   "sendToClientSdk": false,
   "default": {
     "rules": [
+      {
+        "criteria": [],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "json",
+                  "value": 80
+                },
+                "weight": 822
+              },
+              {
+                "value": {
+                  "type": "json",
+                  "value": {}
+                },
+                "weight": 822
+              }
+            ]
+          }
+        }
+      },
       {
         "criteria": [
           {
@@ -14,13 +38,76 @@
           }
         ],
         "value": {
-          "type": "provided",
+          "type": "weighted_values",
           "value": {
-            "lookup": "GOLD_BOOL",
-            "source": "ENV_VAR"
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "json",
+                  "value": [
+                    "2999-01-01T00:00:00Z",
+                    5,
+                    false,
+                    null
+                  ]
+                },
+                "weight": 352
+              },
+              {
+                "value": {
+                  "type": "json",
+                  "value": 58
+                },
+                "weight": 352
+              },
+              {
+                "value": {
+                  "type": "json",
+                  "value": 76
+                },
+                "weight": 352
+              }
+            ]
           }
         }
       }
     ]
-  }
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "json",
+        "value": 80
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": {}
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": [
+          "2999-01-01T00:00:00Z",
+          5,
+          false,
+          null
+        ]
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": 58
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": 76
+      }
+    }
+  ]
 }

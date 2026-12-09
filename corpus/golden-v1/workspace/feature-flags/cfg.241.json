@@ -3,62 +3,34 @@
   "projectId": "golden",
   "key": "cfg.241",
   "type": "feature_flag",
-  "valueType": "log_level",
-  "sendToClientSdk": true,
-  "environments": [
-    {
-      "id": "Staging",
-      "rules": [
-        {
-          "criteria": [
-            {
-              "operator": "PROP_IS_ONE_OF",
-              "propertyName": "request.method",
-              "valueToMatch": {
-                "type": "string_list",
-                "value": [
-                  "2020-01-01T00:00:00Z"
-                ]
-              }
-            },
-            {
-              "operator": "PROP_CONTAINS_ONE_OF",
-              "propertyName": "request.method",
-              "valueToMatch": {
-                "type": "string_list",
-                "value": [
-                  "1577836800000",
-                  "true",
-                  "u1"
-                ]
-              }
-            }
-          ],
-          "value": {
-            "type": "log_level",
-            "value": "ERROR"
-          }
-        }
-      ]
-    }
-  ],
+  "valueType": "bool",
   "default": {
     "rules": [
       {
         "criteria": [
           {
-            "operator": "NOT_A_REAL_OPERATOR",
-            "propertyName": "user.",
+            "operator": "PROP_STARTS_WITH_ONE_OF",
+            "propertyName": "user.created",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "1234567",
+                "free"
+              ]
+            }
+          },
+          {
+            "operator": "PROP_BEFORE",
+            "propertyName": "org.id",
             "valueToMatch": {
               "type": "int",
-              "value": "not-an-int"
+              "value": "1577836800000"
             }
           }
         ],
         "value": {
-          "decryptWith": "some.key",
-          "type": "log_level",
-          "value": "INFO"
+          "type": "bool",
+          "value": true
         }
       },
       {
@@ -70,28 +42,27 @@
         "value": {
           "type": "weighted_values",
           "value": {
-            "hashByPropertyName": "plan",
             "weightedValues": [
               {
                 "value": {
-                  "type": "log_level",
-                  "value": "FATAL"
+                  "type": "bool",
+                  "value": true
                 },
-                "weight": 628
+                "weight": 0
               },
               {
                 "value": {
-                  "type": "log_level",
-                  "value": "TRACE"
+                  "type": "bool",
+                  "value": true
                 },
-                "weight": 628
+                "weight": 65130
               },
               {
                 "value": {
-                  "type": "log_level",
-                  "value": "FATAL"
+                  "type": "bool",
+                  "value": true
                 },
-                "weight": 628
+                "weight": 34870
               }
             ]
           }

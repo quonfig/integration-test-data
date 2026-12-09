@@ -3,37 +3,42 @@
   "projectId": "golden",
   "key": "cfg.58",
   "type": "config",
-  "valueType": "duration",
+  "valueType": "string",
   "sendToClientSdk": true,
   "environments": [
     {
-      "id": "Production",
+      "id": "production",
       "rules": [
         {
           "criteria": [
             {
-              "operator": "PROP_LESS_THAN_OR_EQUAL",
-              "propertyName": "request.status",
+              "operator": "PROP_GREATER_THAN",
+              "propertyName": "user.age",
               "valueToMatch": {
                 "type": "double",
-                "value": "18.25"
+                "value": "129.25"
               }
             }
           ],
           "value": {
-            "type": "weighted_values",
-            "value": {
-              "hashByPropertyName": "device.version",
-              "weightedValues": [
-                {
-                  "value": {
-                    "type": "duration",
-                    "value": null
-                  },
-                  "weight": 16
-                }
-              ]
+            "type": "string",
+            "value": "alice@example.com"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_GREATER_THAN_OR_EQUAL",
+              "propertyName": "prefab.current-time",
+              "valueToMatch": {
+                "type": "int",
+                "value": "312"
+              }
             }
+          ],
+          "value": {
+            "type": "string",
+            "value": "2.0.0-beta.1"
           }
         },
         {
@@ -43,8 +48,8 @@
             }
           ],
           "value": {
-            "type": "duration",
-            "value": "PT5S"
+            "type": "string",
+            "value": "not-semver"
           }
         }
       ]
@@ -55,21 +60,65 @@
       {
         "criteria": [
           {
-            "operator": "PROP_IS_ONE_OF",
-            "propertyName": "user.id",
+            "operator": "PROP_GREATER_THAN_OR_EQUAL",
+            "propertyName": "request.status",
             "valueToMatch": {
-              "type": "string_list",
-              "value": [
-                "2.0.0-beta.1",
-                "GET",
-                "not-semver"
-              ]
+              "type": "double",
+              "value": "18.25"
             }
           }
         ],
         "value": {
-          "type": "duration",
-          "value": "PT0.5S"
+          "type": "string",
+          "value": "free"
+        }
+      },
+      {
+        "criteria": [],
+        "value": {
+          "type": "string",
+          "value": "2.0.0"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_GREATER_THAN",
+            "propertyName": "user.email",
+            "valueToMatch": {
+              "type": "double",
+              "value": "18.25"
+            }
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "ghost.prop",
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "string",
+                  "value": "1577836800000"
+                },
+                "weight": 852
+              },
+              {
+                "value": {
+                  "type": "string",
+                  "value": "enterprise"
+                },
+                "weight": 852
+              },
+              {
+                "value": {
+                  "type": "string",
+                  "value": "true"
+                },
+                "weight": 852
+              }
+            ]
+          }
         }
       },
       {
@@ -79,10 +128,91 @@
           }
         ],
         "value": {
-          "type": "duration",
-          "value": "PT0.5S"
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "user.a.b",
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "string",
+                  "value": "enterprise"
+                },
+                "weight": 698
+              },
+              {
+                "value": {
+                  "type": "string",
+                  "value": "1234567"
+                },
+                "weight": 698
+              },
+              {
+                "value": {
+                  "type": "string",
+                  "value": "1234567"
+                },
+                "weight": 698
+              }
+            ]
+          }
         }
       }
     ]
-  }
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "string",
+        "value": "free"
+      }
+    },
+    {
+      "value": {
+        "type": "string",
+        "value": "2.0.0"
+      }
+    },
+    {
+      "value": {
+        "type": "string",
+        "value": "1577836800000"
+      }
+    },
+    {
+      "value": {
+        "type": "string",
+        "value": "enterprise"
+      }
+    },
+    {
+      "value": {
+        "type": "string",
+        "value": "true"
+      }
+    },
+    {
+      "value": {
+        "type": "string",
+        "value": "1234567"
+      }
+    },
+    {
+      "value": {
+        "type": "string",
+        "value": "alice@example.com"
+      }
+    },
+    {
+      "value": {
+        "type": "string",
+        "value": "2.0.0-beta.1"
+      }
+    },
+    {
+      "value": {
+        "type": "string",
+        "value": "not-semver"
+      }
+    }
+  ]
 }

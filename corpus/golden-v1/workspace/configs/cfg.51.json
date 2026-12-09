@@ -3,9 +3,39 @@
   "projectId": "golden",
   "key": "cfg.51",
   "type": "config",
-  "valueType": "double",
-  "sendToClientSdk": true,
+  "valueType": "log_level",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "staging",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "log_level",
+            "value": "INFO"
+          }
+        }
+      ]
+    }
+  ],
   "default": {
-    "rules": []
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "log_level",
+          "value": "DEBUG"
+        }
+      }
+    ]
   }
 }

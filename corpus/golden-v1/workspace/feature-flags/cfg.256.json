@@ -1,0 +1,57 @@
+{
+  "id": "1256",
+  "projectId": "golden",
+  "key": "cfg.256",
+  "type": "feature_flag",
+  "valueType": "bool",
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "IN_SEG",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.9"
+            }
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "bool",
+                  "value": false
+                },
+                "weight": 834
+              },
+              {
+                "value": {
+                  "type": "bool",
+                  "value": false
+                },
+                "weight": 834
+              }
+            ]
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "provided",
+          "value": {
+            "lookup": "GOLD_JSON",
+            "source": "ENV_VAR"
+          }
+        }
+      }
+    ]
+  }
+}

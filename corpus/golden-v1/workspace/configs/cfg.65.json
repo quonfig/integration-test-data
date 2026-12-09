@@ -4,34 +4,96 @@
   "key": "cfg.65",
   "type": "config",
   "valueType": "int",
-  "sendToClientSdk": true,
+  "sendToClientSdk": false,
   "default": {
     "rules": [
       {
         "criteria": [
           {
-            "operator": "PROP_MATCHES",
-            "propertyName": "prefab.current-time",
+            "operator": "PROP_AFTER",
+            "propertyName": "user.created",
             "valueToMatch": {
               "type": "string",
-              "value": "pro|free"
-            }
-          },
-          {
-            "operator": "NOT_SET",
-            "propertyName": "plan",
-            "valueToMatch": {
-              "type": "string",
-              "value": "42"
+              "value": "2024-06-01T12:00:00Z"
             }
           }
         ],
         "value": {
-          "decryptWith": "some.key",
           "type": "int",
-          "value": "665"
+          "value": "312"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_IS_NOT_ONE_OF",
+            "propertyName": "user.created",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "2999-01-01T00:00:00Z",
+                "pro",
+                "2.0.0-beta.1"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "int",
+          "value": "12"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_ENDS_WITH_ONE_OF",
+            "propertyName": "plan",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "android",
+                "1577836800000",
+                "u3"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "user.email",
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "int",
+                  "value": "213"
+                },
+                "weight": 100000
+              }
+            ]
+          }
         }
       }
     ]
-  }
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "int",
+        "value": "312"
+      }
+    },
+    {
+      "value": {
+        "type": "int",
+        "value": "12"
+      }
+    },
+    {
+      "value": {
+        "type": "int",
+        "value": "213"
+      }
+    }
+  ]
 }

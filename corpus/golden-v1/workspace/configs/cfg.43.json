@@ -3,40 +3,111 @@
   "projectId": "golden",
   "key": "cfg.43",
   "type": "config",
-  "valueType": "log_level",
+  "valueType": "string",
   "sendToClientSdk": false,
-  "default": {
-    "rules": [
-      {
-        "criteria": [
-          {
-            "operator": "IN_SEG",
-            "propertyName": "user.created",
-            "valueToMatch": {
-              "type": "string",
-              "value": "seg.2"
+  "environments": [
+    {
+      "id": "staging",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "PROP_MATCHES",
+              "propertyName": "user.id",
+              "valueToMatch": {
+                "type": "string",
+                "value": "^[0-9]+$"
+              }
+            },
+            {
+              "operator": "PROP_GREATER_THAN",
+              "propertyName": "user.version",
+              "valueToMatch": {
+                "type": "double",
+                "value": "3.75"
+              }
             }
-          },
-          {
-            "operator": "PROP_IS_ONE_OF",
-            "propertyName": "device.os",
-            "valueToMatch": {
-              "type": "string_list",
-              "value": [
-                "2.0.0",
-                "u3"
+          ],
+          "value": {
+            "type": "string",
+            "value": "alice@example.com"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_DOES_NOT_MATCH",
+              "propertyName": "user.email",
+              "valueToMatch": {
+                "type": "string",
+                "value": "^[0-9]+$"
+              }
+            }
+          ],
+          "value": {
+            "type": "string",
+            "value": ""
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            },
+            {
+              "operator": "IN_SEG",
+              "valueToMatch": {
+                "type": "string",
+                "value": "seg.9"
+              }
+            }
+          ],
+          "value": {
+            "type": "string",
+            "value": "bob@corp.io"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "weighted_values",
+            "value": {
+              "hashByPropertyName": "org.tier",
+              "weightedValues": [
+                {
+                  "value": {
+                    "type": "string",
+                    "value": "bob@corp.io"
+                  },
+                  "weight": 36
+                },
+                {
+                  "value": {
+                    "type": "string",
+                    "value": "u1"
+                  },
+                  "weight": 36
+                },
+                {
+                  "value": {
+                    "type": "string",
+                    "value": "alice@example.com"
+                  },
+                  "weight": 36
+                }
               ]
             }
           }
-        ],
-        "value": {
-          "type": "string_list",
-          "value": [
-            "GET",
-            "free"
-          ]
         }
-      },
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
       {
         "criteria": [
           {
@@ -44,14 +115,73 @@
           }
         ],
         "value": {
-          "confidential": true,
-          "type": "provided",
+          "type": "weighted_values",
           "value": {
-            "lookup": "GOLD_DUR",
-            "source": "ENV_VAR"
+            "hashByPropertyName": "org.tier",
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "string",
+                  "value": "not-semver"
+                },
+                "weight": 906
+              },
+              {
+                "value": {
+                  "type": "string",
+                  "value": "u3"
+                },
+                "weight": 906
+              },
+              {
+                "value": {
+                  "type": "string",
+                  "value": ""
+                },
+                "weight": 906
+              }
+            ]
           }
         }
       }
     ]
-  }
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "string",
+        "value": "not-semver"
+      }
+    },
+    {
+      "value": {
+        "type": "string",
+        "value": "u3"
+      }
+    },
+    {
+      "value": {
+        "type": "string",
+        "value": ""
+      }
+    },
+    {
+      "value": {
+        "type": "string",
+        "value": "alice@example.com"
+      }
+    },
+    {
+      "value": {
+        "type": "string",
+        "value": "bob@corp.io"
+      }
+    },
+    {
+      "value": {
+        "type": "string",
+        "value": "u1"
+      }
+    }
+  ]
 }

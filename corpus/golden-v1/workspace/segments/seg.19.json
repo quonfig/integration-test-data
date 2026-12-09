@@ -6,6 +6,40 @@
   "valueType": "bool",
   "sendToClientSdk": false,
   "default": {
-    "rules": []
+    "rules": [
+      {
+        "criteria": [],
+        "value": {
+          "type": "bool",
+          "value": false
+        }
+      },
+      {
+        "criteria": [],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "user.email",
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "bool",
+                  "value": false
+                },
+                "weight": 867
+              },
+              {
+                "value": {
+                  "confidential": true,
+                  "type": "bool",
+                  "value": true
+                },
+                "weight": 867
+              }
+            ]
+          }
+        }
+      }
+    ]
   }
 }

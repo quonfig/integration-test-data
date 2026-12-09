@@ -1,0 +1,57 @@
+{
+  "id": "1037",
+  "projectId": "golden",
+  "key": "cfg.37",
+  "type": "feature_flag",
+  "valueType": "bool",
+  "environments": [
+    {
+      "id": "production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "bool",
+            "value": false
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_AFTER",
+            "propertyName": "quonfig.current-time",
+            "valueToMatch": {
+              "type": "string",
+              "value": "2024-06-01T12:00:00Z"
+            }
+          }
+        ],
+        "value": {
+          "confidential": true,
+          "type": "bool",
+          "value": true
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "bool",
+          "value": false
+        }
+      }
+    ]
+  }
+}

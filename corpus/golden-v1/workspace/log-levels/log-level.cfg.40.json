@@ -1,0 +1,127 @@
+{
+  "id": "1040",
+  "projectId": "golden",
+  "key": "log-level.cfg.40",
+  "type": "log_level",
+  "valueType": "log_level",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_STARTS_WITH_ONE_OF",
+            "propertyName": "request.status",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                ""
+              ]
+            }
+          },
+          {
+            "operator": "IN_SEG",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.9"
+            }
+          }
+        ],
+        "value": {
+          "type": "log_level",
+          "value": "TRACE"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_IS_ONE_OF",
+            "propertyName": "user.tags",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "enterprise",
+                "2.0.0-beta.1"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "log_level",
+          "value": "DEBUG"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_CONTAINS_ONE_OF",
+            "propertyName": "ghost.prop",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                ""
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "log_level",
+                  "value": "INFO"
+                },
+                "weight": 50991
+              },
+              {
+                "value": {
+                  "type": "log_level",
+                  "value": "INFO"
+                },
+                "weight": 49009
+              }
+            ]
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "user.created",
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "log_level",
+                  "value": "FATAL"
+                },
+                "weight": 969
+              },
+              {
+                "value": {
+                  "type": "log_level",
+                  "value": "INFO"
+                },
+                "weight": 969
+              },
+              {
+                "value": {
+                  "type": "log_level",
+                  "value": "WARN"
+                },
+                "weight": 969
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

@@ -3,80 +3,26 @@
   "projectId": "golden",
   "key": "cfg.82",
   "type": "config",
-  "valueType": "string",
+  "valueType": "double",
   "sendToClientSdk": false,
   "environments": [
     {
-      "id": "Production",
+      "id": "production",
       "rules": [
         {
           "criteria": [
             {
-              "operator": "PROP_STARTS_WITH_ONE_OF",
-              "propertyName": "org.key",
+              "operator": "PROP_GREATER_THAN_OR_EQUAL",
+              "propertyName": "request.status",
               "valueToMatch": {
-                "type": "string_list",
-                "value": [
-                  "android"
-                ]
-              }
-            },
-            {
-              "operator": "IN_SEG",
-              "propertyName": ".id",
-              "valueToMatch": {
-                "type": "string",
-                "value": "seg.15"
+                "type": "int",
+                "value": "399"
               }
             }
           ],
           "value": {
-            "type": "weighted_values",
-            "value": {
-              "hashByPropertyName": "device.version",
-              "weightedValues": [
-                {
-                  "value": {
-                    "decryptWith": "some.key",
-                    "type": "log_level",
-                    "value": "WARN"
-                  },
-                  "weight": 100000
-                }
-              ]
-            }
-          }
-        },
-        {
-          "criteria": [
-            {
-              "operator": "NOT_IN_SEG",
-              "propertyName": "device.version",
-              "valueToMatch": {
-                "type": "string",
-                "value": "seg.2"
-              }
-            }
-          ],
-          "value": {
-            "type": "string",
-            "value": "2999-01-01T00:00:00Z"
-          }
-        },
-        {
-          "criteria": [
-            {
-              "operator": "PROP_GREATER_THAN",
-              "propertyName": "user.age",
-              "valueToMatch": {
-                "type": "double",
-                "value": "399.5"
-              }
-            }
-          ],
-          "value": {
-            "type": "string",
-            "value": "enterprise"
+            "type": "double",
+            "value": "3.0"
           }
         },
         {
@@ -86,8 +32,25 @@
             }
           ],
           "value": {
-            "type": "string",
-            "value": "alice@example.com"
+            "type": "weighted_values",
+            "value": {
+              "weightedValues": [
+                {
+                  "value": {
+                    "type": "double",
+                    "value": "80.125"
+                  },
+                  "weight": 32830
+                },
+                {
+                  "value": {
+                    "type": "double",
+                    "value": "61.0"
+                  },
+                  "weight": 67170
+                }
+              ]
+            }
           }
         }
       ]
@@ -96,46 +59,35 @@
   "default": {
     "rules": [
       {
-        "criteria": [],
-        "value": {
-          "type": "double",
-          "value": "34.5"
-        }
-      },
-      {
         "criteria": [
           {
-            "operator": "PROP_DOES_NOT_MATCH",
-            "propertyName": "user.a.b",
+            "operator": "ALWAYS_TRUE"
+          },
+          {
+            "operator": "PROP_IS_ONE_OF",
+            "propertyName": "user.plan",
             "valueToMatch": {
-              "type": "string",
-              "value": "("
+              "type": "string_list",
+              "value": [
+                "u1"
+              ]
+            }
+          },
+          {
+            "operator": "PROP_STARTS_WITH_ONE_OF",
+            "propertyName": "plan",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "bob@corp.io",
+                "bob@corp.io"
+              ]
             }
           }
         ],
         "value": {
-          "type": "weighted_values",
-          "value": {
-            "weightedValues": [
-              {
-                "value": {
-                  "type": "string_list",
-                  "value": [
-                    "pro",
-                    "1.2.3"
-                  ]
-                },
-                "weight": 485
-              },
-              {
-                "value": {
-                  "type": "string",
-                  "value": "2999-01-01T00:00:00Z"
-                },
-                "weight": 485
-              }
-            ]
-          }
+          "type": "double",
+          "value": "117.75"
         }
       },
       {
@@ -145,11 +97,42 @@
           }
         ],
         "value": {
-          "confidential": true,
-          "type": "string",
-          "value": "2.0.0"
+          "type": "double",
+          "value": "74.625"
         }
       }
     ]
-  }
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "double",
+        "value": "117.75"
+      }
+    },
+    {
+      "value": {
+        "type": "double",
+        "value": "74.625"
+      }
+    },
+    {
+      "value": {
+        "type": "double",
+        "value": "3.0"
+      }
+    },
+    {
+      "value": {
+        "type": "double",
+        "value": "80.125"
+      }
+    },
+    {
+      "value": {
+        "type": "double",
+        "value": "61.0"
+      }
+    }
+  ]
 }

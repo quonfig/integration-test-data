@@ -1,0 +1,84 @@
+{
+  "id": "1244",
+  "projectId": "golden",
+  "key": "log-level.cfg.244",
+  "type": "log_level",
+  "valueType": "log_level",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "IN_SEG",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.0"
+            }
+          },
+          {
+            "operator": "PROP_IS_ONE_OF",
+            "propertyName": "device.os",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "GET"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "key",
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "log_level",
+                  "value": "TRACE"
+                },
+                "weight": 50142
+              },
+              {
+                "value": {
+                  "type": "log_level",
+                  "value": "TRACE"
+                },
+                "weight": 45028
+              },
+              {
+                "value": {
+                  "type": "log_level",
+                  "value": "WARN"
+                },
+                "weight": 4830
+              }
+            ]
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "user.a",
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "log_level",
+                  "value": "DEBUG"
+                },
+                "weight": 56
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

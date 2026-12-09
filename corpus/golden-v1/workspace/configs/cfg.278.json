@@ -3,62 +3,76 @@
   "projectId": "golden",
   "key": "cfg.278",
   "type": "config",
-  "valueType": "log_level",
-  "sendToClientSdk": true,
-  "environments": [
-    {
-      "id": "Production",
-      "rules": []
-    }
-  ],
+  "valueType": "duration",
+  "sendToClientSdk": false,
   "default": {
     "rules": [
       {
         "criteria": [
           {
             "operator": "PROP_GREATER_THAN_OR_EQUAL",
-            "propertyName": "user.email",
+            "propertyName": "user.age",
             "valueToMatch": {
               "type": "double",
               "value": "17.75"
             }
-          },
-          {
-            "operator": "PROP_IS_NOT_ONE_OF",
-            "propertyName": "key",
-            "valueToMatch": {
-              "type": "string_list",
-              "value": [
-                "2999-01-01T00:00:00Z",
-                "1.2.3"
-              ]
-            }
           }
         ],
         "value": {
-          "type": "mystery_type",
-          "value": [
-            "u2",
-            2,
-            false,
-            null
-          ]
+          "type": "duration",
+          "value": "P1D"
         }
       },
       {
         "criteria": [
           {
-            "operator": "IN_SEG",
-            "propertyName": "user.a.b",
+            "operator": "PROP_STARTS_WITH_ONE_OF",
+            "propertyName": "ghost.prop",
             "valueToMatch": {
-              "type": "string",
-              "value": "seg.22"
+              "type": "string_list",
+              "value": [
+                "u1"
+              ]
+            }
+          },
+          {
+            "operator": "PROP_GREATER_THAN_OR_EQUAL",
+            "propertyName": "request.status",
+            "valueToMatch": {
+              "type": "int",
+              "value": "500"
             }
           }
         ],
         "value": {
-          "type": "log_level",
-          "value": "ERROR"
+          "type": "duration",
+          "value": "PT0.5S"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_LESS_THAN",
+            "propertyName": "org.id",
+            "valueToMatch": {
+              "type": "double",
+              "value": "32.5"
+            }
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "duration",
+                  "value": "PT1H30M"
+                },
+                "weight": 884
+              }
+            ]
+          }
         }
       },
       {
@@ -68,21 +82,30 @@
           }
         ],
         "value": {
-          "type": "weighted_values",
-          "value": {
-            "hashByPropertyName": "user.email",
-            "weightedValues": [
-              {
-                "value": {
-                  "type": "log_level",
-                  "value": "FATAL"
-                },
-                "weight": 100000
-              }
-            ]
-          }
+          "type": "duration",
+          "value": "PT0.5S"
         }
       }
     ]
-  }
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "duration",
+        "value": "P1D"
+      }
+    },
+    {
+      "value": {
+        "type": "duration",
+        "value": "PT0.5S"
+      }
+    },
+    {
+      "value": {
+        "type": "duration",
+        "value": "PT1H30M"
+      }
+    }
+  ]
 }

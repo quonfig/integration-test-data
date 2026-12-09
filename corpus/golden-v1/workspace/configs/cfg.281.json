@@ -3,159 +3,49 @@
   "projectId": "golden",
   "key": "cfg.281",
   "type": "config",
-  "valueType": "duration",
-  "sendToClientSdk": true,
-  "environments": [
-    {
-      "id": "Production",
-      "rules": [
-        {
-          "criteria": [
-            {
-              "operator": "ALWAYS_TRUE",
-              "propertyName": "ghost.prop",
-              "valueToMatch": {
-                "type": "double",
-                "value": "2.5"
-              }
-            },
-            {
-              "operator": "NOT_A_REAL_OPERATOR",
-              "propertyName": "quonfig.current-time",
-              "valueToMatch": {
-                "type": "string",
-                "value": "GET"
-              }
-            }
-          ],
-          "value": {
-            "type": "duration",
-            "value": "garbage"
-          }
-        },
-        {
-          "criteria": [
-            {
-              "operator": "PROP_BEFORE",
-              "propertyName": "user.created",
-              "valueToMatch": {
-                "type": "string",
-                "value": "OPTIONS"
-              }
-            },
-            {
-              "operator": "IN_INT_RANGE",
-              "propertyName": "reforge.current-time",
-              "valueToMatch": {
-                "type": "int_range",
-                "value": {
-                  "end": 404,
-                  "start": 400
-                }
-              }
-            },
-            {
-              "operator": "PROP_DOES_NOT_CONTAIN_ONE_OF",
-              "propertyName": "device.os"
-            }
-          ],
-          "value": {
-            "type": "weighted_values",
-            "value": {
-              "hashByPropertyName": "org.id",
-              "weightedValues": [
-                {
-                  "value": {
-                    "type": "duration",
-                    "value": "PT5S"
-                  },
-                  "weight": 252
-                }
-              ]
-            }
-          }
-        },
-        {
-          "criteria": [
-            {
-              "operator": "ALWAYS_TRUE"
-            }
-          ],
-          "value": {
-            "type": "json",
-            "value": 97
-          }
-        }
-      ]
-    }
-  ],
+  "valueType": "log_level",
+  "sendToClientSdk": false,
   "default": {
     "rules": [
       {
-        "criteria": [],
-        "value": {
-          "type": "weighted_values",
-          "value": {
-            "hashByPropertyName": "ghost.prop",
-            "weightedValues": [
-              {
-                "value": {
-                  "type": "provided",
-                  "value": {
-                    "lookup": "GOLD_LIST",
-                    "source": "ENV_VAR"
-                  }
-                },
-                "weight": 22502
-              },
-              {
-                "value": {
-                  "type": "duration",
-                  "value": ""
-                },
-                "weight": 77498
-              },
-              {
-                "value": {
-                  "type": "duration",
-                  "value": "PT0.5S"
-                },
-                "weight": 0
-              }
-            ]
+        "criteria": [
+          {
+            "operator": "NOT_IN_SEG",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.16"
+            }
           }
+        ],
+        "value": {
+          "type": "log_level",
+          "value": "WARN"
         }
       },
       {
         "criteria": [
           {
-            "operator": "NOT_SET",
-            "propertyName": "reforge.current-time",
-            "valueToMatch": {
-              "type": "bool",
-              "value": false
-            }
-          },
-          {
-            "operator": "IN_SEG",
+            "operator": "PROP_IS_ONE_OF",
             "propertyName": "user.plan",
             "valueToMatch": {
-              "type": "string",
-              "value": "seg.4"
+              "type": "string_list",
+              "value": [
+                "pro",
+                ""
+              ]
             }
           },
           {
-            "operator": "NOT_A_REAL_OPERATOR",
-            "propertyName": "org.tier",
+            "operator": "NOT_IN_SEG",
             "valueToMatch": {
               "type": "string",
-              "value": "1234567"
+              "value": "seg.9"
             }
           }
         ],
         "value": {
-          "type": "duration",
-          "value": "garbage"
+          "type": "log_level",
+          "value": "ERROR"
         }
       },
       {
@@ -165,32 +55,8 @@
           }
         ],
         "value": {
-          "type": "weighted_values",
-          "value": {
-            "weightedValues": [
-              {
-                "value": {
-                  "type": "duration",
-                  "value": "P1D"
-                },
-                "weight": 425
-              },
-              {
-                "value": {
-                  "type": "duration",
-                  "value": "PT0.5S"
-                },
-                "weight": 425
-              },
-              {
-                "value": {
-                  "type": "duration",
-                  "value": "PT0.5S"
-                },
-                "weight": 425
-              }
-            ]
-          }
+          "type": "log_level",
+          "value": "ERROR"
         }
       }
     ]

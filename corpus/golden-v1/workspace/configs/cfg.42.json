@@ -1,0 +1,108 @@
+{
+  "id": "1042",
+  "projectId": "golden",
+  "key": "cfg.42",
+  "type": "config",
+  "valueType": "string_list",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "IN_SEG",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.13"
+            }
+          }
+        ],
+        "value": {
+          "type": "provided",
+          "value": {
+            "lookup": "GOLD_BAD_INT",
+            "source": "ENV_VAR"
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_DOES_NOT_END_WITH_ONE_OF",
+            "propertyName": "request.method",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "1.2.3"
+              ]
+            }
+          },
+          {
+            "operator": "PROP_DOES_NOT_MATCH",
+            "propertyName": "org.tier",
+            "valueToMatch": {
+              "type": "string",
+              "value": ".*@example\\.com"
+            }
+          }
+        ],
+        "value": {
+          "type": "provided",
+          "value": {
+            "lookup": "GOLD_LIST",
+            "source": "ENV_VAR"
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_CONTAINS_ONE_OF",
+            "propertyName": "user.created",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "",
+                "ios",
+                "u2"
+              ]
+            }
+          },
+          {
+            "operator": "PROP_STARTS_WITH_ONE_OF",
+            "propertyName": "plan",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "ios",
+                "u2",
+                "GET"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "string_list",
+          "value": [
+            "",
+            "1.2.3"
+          ]
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "provided",
+          "value": {
+            "lookup": "GOLD_DOUBLE",
+            "source": "ENV_VAR"
+          }
+        }
+      }
+    ]
+  }
+}

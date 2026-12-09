@@ -1,0 +1,58 @@
+{
+  "id": "1145",
+  "projectId": "golden",
+  "key": "log-level.cfg.145",
+  "type": "log_level",
+  "valueType": "log_level",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_IS_NOT_ONE_OF",
+            "propertyName": "user.id",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "2999-01-01T00:00:00Z"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "log_level",
+          "value": "WARN"
+        }
+      },
+      {
+        "criteria": [],
+        "value": {
+          "type": "provided",
+          "value": {
+            "lookup": "GOLD_LIST",
+            "source": "ENV_VAR"
+          }
+        }
+      },
+      {
+        "criteria": [],
+        "value": {
+          "type": "log_level",
+          "value": "TRACE"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "log_level",
+          "value": "WARN"
+        }
+      }
+    ]
+  }
+}

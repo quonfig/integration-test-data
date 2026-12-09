@@ -3,116 +3,44 @@
   "projectId": "golden",
   "key": "cfg.267",
   "type": "config",
-  "valueType": "int",
-  "sendToClientSdk": true,
-  "environments": [
-    {
-      "id": "Production",
-      "rules": [
-        {
-          "criteria": [
-            {
-              "operator": "PROP_IS_ONE_OF",
-              "propertyName": "device.version",
-              "valueToMatch": {
-                "type": "string_list",
-                "value": [
-                  "free"
-                ]
-              }
-            },
-            {
-              "operator": "NOT_IN_SEG",
-              "propertyName": "request.method",
-              "valueToMatch": {
-                "type": "string",
-                "value": "seg.5"
-              }
-            }
-          ],
-          "value": {
-            "type": "int",
-            "value": "not-an-int"
-          }
-        }
-      ]
-    }
-  ],
+  "valueType": "bool",
+  "sendToClientSdk": false,
   "default": {
     "rules": [
       {
         "criteria": [
           {
-            "operator": "PROP_SEMVER_EQUAL",
-            "propertyName": "device.version",
+            "operator": "PROP_MATCHES",
+            "propertyName": "user.plan",
             "valueToMatch": {
               "type": "string",
-              "value": "GET"
+              "value": ".*@example\\.com"
+            }
+          },
+          {
+            "operator": "PROP_MATCHES",
+            "propertyName": "user.email",
+            "valueToMatch": {
+              "type": "string",
+              "value": ".*@example\\.com"
             }
           }
         ],
         "value": {
-          "type": "weighted_values",
-          "value": {
-            "weightedValues": [
-              {
-                "value": {
-                  "type": "int",
-                  "value": "12"
-                },
-                "weight": 703
-              },
-              {
-                "value": {
-                  "type": "int",
-                  "value": "773"
-                },
-                "weight": 703
-              },
-              {
-                "value": {
-                  "confidential": true,
-                  "type": "provided",
-                  "value": {
-                    "lookup": "GOLD_BAD_INT",
-                    "source": "ENV_VAR"
-                  }
-                },
-                "weight": 703
-              }
-            ]
-          }
+          "type": "bool",
+          "value": true
         }
       },
       {
         "criteria": [
           {
-            "operator": "PROP_LESS_THAN",
-            "propertyName": "org.tier",
-            "valueToMatch": {
-              "type": "int",
-              "value": "598"
-            }
-          },
-          {
-            "operator": "PROP_MATCHES",
-            "propertyName": "reforge.current-time",
-            "valueToMatch": {
-              "type": "bool",
-              "value": true
-            }
+            "operator": "IS_PRESENT",
+            "propertyName": "org.key"
           }
         ],
         "value": {
-          "type": "duration",
-          "value": "PT5S"
-        }
-      },
-      {
-        "criteria": [],
-        "value": {
-          "type": "int",
-          "value": "758"
+          "type": "bool",
+          "value": false
         }
       },
       {
@@ -122,8 +50,8 @@
           }
         ],
         "value": {
-          "type": "int",
-          "value": "740"
+          "type": "bool",
+          "value": true
         }
       }
     ]

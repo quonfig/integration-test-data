@@ -3,10 +3,94 @@
   "projectId": "golden",
   "key": "cfg.54",
   "type": "config",
-  "valueType": "log_level",
-  "sendToClientSdk": false,
+  "valueType": "json",
+  "sendToClientSdk": true,
   "default": {
     "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "IN_INT_RANGE",
+            "propertyName": "user.created",
+            "valueToMatch": {
+              "type": "int_range",
+              "value": {
+                "end": 425,
+                "start": 35
+              }
+            }
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "json",
+                  "value": {}
+                },
+                "weight": 504
+              },
+              {
+                "value": {
+                  "type": "json",
+                  "value": {}
+                },
+                "weight": 504
+              }
+            ]
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "IN_SEG",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.22"
+            }
+          }
+        ],
+        "value": {
+          "type": "provided",
+          "value": {
+            "lookup": "GOLD_MISSING",
+            "source": "ENV_VAR"
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_IS_ONE_OF",
+            "propertyName": "user.tags",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "1234567"
+              ]
+            }
+          },
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "json",
+          "value": {
+            "a": 0,
+            "nested": {
+              "l": [
+                "1.2.3",
+                "OPTIONS",
+                "ios"
+              ]
+            }
+          }
+        }
+      },
       {
         "criteria": [
           {
@@ -16,19 +100,88 @@
         "value": {
           "type": "weighted_values",
           "value": {
-            "hashByPropertyName": "user.version",
+            "hashByPropertyName": "request.method",
             "weightedValues": [
               {
                 "value": {
-                  "type": "log_level",
-                  "value": "ERROR"
+                  "type": "json",
+                  "value": [
+                    "true",
+                    7,
+                    true,
+                    null
+                  ]
                 },
-                "weight": 100000
+                "weight": 137
+              },
+              {
+                "value": {
+                  "type": "json",
+                  "value": {}
+                },
+                "weight": 137
+              },
+              {
+                "value": {
+                  "type": "json",
+                  "value": {
+                    "a": 3,
+                    "nested": {
+                      "l": []
+                    }
+                  }
+                },
+                "weight": 137
               }
             ]
           }
         }
       }
     ]
-  }
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "json",
+        "value": {}
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": {
+          "a": 0,
+          "nested": {
+            "l": [
+              "1.2.3",
+              "OPTIONS",
+              "ios"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": [
+          "true",
+          7,
+          true,
+          null
+        ]
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": {
+          "a": 3,
+          "nested": {
+            "l": []
+          }
+        }
+      }
+    }
+  ]
 }

@@ -3,10 +3,37 @@
   "projectId": "golden",
   "key": "cfg.195",
   "type": "config",
-  "valueType": "int",
+  "valueType": "json",
   "sendToClientSdk": false,
   "default": {
     "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_IS_ONE_OF",
+            "propertyName": "org.tier",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "bob@corp.io",
+                "",
+                "true"
+              ]
+            }
+          },
+          {
+            "operator": "IN_SEG",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.6"
+            }
+          }
+        ],
+        "value": {
+          "type": "json",
+          "value": {}
+        }
+      },
       {
         "criteria": [
           {
@@ -14,11 +41,45 @@
           }
         ],
         "value": {
-          "confidential": true,
-          "type": "json",
-          "value": 12
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "user.a.b",
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "json",
+                  "value": [
+                    "2.0.0",
+                    0,
+                    false,
+                    null
+                  ]
+                },
+                "weight": 940
+              }
+            ]
+          }
         }
       }
     ]
-  }
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "json",
+        "value": {}
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": [
+          "2.0.0",
+          0,
+          false,
+          null
+        ]
+      }
+    }
+  ]
 }

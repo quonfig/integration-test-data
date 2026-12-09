@@ -3,130 +3,64 @@
   "projectId": "golden",
   "key": "cfg.48",
   "type": "config",
-  "valueType": "string_list",
-  "sendToClientSdk": true,
-  "environments": [
-    {
-      "id": "Production",
-      "rules": [
-        {
-          "criteria": [
-            {
-              "operator": "ALWAYS_TRUE"
-            }
-          ],
-          "value": {
-            "type": "string_list",
-            "value": [
-              "2.0.0",
-              "2020-01-01T00:00:00Z",
-              "bob@corp.io"
-            ]
-          }
-        }
-      ]
-    }
-  ],
+  "valueType": "json",
+  "sendToClientSdk": false,
   "default": {
     "rules": [
       {
         "criteria": [
           {
-            "operator": "ALWAYS_TRUE",
+            "operator": "PROP_IS_ONE_OF",
             "propertyName": "request.method",
             "valueToMatch": {
-              "confidential": true,
-              "type": "json",
-              "value": {
-                "a": 4,
-                "nested": {
-                  "l": [
-                    "ios",
-                    "ios",
-                    "alice@example.com"
-                  ]
-                }
-              }
+              "type": "string_list",
+              "value": [
+                "2999-01-01T00:00:00Z"
+              ]
             }
           },
           {
-            "operator": "PROP_LESS_THAN",
-            "propertyName": "request.status",
+            "operator": "PROP_LESS_THAN_OR_EQUAL",
+            "propertyName": "user.age",
             "valueToMatch": {
               "type": "int",
-              "value": "48"
+              "value": "404"
             }
           }
         ],
         "value": {
-          "type": "log_level",
-          "value": "FATAL"
+          "type": "json",
+          "value": 6
         }
       },
       {
         "criteria": [
           {
-            "operator": "ALWAYS_TRUE",
-            "valueToMatch": {
-              "type": "string",
-              "value": "not-semver"
-            }
-          },
-          {
-            "operator": "IN_SEG",
-            "propertyName": "device.version",
-            "valueToMatch": {
-              "type": "string",
-              "value": "seg.missing"
-            }
-          },
-          {
-            "operator": "PROP_SEMVER_LESS_THAN",
-            "propertyName": "device.version",
-            "valueToMatch": {
-              "type": "string",
-              "value": "2020-01-01T00:00:00Z"
-            }
+            "operator": "IS_PRESENT",
+            "propertyName": "user.email"
           }
         ],
         "value": {
-          "type": "weighted_values",
+          "type": "json",
           "value": {
-            "weightedValues": [
-              {
-                "value": {
-                  "type": "double",
-                  "value": "3.0"
-                },
-                "weight": 5665
-              },
-              {
-                "value": {
-                  "type": "string_list",
-                  "value": [
-                    "pro",
-                    "",
-                    "alice@example.com"
-                  ]
-                },
-                "weight": 94335
-              }
-            ]
+            "a": 0,
+            "nested": {
+              "l": []
+            }
           }
         }
       },
       {
         "criteria": [
           {
-            "operator": "ALWAYS_TRUE"
+            "operator": "IS_NOT_PRESENT",
+            "propertyName": "device.os"
           }
         ],
         "value": {
-          "type": "string_list",
-          "value": [
-            "enterprise",
-            "android"
-          ]
+          "confidential": true,
+          "type": "json",
+          "value": 26
         }
       }
     ]

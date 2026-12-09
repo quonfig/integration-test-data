@@ -3,58 +3,89 @@
   "projectId": "golden",
   "key": "cfg.81",
   "type": "config",
-  "valueType": "log_level",
-  "sendToClientSdk": true,
+  "valueType": "string_list",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "PROP_GREATER_THAN",
+              "propertyName": "user.age",
+              "valueToMatch": {
+                "type": "int",
+                "value": "34"
+              }
+            }
+          ],
+          "value": {
+            "type": "string_list",
+            "value": [
+              ""
+            ]
+          }
+        },
+        {
+          "criteria": [],
+          "value": {
+            "type": "provided",
+            "value": {
+              "lookup": "GOLD_STR",
+              "source": "ENV_VAR"
+            }
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_LESS_THAN_OR_EQUAL",
+              "propertyName": "plan",
+              "valueToMatch": {
+                "type": "double",
+                "value": "31.5"
+              }
+            }
+          ],
+          "value": {
+            "type": "string_list",
+            "value": [
+              "pro"
+            ]
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "string_list",
+            "value": [
+              "u3"
+            ]
+          }
+        }
+      ]
+    }
+  ],
   "default": {
     "rules": [
       {
         "criteria": [
           {
-            "operator": "PROP_GREATER_THAN",
-            "propertyName": "request.status",
-            "valueToMatch": {
-              "type": "int",
-              "value": "339"
-            }
+            "operator": "IS_NOT_PRESENT",
+            "propertyName": "device.os"
           }
         ],
         "value": {
-          "type": "weighted_values",
-          "value": {
-            "hashByPropertyName": "user.age",
-            "weightedValues": [
-              {
-                "value": {
-                  "type": "log_level",
-                  "value": "ERROR"
-                },
-                "weight": 459
-              },
-              {
-                "value": {
-                  "type": "log_level",
-                  "value": "ERROR"
-                },
-                "weight": 459
-              }
-            ]
-          }
-        }
-      },
-      {
-        "criteria": [
-          {
-            "operator": "ALWAYS_TRUE"
-          }
-        ],
-        "value": {
-          "type": "json",
-          "value": {
-            "a": 3,
-            "nested": {
-              "l": []
-            }
-          }
+          "type": "string_list",
+          "value": [
+            "ios",
+            "ios"
+          ]
         }
       }
     ]

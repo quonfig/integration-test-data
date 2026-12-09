@@ -7,17 +7,78 @@
   "sendToClientSdk": false,
   "environments": [
     {
-      "id": "Staging",
+      "id": "production",
       "rules": [
         {
           "criteria": [
             {
-              "operator": "ALWAYS_TRUE"
+              "operator": "PROP_CONTAINS_ONE_OF",
+              "propertyName": "plan",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "u3",
+                  "42"
+                ]
+              }
+            },
+            {
+              "operator": "PROP_IS_ONE_OF",
+              "propertyName": "user.age",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "1577836800000",
+                  "u2",
+                  "42"
+                ]
+              }
+            }
+          ],
+          "value": {
+            "type": "weighted_values",
+            "value": {
+              "weightedValues": [
+                {
+                  "value": {
+                    "type": "string",
+                    "value": "1577836800000"
+                  },
+                  "weight": 274
+                },
+                {
+                  "value": {
+                    "confidential": true,
+                    "type": "string",
+                    "value": "2999-01-01T00:00:00Z"
+                  },
+                  "weight": 274
+                },
+                {
+                  "value": {
+                    "type": "string",
+                    "value": "1.2.3"
+                  },
+                  "weight": 274
+                }
+              ]
+            }
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_GREATER_THAN_OR_EQUAL",
+              "propertyName": "user.age",
+              "valueToMatch": {
+                "type": "int",
+                "value": "18"
+              }
             }
           ],
           "value": {
             "type": "string",
-            "value": "2020-01-01T00:00:00Z"
+            "value": "u3"
           }
         }
       ]
@@ -26,43 +87,58 @@
   "default": {
     "rules": [
       {
-        "criteria": [],
-        "value": {
-          "type": "string",
-          "value": "1.2.3"
-        }
-      },
-      {
         "criteria": [
           {
-            "operator": "ALWAYS_TRUE",
-            "propertyName": "org.tier"
-          },
-          {
-            "operator": "PROP_SEMVER_GREATER_THAN",
-            "propertyName": ".id",
-            "valueToMatch": {
-              "type": "string",
-              "value": ""
-            }
-          },
-          {
-            "operator": "PROP_IS_ONE_OF",
-            "propertyName": "",
-            "valueToMatch": {
-              "type": "provided",
-              "value": {
-                "lookup": "GOLD_BAD_INT",
-                "source": "ENV_VAR"
-              }
-            }
+            "operator": "ALWAYS_TRUE"
           }
         ],
         "value": {
-          "type": "bool",
-          "value": false
+          "type": "weighted_values",
+          "value": {
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "string",
+                  "value": "not-semver"
+                },
+                "weight": 100000
+              }
+            ]
+          }
         }
       }
     ]
-  }
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "string",
+        "value": "not-semver"
+      }
+    },
+    {
+      "value": {
+        "type": "string",
+        "value": "1577836800000"
+      }
+    },
+    {
+      "value": {
+        "type": "string",
+        "value": "2999-01-01T00:00:00Z"
+      }
+    },
+    {
+      "value": {
+        "type": "string",
+        "value": "1.2.3"
+      }
+    },
+    {
+      "value": {
+        "type": "string",
+        "value": "u3"
+      }
+    }
+  ]
 }

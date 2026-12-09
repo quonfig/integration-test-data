@@ -1,0 +1,157 @@
+{
+  "id": "1154",
+  "projectId": "golden",
+  "key": "cfg.154",
+  "type": "config",
+  "valueType": "duration",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "PROP_GREATER_THAN",
+              "propertyName": "user.age",
+              "valueToMatch": {
+                "type": "double",
+                "value": "18.25"
+              }
+            }
+          ],
+          "value": {
+            "type": "duration",
+            "value": "P1DT6H"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_ENDS_WITH_ONE_OF",
+              "propertyName": "key",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "2.0.0-beta.1",
+                  "OPTIONS"
+                ]
+              }
+            },
+            {
+              "operator": "NOT_IN_SEG",
+              "valueToMatch": {
+                "type": "string",
+                "value": "seg.20"
+              }
+            }
+          ],
+          "value": {
+            "type": "duration",
+            "value": "PT1H30M"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "IN_SEG",
+              "valueToMatch": {
+                "type": "string",
+                "value": "seg.22"
+              }
+            }
+          ],
+          "value": {
+            "confidential": true,
+            "type": "provided",
+            "value": {
+              "lookup": "GOLD_DOUBLE",
+              "source": "ENV_VAR"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_GREATER_THAN",
+            "propertyName": "user.id",
+            "valueToMatch": {
+              "type": "int",
+              "value": "469"
+            }
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "user.id",
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "duration",
+                  "value": "PT0.5S"
+                },
+                "weight": 419
+              },
+              {
+                "value": {
+                  "type": "duration",
+                  "value": "PT5S"
+                },
+                "weight": 419
+              }
+            ]
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "duration",
+          "value": "P1D"
+        }
+      }
+    ]
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "duration",
+        "value": "PT0.5S"
+      }
+    },
+    {
+      "value": {
+        "type": "duration",
+        "value": "PT5S"
+      }
+    },
+    {
+      "value": {
+        "type": "duration",
+        "value": "P1D"
+      }
+    },
+    {
+      "value": {
+        "type": "duration",
+        "value": "P1DT6H"
+      }
+    },
+    {
+      "value": {
+        "type": "duration",
+        "value": "PT1H30M"
+      }
+    }
+  ]
+}

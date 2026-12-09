@@ -3,39 +3,32 @@
   "projectId": "golden",
   "key": "cfg.46",
   "type": "config",
-  "valueType": "string_list",
-  "sendToClientSdk": false,
+  "valueType": "duration",
+  "sendToClientSdk": true,
   "default": {
     "rules": [
       {
         "criteria": [
           {
-            "operator": "IS_PRESENT",
-            "propertyName": "device.os",
+            "operator": "PROP_SEMVER_LESS_THAN",
+            "propertyName": "user.version",
             "valueToMatch": {
               "type": "string",
-              "value": "u2"
+              "value": "2.0.0"
             }
           },
           {
-            "operator": "PROP_LESS_THAN_OR_EQUAL",
-            "valueToMatch": {
-              "type": "double",
-              "value": "139.25"
-            }
-          },
-          {
-            "operator": "PROP_SEMVER_EQUAL",
-            "propertyName": "device.version",
+            "operator": "PROP_MATCHES",
+            "propertyName": "user.id",
             "valueToMatch": {
               "type": "string",
-              "value": "not-semver"
+              "value": ""
             }
           }
         ],
         "value": {
-          "type": "string_list",
-          "value": []
+          "type": "duration",
+          "value": "PT1H30M"
         }
       },
       {
@@ -45,12 +38,8 @@
           }
         ],
         "value": {
-          "type": "string_list",
-          "value": [
-            "bob@corp.io",
-            "2020-01-01T00:00:00Z",
-            "2999-01-01T00:00:00Z"
-          ]
+          "type": "duration",
+          "value": "PT5S"
         }
       }
     ]

@@ -1,0 +1,71 @@
+{
+  "id": "1269",
+  "projectId": "golden",
+  "key": "cfg.269",
+  "type": "feature_flag",
+  "valueType": "bool",
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_DOES_NOT_MATCH",
+            "propertyName": "device.version",
+            "valueToMatch": {
+              "type": "string",
+              "value": "^u[0-9]$"
+            }
+          },
+          {
+            "operator": "ALWAYS_TRUE"
+          },
+          {
+            "operator": "IS_PRESENT",
+            "propertyName": "device.os"
+          }
+        ],
+        "value": {
+          "type": "bool",
+          "value": false
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_AFTER",
+            "propertyName": "user.created",
+            "valueToMatch": {
+              "type": "int",
+              "value": "1577836800000"
+            }
+          },
+          {
+            "operator": "ALWAYS_TRUE"
+          },
+          {
+            "operator": "IN_SEG",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.16"
+            }
+          }
+        ],
+        "value": {
+          "type": "bool",
+          "value": false
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "bool",
+          "value": true
+        }
+      }
+    ]
+  }
+}

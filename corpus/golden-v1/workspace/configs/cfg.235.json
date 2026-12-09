@@ -1,0 +1,92 @@
+{
+  "id": "1235",
+  "projectId": "golden",
+  "key": "cfg.235",
+  "type": "config",
+  "valueType": "double",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_GREATER_THAN_OR_EQUAL",
+            "propertyName": "request.status",
+            "valueToMatch": {
+              "type": "double",
+              "value": "146.5"
+            }
+          }
+        ],
+        "value": {
+          "type": "double",
+          "value": "-0.5"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_DOES_NOT_END_WITH_ONE_OF",
+            "propertyName": "org.key",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "2020-01-01T00:00:00Z"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "double",
+          "value": "3.0"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "NOT_IN_SEG",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.14"
+            }
+          },
+          {
+            "operator": "PROP_AFTER",
+            "propertyName": "user.created",
+            "valueToMatch": {
+              "type": "int",
+              "value": "1577836800000"
+            }
+          },
+          {
+            "operator": "PROP_ENDS_WITH_ONE_OF",
+            "propertyName": "ghost.prop",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "",
+                "bob@corp.io",
+                "u2"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "double",
+          "value": "-0.5"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "double",
+          "value": "-0.5"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "id": "1006",
+  "projectId": "golden",
+  "key": "cfg.6",
+  "type": "config",
+  "valueType": "string_list",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "staging",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "PROP_SEMVER_GREATER_THAN",
+              "propertyName": "org.id",
+              "valueToMatch": {
+                "type": "string",
+                "value": "2.0.0-beta.1"
+              }
+            },
+            {
+              "operator": "IN_SEG",
+              "valueToMatch": {
+                "type": "string",
+                "value": "seg.12"
+              }
+            }
+          ],
+          "value": {
+            "confidential": true,
+            "type": "string_list",
+            "value": [
+              "u2"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_DOES_NOT_START_WITH_ONE_OF",
+            "propertyName": "request.method",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "2999-01-01T00:00:00Z"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "string_list",
+          "value": [
+            "1.2.3",
+            "enterprise",
+            "android"
+          ]
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_GREATER_THAN_OR_EQUAL",
+            "propertyName": "device.os",
+            "valueToMatch": {
+              "type": "double",
+              "value": "1.5"
+            }
+          },
+          {
+            "operator": "IN_SEG",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.16"
+            }
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "org.tier",
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "string_list",
+                  "value": [
+                    "GET",
+                    "2020-01-01T00:00:00Z"
+                  ]
+                },
+                "weight": 100000
+              }
+            ]
+          }
+        }
+      },
+      {
+        "criteria": [],
+        "value": {
+          "type": "string_list",
+          "value": [
+            "u3",
+            "bob@corp.io"
+          ]
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_GREATER_THAN_OR_EQUAL",
+            "propertyName": "reforge.current-time",
+            "valueToMatch": {
+              "type": "double",
+              "value": "0.25"
+            }
+          }
+        ],
+        "value": {
+          "type": "provided",
+          "value": {
+            "lookup": "GOLD_DOUBLE",
+            "source": "ENV_VAR"
+          }
+        }
+      }
+    ]
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "string_list",
+        "value": [
+          "1.2.3",
+          "enterprise",
+          "android"
+        ]
+      }
+    },
+    {
+      "value": {
+        "type": "string_list",
+        "value": [
+          "GET",
+          "2020-01-01T00:00:00Z"
+        ]
+      }
+    },
+    {
+      "value": {
+        "type": "string_list",
+        "value": [
+          "u3",
+          "bob@corp.io"
+        ]
+      }
+    },
+    {
+      "value": {
+        "type": "string_list",
+        "value": [
+          "u2"
+        ]
+      }
+    }
+  ]
+}

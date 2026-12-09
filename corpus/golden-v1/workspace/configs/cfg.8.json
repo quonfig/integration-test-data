@@ -3,131 +3,76 @@
   "projectId": "golden",
   "key": "cfg.8",
   "type": "config",
-  "valueType": "log_level",
-  "sendToClientSdk": false,
-  "environments": [
-    {
-      "id": "Production",
-      "rules": [
-        {
-          "criteria": [
-            {
-              "operator": "PROP_AFTER",
-              "propertyName": "user.created",
-              "valueToMatch": {
-                "type": "string",
-                "value": "2999-01-01T00:00:00Z"
-              }
-            }
-          ],
-          "value": {
-            "type": "log_level",
-            "value": "FATAL"
-          }
-        },
-        {
-          "criteria": [
-            {
-              "operator": "ALWAYS_TRUE",
-              "propertyName": "user.tags",
-              "valueToMatch": {
-                "type": "string",
-                "value": "u1"
-              }
-            },
-            {
-              "operator": "PROP_SEMVER_LESS_THAN",
-              "propertyName": "device.version",
-              "valueToMatch": {
-                "type": "string",
-                "value": "1.2.3"
-              }
-            }
-          ],
-          "value": {
-            "type": "log_level",
-            "value": "TRACE"
-          }
-        }
-      ]
-    }
-  ],
+  "valueType": "json",
+  "sendToClientSdk": true,
   "default": {
     "rules": [
       {
         "criteria": [
           {
-            "operator": "PROP_DOES_NOT_MATCH",
-            "propertyName": "reforge.current-time",
-            "valueToMatch": {
-              "type": "string",
-              "value": ".*@example\\.com"
-            }
-          },
-          {
-            "operator": "PROP_IS_NOT_ONE_OF",
-            "propertyName": "plan",
+            "operator": "PROP_DOES_NOT_END_WITH_ONE_OF",
+            "propertyName": "user.id",
             "valueToMatch": {
               "type": "string_list",
               "value": [
-                "android",
-                "1.2.3",
-                ""
+                "1.2.3"
               ]
             }
           }
         ],
         "value": {
-          "type": "log_level",
-          "value": "DEBUG"
-        }
-      },
-      {
-        "criteria": [
-          {
-            "operator": "PROP_GREATER_THAN",
-            "propertyName": "user.age",
-            "valueToMatch": {
-              "type": "double",
-              "value": "51.75"
-            }
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "user.id",
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "json",
+                  "value": {
+                    "a": 0,
+                    "nested": {
+                      "l": [
+                        "bob@corp.io",
+                        "1577836800000",
+                        "u1"
+                      ]
+                    }
+                  }
+                },
+                "weight": 146
+              },
+              {
+                "value": {
+                  "type": "json",
+                  "value": 33
+                },
+                "weight": 146
+              },
+              {
+                "value": {
+                  "type": "json",
+                  "value": {}
+                },
+                "weight": 146
+              }
+            ]
           }
-        ],
-        "value": {
-          "type": "log_level",
-          "value": "INFO"
         }
       },
       {
         "criteria": [
           {
-            "operator": "PROP_DOES_NOT_START_WITH_ONE_OF",
-            "propertyName": "request.method",
-            "valueToMatch": {
-              "type": "string_list",
-              "value": []
-            }
-          },
-          {
-            "operator": "PROP_LESS_THAN",
+            "operator": "PROP_AFTER",
             "propertyName": "request.status",
             "valueToMatch": {
-              "type": "int",
-              "value": "18"
-            }
-          },
-          {
-            "operator": "PROP_GREATER_THAN_OR_EQUAL",
-            "propertyName": "plan",
-            "valueToMatch": {
-              "type": "int",
-              "value": "400"
+              "type": "string",
+              "value": "2020-01-01T00:00:00Z"
             }
           }
         ],
         "value": {
-          "type": "log_level",
-          "value": "ERROR"
+          "type": "json",
+          "value": {}
         }
       },
       {
@@ -137,10 +82,92 @@
           }
         ],
         "value": {
-          "type": "log_level",
-          "value": "INFO"
+          "type": "weighted_values",
+          "value": {
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "json",
+                  "value": [
+                    "android",
+                    1,
+                    true,
+                    null
+                  ]
+                },
+                "weight": 15769
+              },
+              {
+                "value": {
+                  "type": "json",
+                  "value": {
+                    "a": 1,
+                    "nested": {
+                      "l": [
+                        "2.0.0"
+                      ]
+                    }
+                  }
+                },
+                "weight": 84231
+              }
+            ]
+          }
         }
       }
     ]
-  }
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "json",
+        "value": {
+          "a": 0,
+          "nested": {
+            "l": [
+              "bob@corp.io",
+              "1577836800000",
+              "u1"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": 33
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": {}
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": [
+          "android",
+          1,
+          true,
+          null
+        ]
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": {
+          "a": 1,
+          "nested": {
+            "l": [
+              "2.0.0"
+            ]
+          }
+        }
+      }
+    }
+  ]
 }

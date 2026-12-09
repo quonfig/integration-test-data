@@ -3,64 +3,64 @@
   "projectId": "golden",
   "key": "cfg.276",
   "type": "config",
-  "valueType": "log_level",
+  "valueType": "double",
   "sendToClientSdk": false,
-  "environments": [
-    {
-      "id": "Production",
-      "rules": []
-    }
-  ],
   "default": {
     "rules": [
       {
         "criteria": [
           {
-            "operator": "PROP_MATCHES",
-            "propertyName": "user.id"
+            "operator": "PROP_AFTER",
+            "propertyName": "user.created",
+            "valueToMatch": {
+              "type": "string",
+              "value": "2999-01-01T00:00:00Z"
+            }
           }
         ],
         "value": {
-          "type": "weighted_values",
-          "value": {
-            "hashByPropertyName": ".id",
-            "weightedValues": [
-              {
-                "value": {
-                  "type": "log_level",
-                  "value": "ERROR"
-                },
-                "weight": 59215
-              },
-              {
-                "value": {
-                  "confidential": true,
-                  "type": "provided",
-                  "value": {
-                    "lookup": "GOLD_LIST",
-                    "source": "ENV_VAR"
-                  }
-                },
-                "weight": 40785
-              }
-            ]
-          }
+          "type": "double",
+          "value": "16.0"
         }
       },
       {
         "criteria": [
           {
-            "operator": "PROP_LESS_THAN",
+            "operator": "PROP_SEMVER_GREATER_THAN",
+            "propertyName": "device.version",
+            "valueToMatch": {
+              "type": "string",
+              "value": "1.2.3"
+            }
+          },
+          {
+            "operator": "PROP_GREATER_THAN",
             "propertyName": "user.age",
             "valueToMatch": {
-              "type": "double",
-              "value": "78.0"
+              "type": "int",
+              "value": "400"
             }
           }
         ],
         "value": {
-          "type": "log_level",
-          "value": "INFO"
+          "type": "double",
+          "value": "-0.5"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_MATCHES",
+            "propertyName": "request.method",
+            "valueToMatch": {
+              "type": "string",
+              "value": ""
+            }
+          }
+        ],
+        "value": {
+          "type": "double",
+          "value": "3.0"
         }
       },
       {
@@ -70,8 +70,8 @@
           }
         ],
         "value": {
-          "type": "log_level",
-          "value": "FATAL"
+          "type": "double",
+          "value": "2.5"
         }
       }
     ]

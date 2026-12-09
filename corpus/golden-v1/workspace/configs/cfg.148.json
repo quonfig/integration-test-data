@@ -3,9 +3,132 @@
   "projectId": "golden",
   "key": "cfg.148",
   "type": "config",
-  "valueType": "string",
-  "sendToClientSdk": false,
+  "valueType": "int",
+  "sendToClientSdk": true,
+  "environments": [
+    {
+      "id": "production",
+      "rules": [
+        {
+          "criteria": [],
+          "value": {
+            "type": "int",
+            "value": "525"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "IN_INT_RANGE",
+              "propertyName": "request.status",
+              "valueToMatch": {
+                "type": "int_range",
+                "value": {
+                  "end": 500,
+                  "start": 400
+                }
+              }
+            },
+            {
+              "operator": "PROP_SEMVER_GREATER_THAN",
+              "propertyName": "user.version",
+              "valueToMatch": {
+                "type": "string",
+                "value": "2.0.0-rc.1"
+              }
+            }
+          ],
+          "value": {
+            "type": "int",
+            "value": "-7"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_MATCHES",
+              "propertyName": "user.tags",
+              "valueToMatch": {
+                "type": "string",
+                "value": ""
+              }
+            }
+          ],
+          "value": {
+            "type": "int",
+            "value": "393"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "weighted_values",
+            "value": {
+              "hashByPropertyName": "request.method",
+              "weightedValues": [
+                {
+                  "value": {
+                    "type": "int",
+                    "value": "12"
+                  },
+                  "weight": 100000
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
   "default": {
-    "rules": []
-  }
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "int",
+          "value": "870"
+        }
+      }
+    ]
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "int",
+        "value": "870"
+      }
+    },
+    {
+      "value": {
+        "type": "int",
+        "value": "525"
+      }
+    },
+    {
+      "value": {
+        "type": "int",
+        "value": "-7"
+      }
+    },
+    {
+      "value": {
+        "type": "int",
+        "value": "393"
+      }
+    },
+    {
+      "value": {
+        "type": "int",
+        "value": "12"
+      }
+    }
+  ]
 }

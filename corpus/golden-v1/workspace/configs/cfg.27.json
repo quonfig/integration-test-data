@@ -3,21 +3,123 @@
   "projectId": "golden",
   "key": "cfg.27",
   "type": "config",
-  "valueType": "json",
+  "valueType": "duration",
   "sendToClientSdk": true,
+  "environments": [
+    {
+      "id": "staging",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "duration",
+            "value": "PT0.5S"
+          }
+        }
+      ]
+    }
+  ],
   "default": {
     "rules": [
       {
+        "criteria": [],
+        "value": {
+          "type": "duration",
+          "value": "PT1H30M"
+        }
+      },
+      {
         "criteria": [
           {
-            "operator": "ALWAYS_TRUE"
+            "operator": "PROP_BEFORE",
+            "propertyName": "user.created",
+            "valueToMatch": {
+              "type": "string",
+              "value": "2020-01-01T00:00:00Z"
+            }
+          },
+          {
+            "operator": "PROP_SEMVER_GREATER_THAN",
+            "propertyName": "user.version",
+            "valueToMatch": {
+              "type": "string",
+              "value": "2.0.0"
+            }
           }
         ],
         "value": {
-          "type": "json",
-          "value": 61
+          "confidential": true,
+          "type": "duration",
+          "value": "P1D"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_AFTER",
+            "propertyName": "user.a",
+            "valueToMatch": {
+              "type": "int",
+              "value": "1577836800000"
+            }
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "plan",
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "duration",
+                  "value": "PT0.5S"
+                },
+                "weight": 100000
+              }
+            ]
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_LESS_THAN_OR_EQUAL",
+            "propertyName": "user.tags",
+            "valueToMatch": {
+              "type": "int",
+              "value": "404"
+            }
+          }
+        ],
+        "value": {
+          "type": "duration",
+          "value": "PT0.5S"
         }
       }
     ]
-  }
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "duration",
+        "value": "PT1H30M"
+      }
+    },
+    {
+      "value": {
+        "type": "duration",
+        "value": "P1D"
+      }
+    },
+    {
+      "value": {
+        "type": "duration",
+        "value": "PT0.5S"
+      }
+    }
+  ]
 }

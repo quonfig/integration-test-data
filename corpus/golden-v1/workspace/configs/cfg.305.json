@@ -3,11 +3,11 @@
   "projectId": "golden",
   "key": "cfg.305",
   "type": "config",
-  "valueType": "duration",
+  "valueType": "string_list",
   "sendToClientSdk": false,
   "environments": [
     {
-      "id": "Production",
+      "id": "staging",
       "rules": [
         {
           "criteria": [
@@ -16,8 +16,67 @@
             }
           ],
           "value": {
-            "type": "duration",
-            "value": "P1D"
+            "type": "string_list",
+            "value": [
+              "2.0.0"
+            ]
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "IN_SEG",
+              "valueToMatch": {
+                "type": "string",
+                "value": "seg.22"
+              }
+            },
+            {
+              "operator": "PROP_DOES_NOT_MATCH",
+              "propertyName": "device.version",
+              "valueToMatch": {
+                "type": "string",
+                "value": "pro|free"
+              }
+            }
+          ],
+          "value": {
+            "type": "weighted_values",
+            "value": {
+              "weightedValues": [
+                {
+                  "value": {
+                    "type": "string_list",
+                    "value": [
+                      "bob@corp.io",
+                      "u1"
+                    ]
+                  },
+                  "weight": 737
+                }
+              ]
+            }
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_DOES_NOT_CONTAIN_ONE_OF",
+              "propertyName": "plan",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "bob@corp.io"
+                ]
+              }
+            }
+          ],
+          "value": {
+            "type": "string_list",
+            "value": [
+              "2020-01-01T00:00:00Z",
+              "pro"
+            ]
           }
         }
       ]
@@ -28,107 +87,95 @@
       {
         "criteria": [
           {
-            "operator": "PROP_DOES_NOT_CONTAIN_ONE_OF",
-            "propertyName": "",
-            "valueToMatch": {
-              "type": "string_list",
-              "value": [
-                "1.2.3"
-              ]
-            }
-          },
-          {
-            "operator": "IN_SEG",
-            "propertyName": "key",
-            "valueToMatch": {
-              "type": "string",
-              "value": "seg.14"
-            }
-          },
-          {
             "operator": "PROP_IS_NOT_ONE_OF",
+            "propertyName": "user.plan",
             "valueToMatch": {
               "type": "string_list",
               "value": [
-                "ios",
-                "u2"
+                "2.0.0",
+                "alice@example.com",
+                "alice@example.com"
               ]
-            }
-          }
-        ],
-        "value": {
-          "type": "duration",
-          "value": "garbage"
-        }
-      },
-      {
-        "criteria": [
-          {
-            "operator": "PROP_CONTAINS_ONE_OF",
-            "propertyName": "request.method",
-            "valueToMatch": {
-              "type": "string_list",
-              "value": []
             }
           },
           {
             "operator": "PROP_GREATER_THAN_OR_EQUAL",
-            "propertyName": "user.age",
+            "propertyName": "ghost.prop",
             "valueToMatch": {
-              "type": "duration",
-              "value": ""
+              "type": "int",
+              "value": "100"
             }
           }
         ],
         "value": {
-          "confidential": true,
-          "type": "double",
-          "value": "1e300"
-        }
-      },
-      {
-        "criteria": [],
-        "value": {
-          "type": "weighted_values",
-          "value": {
-            "hashByPropertyName": "user.email",
-            "weightedValues": [
-              {
-                "value": {
-                  "type": "duration",
-                  "value": null
-                },
-                "weight": 803
-              },
-              {
-                "value": {
-                  "type": "double",
-                  "value": "3.0"
-                },
-                "weight": 803
-              },
-              {
-                "value": {
-                  "type": "duration",
-                  "value": "PT5S"
-                },
-                "weight": 803
-              }
-            ]
-          }
+          "type": "string_list",
+          "value": [
+            "1577836800000"
+          ]
         }
       },
       {
         "criteria": [
           {
-            "operator": "ALWAYS_TRUE"
+            "operator": "IS_NOT_PRESENT",
+            "propertyName": "user.email"
           }
         ],
         "value": {
-          "type": "int",
-          "value": "12"
+          "type": "string_list",
+          "value": [
+            "not-semver",
+            "free",
+            "1577836800000"
+          ]
         }
       }
     ]
-  }
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "string_list",
+        "value": [
+          "1577836800000"
+        ]
+      }
+    },
+    {
+      "value": {
+        "type": "string_list",
+        "value": [
+          "not-semver",
+          "free",
+          "1577836800000"
+        ]
+      }
+    },
+    {
+      "value": {
+        "type": "string_list",
+        "value": [
+          "2.0.0"
+        ]
+      }
+    },
+    {
+      "value": {
+        "type": "string_list",
+        "value": [
+          "bob@corp.io",
+          "u1"
+        ]
+      }
+    },
+    {
+      "value": {
+        "type": "string_list",
+        "value": [
+          "2020-01-01T00:00:00Z",
+          "pro"
+        ]
+      }
+    }
+  ]
 }

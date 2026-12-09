@@ -3,28 +3,38 @@
   "projectId": "golden",
   "key": "cfg.246",
   "type": "config",
-  "valueType": "duration",
-  "sendToClientSdk": true,
-  "default": {
-    "rules": [
-      {
-        "criteria": [],
-        "value": {
-          "type": "weighted_values",
+  "valueType": "json",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "staging",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
           "value": {
-            "hashByPropertyName": "device.version",
-            "weightedValues": [
-              {
-                "value": {
-                  "type": "string",
-                  "value": "42"
-                },
-                "weight": 100000
-              }
-            ]
+            "type": "weighted_values",
+            "value": {
+              "weightedValues": [
+                {
+                  "value": {
+                    "type": "json",
+                    "value": {}
+                  },
+                  "weight": 725
+                }
+              ]
+            }
           }
         }
-      },
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
       {
         "criteria": [
           {
@@ -32,10 +42,34 @@
           }
         ],
         "value": {
-          "type": "duration",
-          "value": "P1D"
+          "type": "json",
+          "value": [
+            "1.2.3",
+            4,
+            true,
+            null
+          ]
         }
       }
     ]
-  }
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "json",
+        "value": [
+          "1.2.3",
+          4,
+          true,
+          null
+        ]
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": {}
+      }
+    }
+  ]
 }

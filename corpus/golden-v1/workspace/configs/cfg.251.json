@@ -3,135 +3,86 @@
   "projectId": "golden",
   "key": "cfg.251",
   "type": "config",
-  "valueType": "int",
-  "sendToClientSdk": false,
+  "valueType": "duration",
+  "sendToClientSdk": true,
+  "environments": [
+    {
+      "id": "production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "IS_PRESENT",
+              "propertyName": "org.key"
+            },
+            {
+              "operator": "PROP_LESS_THAN_OR_EQUAL",
+              "propertyName": "user.created",
+              "valueToMatch": {
+                "type": "int",
+                "value": "218"
+              }
+            }
+          ],
+          "value": {
+            "type": "duration",
+            "value": "PT5S"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "duration",
+            "value": "PT1H30M"
+          }
+        }
+      ]
+    }
+  ],
   "default": {
     "rules": [
       {
         "criteria": [
           {
-            "operator": "PROP_LESS_THAN_OR_EQUAL",
-            "propertyName": "request.status",
-            "valueToMatch": {
-              "type": "int",
-              "value": "497"
-            }
-          }
-        ],
-        "value": {
-          "type": "weighted_values",
-          "value": {
-            "weightedValues": [
-              {
-                "value": {
-                  "confidential": true,
-                  "type": "int",
-                  "value": "12"
-                },
-                "weight": 79444
-              },
-              {
-                "value": {
-                  "type": "provided",
-                  "value": {
-                    "lookup": "GOLD_INT",
-                    "source": "OTHER"
-                  }
-                },
-                "weight": 20556
-              }
-            ]
-          }
-        }
-      },
-      {
-        "criteria": [
-          {
-            "operator": "IS_PRESENT",
-            "propertyName": "device.os",
-            "valueToMatch": {
-              "confidential": true,
-              "type": "provided",
-              "value": {
-                "lookup": "GOLD_LIST",
-                "source": "ENV_VAR"
-              }
-            }
-          }
-        ],
-        "value": {
-          "type": "weighted_values",
-          "value": {
-            "hashByPropertyName": "key",
-            "weightedValues": [
-              {
-                "value": {
-                  "type": "int",
-                  "value": "96"
-                },
-                "weight": 471
-              },
-              {
-                "value": {
-                  "type": "mystery_type",
-                  "value": {}
-                },
-                "weight": 471
-              }
-            ]
-          }
-        }
-      },
-      {
-        "criteria": [
-          {
-            "operator": "PROP_SEMVER_EQUAL",
-            "valueToMatch": {
-              "type": "string",
-              "value": "2.0.0-rc.1"
-            }
-          },
-          {
-            "operator": "PROP_CONTAINS_ONE_OF",
+            "operator": "PROP_IS_ONE_OF",
+            "propertyName": "user.email",
             "valueToMatch": {
               "type": "string_list",
               "value": [
-                "pro",
-                "pro",
-                "1577836800000"
+                "2999-01-01T00:00:00Z"
               ]
             }
           }
         ],
         "value": {
-          "type": "weighted_values",
+          "confidential": true,
+          "type": "duration",
+          "value": "P1DT6H"
+        }
+      },
+      {
+        "criteria": [],
+        "value": {
+          "type": "duration",
+          "value": "PT5S"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "confidential": true,
+          "type": "provided",
           "value": {
-            "weightedValues": [
-              {
-                "value": {
-                  "type": "int",
-                  "value": "844"
-                },
-                "weight": 161
-              },
-              {
-                "value": {
-                  "type": "int",
-                  "value": "12"
-                },
-                "weight": 161
-              },
-              {
-                "value": {
-                  "type": "provided",
-                  "value": {
-                    "lookup": "GOLD_DUR",
-                    "source": "ENV_VAR"
-                  }
-                },
-                "weight": 161
-              }
-            ]
+            "lookup": "GOLD_BAD_INT",
+            "source": "ENV_VAR"
           }
         }
       }

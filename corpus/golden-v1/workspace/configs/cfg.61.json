@@ -1,0 +1,104 @@
+{
+  "id": "1061",
+  "projectId": "golden",
+  "key": "cfg.61",
+  "type": "config",
+  "valueType": "bool",
+  "sendToClientSdk": true,
+  "environments": [
+    {
+      "id": "staging",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "PROP_LESS_THAN_OR_EQUAL",
+              "propertyName": "user.created",
+              "valueToMatch": {
+                "type": "double",
+                "value": "17.75"
+              }
+            },
+            {
+              "operator": "PROP_BEFORE",
+              "propertyName": "prefab.current-time",
+              "valueToMatch": {
+                "type": "string",
+                "value": "2024-06-01T12:00:00Z"
+              }
+            }
+          ],
+          "value": {
+            "type": "bool",
+            "value": true
+          }
+        },
+        {
+          "criteria": [],
+          "value": {
+            "type": "bool",
+            "value": false
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_DOES_NOT_MATCH",
+              "propertyName": "device.os",
+              "valueToMatch": {
+                "type": "string",
+                "value": "^[0-9]+$"
+              }
+            },
+            {
+              "operator": "IS_PRESENT",
+              "propertyName": "request.status"
+            },
+            {
+              "operator": "PROP_SEMVER_GREATER_THAN",
+              "propertyName": "user.plan",
+              "valueToMatch": {
+                "type": "string",
+                "value": "2.0.0"
+              }
+            }
+          ],
+          "value": {
+            "type": "bool",
+            "value": true
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "confidential": true,
+            "type": "provided",
+            "value": {
+              "lookup": "GOLD_BAD_INT",
+              "source": "ENV_VAR"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "bool",
+          "value": false
+        }
+      }
+    ]
+  }
+}

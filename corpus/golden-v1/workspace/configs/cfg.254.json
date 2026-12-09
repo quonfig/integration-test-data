@@ -1,50 +1,66 @@
 {
+  "id": "1254",
   "projectId": "golden",
   "key": "cfg.254",
   "type": "config",
-  "valueType": "bool",
-  "sendToClientSdk": false,
-  "environments": [
-    {
-      "id": "Production",
-      "rules": [
-        {
-          "criteria": [
-            {
-              "operator": "IN_SEG",
-              "propertyName": "org.tier",
-              "valueToMatch": {
-                "type": "string",
-                "value": "seg.16"
-              }
-            },
-            {
-              "operator": "IN_SEG",
-              "propertyName": "request.status",
-              "valueToMatch": {
-                "type": "string",
-                "value": "seg.11"
-              }
-            },
-            {
-              "operator": "PROP_BEFORE",
-              "propertyName": "request.method",
-              "valueToMatch": {
-                "type": "string",
-                "value": "2020-01-01T00:00:00Z"
-              }
-            }
-          ],
-          "value": {
-            "type": "bool",
-            "value": false
-          }
-        }
-      ]
-    }
-  ],
+  "valueType": "duration",
+  "sendToClientSdk": true,
   "default": {
     "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "IN_SEG",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.10"
+            }
+          },
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "duration",
+          "value": "PT0.5S"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_STARTS_WITH_ONE_OF",
+            "propertyName": "key",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "free"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "duration",
+          "value": "PT0.5S"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          },
+          {
+            "operator": "IN_SEG",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.12"
+            }
+          }
+        ],
+        "value": {
+          "type": "duration",
+          "value": "P1D"
+        }
+      },
       {
         "criteria": [
           {
@@ -52,11 +68,53 @@
           }
         ],
         "value": {
-          "confidential": true,
-          "type": "bool",
-          "value": true
+          "type": "weighted_values",
+          "value": {
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "duration",
+                  "value": "PT5S"
+                },
+                "weight": 100000
+              },
+              {
+                "value": {
+                  "type": "duration",
+                  "value": "P1DT6H"
+                },
+                "weight": 0
+              }
+            ]
+          }
         }
       }
     ]
-  }
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "duration",
+        "value": "PT0.5S"
+      }
+    },
+    {
+      "value": {
+        "type": "duration",
+        "value": "P1D"
+      }
+    },
+    {
+      "value": {
+        "type": "duration",
+        "value": "PT5S"
+      }
+    },
+    {
+      "value": {
+        "type": "duration",
+        "value": "P1DT6H"
+      }
+    }
+  ]
 }

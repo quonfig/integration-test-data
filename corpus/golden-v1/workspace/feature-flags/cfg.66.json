@@ -1,0 +1,130 @@
+{
+  "id": "1066",
+  "projectId": "golden",
+  "key": "cfg.66",
+  "type": "feature_flag",
+  "valueType": "bool",
+  "environments": [
+    {
+      "id": "production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "PROP_IS_ONE_OF",
+              "propertyName": "user.plan",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "true",
+                  "enterprise",
+                  "ios"
+                ]
+              }
+            },
+            {
+              "operator": "PROP_LESS_THAN_OR_EQUAL",
+              "propertyName": "user.a",
+              "valueToMatch": {
+                "type": "double",
+                "value": "92.0"
+              }
+            }
+          ],
+          "value": {
+            "type": "bool",
+            "value": true
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_CONTAINS_ONE_OF",
+              "propertyName": "ghost.prop",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "pro",
+                  "not-semver"
+                ]
+              }
+            },
+            {
+              "operator": "IS_PRESENT",
+              "propertyName": "user.id"
+            }
+          ],
+          "value": {
+            "type": "bool",
+            "value": true
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "IN_SEG",
+              "valueToMatch": {
+                "type": "string",
+                "value": "seg.8"
+              }
+            }
+          ],
+          "value": {
+            "type": "bool",
+            "value": false
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "bool",
+            "value": true
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "bool",
+                  "value": true
+                },
+                "weight": 7
+              },
+              {
+                "value": {
+                  "type": "bool",
+                  "value": true
+                },
+                "weight": 7
+              },
+              {
+                "value": {
+                  "type": "bool",
+                  "value": false
+                },
+                "weight": 7
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

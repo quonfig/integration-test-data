@@ -1,0 +1,180 @@
+{
+  "id": "1092",
+  "projectId": "golden",
+  "key": "cfg.92",
+  "type": "config",
+  "valueType": "string_list",
+  "sendToClientSdk": true,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_GREATER_THAN_OR_EQUAL",
+            "propertyName": "ghost.prop",
+            "valueToMatch": {
+              "type": "int",
+              "value": "0"
+            }
+          }
+        ],
+        "value": {
+          "type": "string_list",
+          "value": [
+            "android",
+            "42",
+            "u2"
+          ]
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_DOES_NOT_MATCH",
+            "propertyName": "org.id",
+            "valueToMatch": {
+              "type": "string",
+              "value": ".*@example\\.com"
+            }
+          },
+          {
+            "operator": "PROP_DOES_NOT_END_WITH_ONE_OF",
+            "propertyName": "request.method",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "bob@corp.io"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "string_list",
+          "value": [
+            "1577836800000",
+            "OPTIONS"
+          ]
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_GREATER_THAN_OR_EQUAL",
+            "propertyName": "request.status",
+            "valueToMatch": {
+              "type": "int",
+              "value": "8"
+            }
+          },
+          {
+            "operator": "PROP_IS_ONE_OF",
+            "propertyName": "request.status",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "2020-01-01T00:00:00Z",
+                "2.0.0",
+                ""
+              ]
+            }
+          },
+          {
+            "operator": "PROP_DOES_NOT_END_WITH_ONE_OF",
+            "propertyName": "user.id",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "android"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "provided",
+          "value": {
+            "lookup": "GOLD_DOUBLE",
+            "source": "ENV_VAR"
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "user.id",
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "string_list",
+                  "value": [
+                    "2.0.0",
+                    "u3",
+                    "2999-01-01T00:00:00Z"
+                  ]
+                },
+                "weight": 731
+              },
+              {
+                "value": {
+                  "type": "string_list",
+                  "value": [
+                    "OPTIONS",
+                    "",
+                    "2.0.0-beta.1"
+                  ]
+                },
+                "weight": 731
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "string_list",
+        "value": [
+          "android",
+          "42",
+          "u2"
+        ]
+      }
+    },
+    {
+      "value": {
+        "type": "string_list",
+        "value": [
+          "1577836800000",
+          "OPTIONS"
+        ]
+      }
+    },
+    {
+      "value": {
+        "type": "string_list",
+        "value": [
+          "2.0.0",
+          "u3",
+          "2999-01-01T00:00:00Z"
+        ]
+      }
+    },
+    {
+      "value": {
+        "type": "string_list",
+        "value": [
+          "OPTIONS",
+          "",
+          "2.0.0-beta.1"
+        ]
+      }
+    }
+  ]
+}

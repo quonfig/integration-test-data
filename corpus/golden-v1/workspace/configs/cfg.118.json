@@ -3,12 +3,72 @@
   "projectId": "golden",
   "key": "cfg.118",
   "type": "config",
-  "valueType": "log_level",
+  "valueType": "duration",
   "sendToClientSdk": false,
   "environments": [
     {
-      "id": "Production",
+      "id": "production",
       "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "PROP_DOES_NOT_CONTAIN_ONE_OF",
+              "propertyName": "plan",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "bob@corp.io",
+                  "2020-01-01T00:00:00Z",
+                  "free"
+                ]
+              }
+            },
+            {
+              "operator": "PROP_LESS_THAN",
+              "propertyName": "user.a",
+              "valueToMatch": {
+                "type": "double",
+                "value": "18.25"
+              }
+            },
+            {
+              "operator": "PROP_GREATER_THAN_OR_EQUAL",
+              "propertyName": "request.status",
+              "valueToMatch": {
+                "type": "int",
+                "value": "26"
+              }
+            }
+          ],
+          "value": {
+            "type": "duration",
+            "value": "P1DT6H"
+          }
+        },
+        {
+          "criteria": [],
+          "value": {
+            "type": "duration",
+            "value": "P1DT6H"
+          }
+        },
+        {
+          "criteria": [],
+          "value": {
+            "type": "weighted_values",
+            "value": {
+              "weightedValues": [
+                {
+                  "value": {
+                    "type": "duration",
+                    "value": "PT0.5S"
+                  },
+                  "weight": 100000
+                }
+              ]
+            }
+          }
+        },
         {
           "criteria": [
             {
@@ -16,8 +76,9 @@
             }
           ],
           "value": {
-            "type": "log_level",
-            "value": "WARN"
+            "confidential": true,
+            "type": "duration",
+            "value": "P1DT6H"
           }
         }
       ]
@@ -28,52 +89,34 @@
       {
         "criteria": [
           {
-            "operator": "PROP_CONTAINS_ONE_OF",
-            "propertyName": "device.os",
-            "valueToMatch": {
-              "type": "string_list",
-              "value": [
-                "1234567"
-              ]
-            }
-          }
-        ],
-        "value": {
-          "confidential": true,
-          "type": "provided",
-          "value": {
-            "lookup": "GOLD_DOUBLE",
-            "source": "ENV_VAR"
-          }
-        }
-      },
-      {
-        "criteria": [
-          {
-            "operator": "IN_SEG",
-            "propertyName": "user.created",
-            "valueToMatch": {
-              "type": "string",
-              "value": "seg.15"
-            }
-          }
-        ],
-        "value": {
-          "type": "log_level",
-          "value": "ERROR"
-        }
-      },
-      {
-        "criteria": [
-          {
             "operator": "ALWAYS_TRUE"
           }
         ],
         "value": {
-          "type": "log_level",
-          "value": "WARN"
+          "type": "duration",
+          "value": "PT1H30M"
         }
       }
     ]
-  }
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "duration",
+        "value": "PT1H30M"
+      }
+    },
+    {
+      "value": {
+        "type": "duration",
+        "value": "P1DT6H"
+      }
+    },
+    {
+      "value": {
+        "type": "duration",
+        "value": "PT0.5S"
+      }
+    }
+  ]
 }

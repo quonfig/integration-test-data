@@ -1,0 +1,188 @@
+{
+  "id": "1134",
+  "projectId": "golden",
+  "key": "cfg.134",
+  "type": "config",
+  "valueType": "json",
+  "sendToClientSdk": true,
+  "environments": [
+    {
+      "id": "production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "PROP_IS_ONE_OF",
+              "propertyName": "org.tier",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "",
+                  "1.2.3"
+                ]
+              }
+            }
+          ],
+          "value": {
+            "type": "json",
+            "value": 25
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_DOES_NOT_START_WITH_ONE_OF",
+            "propertyName": "device.os",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "u3"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "confidential": true,
+          "type": "provided",
+          "value": {
+            "lookup": "GOLD_INT",
+            "source": "ENV_VAR"
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_IS_ONE_OF",
+            "propertyName": "org.tier",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "2.0.0-beta.1"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "json",
+          "value": {
+            "a": 0,
+            "nested": {
+              "l": [
+                "free",
+                "2020-01-01T00:00:00Z"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_GREATER_THAN_OR_EQUAL",
+            "propertyName": "request.status",
+            "valueToMatch": {
+              "type": "int",
+              "value": "163"
+            }
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "user.email",
+            "weightedValues": [
+              {
+                "value": {
+                  "confidential": true,
+                  "type": "json",
+                  "value": {}
+                },
+                "weight": 22035
+              },
+              {
+                "value": {
+                  "type": "json",
+                  "value": [
+                    "1577836800000",
+                    6,
+                    false,
+                    null
+                  ]
+                },
+                "weight": 36783
+              },
+              {
+                "value": {
+                  "type": "json",
+                  "value": [
+                    "2.0.0-beta.1",
+                    5,
+                    false,
+                    null
+                  ]
+                },
+                "weight": 41182
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "json",
+        "value": {
+          "a": 0,
+          "nested": {
+            "l": [
+              "free",
+              "2020-01-01T00:00:00Z"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": {}
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": [
+          "1577836800000",
+          6,
+          false,
+          null
+        ]
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": [
+          "2.0.0-beta.1",
+          5,
+          false,
+          null
+        ]
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": 25
+      }
+    }
+  ]
+}

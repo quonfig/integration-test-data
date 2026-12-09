@@ -10,47 +10,22 @@
       {
         "criteria": [
           {
-            "operator": "NOT_A_REAL_OPERATOR",
-            "propertyName": "request.method",
-            "valueToMatch": {
-              "type": "string",
-              "value": "2020-01-01T00:00:00Z"
-            }
-          },
-          {
-            "operator": "PROP_LESS_THAN",
-            "propertyName": "request.status",
-            "valueToMatch": {
-              "type": "double",
-              "value": "9.25"
-            }
-          }
-        ],
-        "value": {
-          "type": "log_level",
-          "value": "ERROR"
-        }
-      },
-      {
-        "criteria": [
-          {
-            "operator": "PROP_ENDS_WITH_ONE_OF",
+            "operator": "PROP_IS_ONE_OF",
+            "propertyName": "plan",
             "valueToMatch": {
               "type": "string_list",
               "value": [
-                "true",
+                "2999-01-01T00:00:00Z",
                 "free"
               ]
             }
           },
           {
-            "operator": "PROP_IS_ONE_OF",
-            "propertyName": "user.plan",
+            "operator": "PROP_SEMVER_EQUAL",
+            "propertyName": "device.version",
             "valueToMatch": {
-              "type": "string_list",
-              "value": [
-                "ios"
-              ]
+              "type": "string",
+              "value": "1.2.3+build.5"
             }
           }
         ],
@@ -60,17 +35,57 @@
         }
       },
       {
+        "criteria": [],
+        "value": {
+          "type": "bool",
+          "value": true
+        }
+      },
+      {
         "criteria": [
           {
-            "operator": "ALWAYS_TRUE"
+            "operator": "IS_NOT_PRESENT",
+            "propertyName": "user.plan"
+          },
+          {
+            "operator": "IN_SEG",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.0"
+            }
           }
         ],
         "value": {
-          "type": "provided",
-          "value": {
-            "lookup": "GOLD_DOUBLE",
-            "source": "ENV_VAR"
+          "type": "bool",
+          "value": false
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_DOES_NOT_CONTAIN_ONE_OF",
+            "propertyName": "user.a",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "42",
+                "bob@corp.io",
+                "u3"
+              ]
+            }
+          },
+          {
+            "operator": "PROP_SEMVER_EQUAL",
+            "propertyName": "user.age",
+            "valueToMatch": {
+              "type": "string",
+              "value": "2.0.0"
+            }
           }
+        ],
+        "value": {
+          "type": "bool",
+          "value": true
         }
       }
     ]

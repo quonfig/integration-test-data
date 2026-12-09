@@ -3,37 +3,91 @@
   "projectId": "golden",
   "key": "cfg.91",
   "type": "config",
-  "valueType": "bool",
+  "valueType": "duration",
   "sendToClientSdk": false,
   "default": {
     "rules": [
       {
         "criteria": [
           {
-            "operator": "PROP_DOES_NOT_MATCH",
-            "propertyName": "device.os",
+            "operator": "ALWAYS_TRUE"
+          },
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "confidential": true,
+          "type": "provided",
+          "value": {
+            "lookup": "GOLD_STR",
+            "source": "ENV_VAR"
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_SEMVER_GREATER_THAN",
+            "propertyName": "org.key",
             "valueToMatch": {
               "type": "string",
-              "value": "^\\d+$"
+              "value": "1.2.3+build.5"
             }
+          }
+        ],
+        "value": {
+          "type": "provided",
+          "value": {
+            "lookup": "GOLD_STR",
+            "source": "ENV_VAR"
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
           }
         ],
         "value": {
           "type": "weighted_values",
           "value": {
-            "hashByPropertyName": "org.tier",
+            "hashByPropertyName": "user.plan",
             "weightedValues": [
               {
                 "value": {
-                  "type": "bool",
-                  "value": false
+                  "confidential": true,
+                  "type": "duration",
+                  "value": "PT0.5S"
                 },
-                "weight": 100000
+                "weight": 428
+              },
+              {
+                "value": {
+                  "type": "duration",
+                  "value": "PT1H30M"
+                },
+                "weight": 428
               }
             ]
           }
         }
       }
     ]
-  }
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "duration",
+        "value": "PT0.5S"
+      }
+    },
+    {
+      "value": {
+        "type": "duration",
+        "value": "PT1H30M"
+      }
+    }
+  ]
 }

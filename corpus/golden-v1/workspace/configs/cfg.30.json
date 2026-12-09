@@ -3,24 +3,123 @@
   "projectId": "golden",
   "key": "cfg.30",
   "type": "config",
-  "valueType": "duration",
+  "valueType": "bool",
   "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "staging",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "PROP_IS_ONE_OF",
+              "propertyName": "request.method",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "enterprise"
+                ]
+              }
+            }
+          ],
+          "value": {
+            "type": "bool",
+            "value": true
+          }
+        }
+      ]
+    }
+  ],
   "default": {
     "rules": [
       {
         "criteria": [
           {
-            "operator": "PROP_LESS_THAN",
-            "propertyName": "org.tier",
+            "operator": "PROP_SEMVER_GREATER_THAN",
+            "propertyName": "device.version",
             "valueToMatch": {
-              "type": "double",
-              "value": "0.25"
+              "type": "string",
+              "value": "2.0.0-rc.1"
             }
           }
         ],
         "value": {
-          "type": "duration",
-          "value": "PT0.5S"
+          "type": "bool",
+          "value": true
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "NOT_IN_SEG",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.3"
+            }
+          },
+          {
+            "operator": "PROP_GREATER_THAN_OR_EQUAL",
+            "propertyName": "user.a",
+            "valueToMatch": {
+              "type": "int",
+              "value": "500"
+            }
+          }
+        ],
+        "value": {
+          "type": "bool",
+          "value": false
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_GREATER_THAN_OR_EQUAL",
+            "propertyName": "request.method",
+            "valueToMatch": {
+              "type": "int",
+              "value": "0"
+            }
+          },
+          {
+            "operator": "PROP_DOES_NOT_START_WITH_ONE_OF",
+            "propertyName": "org.tier",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "alice@example.com",
+                "not-semver"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "bool",
+                  "value": true
+                },
+                "weight": 40662
+              },
+              {
+                "value": {
+                  "type": "bool",
+                  "value": false
+                },
+                "weight": 59338
+              },
+              {
+                "value": {
+                  "type": "bool",
+                  "value": false
+                },
+                "weight": 0
+              }
+            ]
+          }
         }
       },
       {
@@ -30,8 +129,8 @@
           }
         ],
         "value": {
-          "type": "duration",
-          "value": "PT5S"
+          "type": "bool",
+          "value": true
         }
       }
     ]

@@ -1,0 +1,88 @@
+{
+  "id": "1084",
+  "projectId": "golden",
+  "key": "cfg.84",
+  "type": "config",
+  "valueType": "int",
+  "sendToClientSdk": true,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_SEMVER_GREATER_THAN",
+            "propertyName": "user.a.b",
+            "valueToMatch": {
+              "type": "string",
+              "value": "1.2.3"
+            }
+          }
+        ],
+        "value": {
+          "type": "int",
+          "value": "9007199254740991"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_ENDS_WITH_ONE_OF",
+            "propertyName": "key",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "OPTIONS"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "user.id",
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "int",
+                  "value": "711"
+                },
+                "weight": 100000
+              }
+            ]
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "int",
+          "value": "627"
+        }
+      }
+    ]
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "int",
+        "value": "9007199254740991"
+      }
+    },
+    {
+      "value": {
+        "type": "int",
+        "value": "711"
+      }
+    },
+    {
+      "value": {
+        "type": "int",
+        "value": "627"
+      }
+    }
+  ]
+}

@@ -10,12 +10,28 @@
       {
         "criteria": [
           {
+            "operator": "IN_SEG",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.3"
+            }
+          }
+        ],
+        "value": {
+          "confidential": true,
+          "type": "bool",
+          "value": false
+        }
+      },
+      {
+        "criteria": [
+          {
             "operator": "ALWAYS_TRUE"
           }
         ],
         "value": {
           "type": "bool",
-          "value": false
+          "value": true
         }
       }
     ]

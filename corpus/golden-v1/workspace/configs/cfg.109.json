@@ -1,0 +1,230 @@
+{
+  "id": "1109",
+  "projectId": "golden",
+  "key": "cfg.109",
+  "type": "config",
+  "valueType": "json",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "staging",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "IN_SEG",
+              "valueToMatch": {
+                "type": "string",
+                "value": "seg.18"
+              }
+            },
+            {
+              "operator": "PROP_SEMVER_LESS_THAN",
+              "propertyName": "user.a.b",
+              "valueToMatch": {
+                "type": "string",
+                "value": "2.0.0-beta.1"
+              }
+            }
+          ],
+          "value": {
+            "type": "weighted_values",
+            "value": {
+              "weightedValues": [
+                {
+                  "value": {
+                    "type": "json",
+                    "value": 74
+                  },
+                  "weight": 965
+                }
+              ]
+            }
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "IN_INT_RANGE",
+              "propertyName": "device.version",
+              "valueToMatch": {
+                "type": "int_range",
+                "value": {
+                  "start": 400
+                }
+              }
+            }
+          ],
+          "value": {
+            "type": "json",
+            "value": {}
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_IS_ONE_OF",
+              "propertyName": "user.tags",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "OPTIONS",
+                  "bob@corp.io",
+                  "enterprise"
+                ]
+              }
+            }
+          ],
+          "value": {
+            "type": "weighted_values",
+            "value": {
+              "weightedValues": [
+                {
+                  "value": {
+                    "type": "json",
+                    "value": 74
+                  },
+                  "weight": 52188
+                },
+                {
+                  "value": {
+                    "type": "json",
+                    "value": {}
+                  },
+                  "weight": 24716
+                },
+                {
+                  "value": {
+                    "type": "json",
+                    "value": [
+                      "",
+                      8,
+                      true,
+                      null
+                    ]
+                  },
+                  "weight": 23096
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "org.id",
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "json",
+                  "value": {}
+                },
+                "weight": 51915
+              },
+              {
+                "value": {
+                  "type": "json",
+                  "value": 76
+                },
+                "weight": 0
+              },
+              {
+                "value": {
+                  "type": "json",
+                  "value": {}
+                },
+                "weight": 48085
+              }
+            ]
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          },
+          {
+            "operator": "IN_SEG",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.6"
+            }
+          }
+        ],
+        "value": {
+          "type": "json",
+          "value": [
+            "u2",
+            4,
+            false,
+            null
+          ]
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "provided",
+          "value": {
+            "lookup": "GOLD_STR",
+            "source": "ENV_VAR"
+          }
+        }
+      }
+    ]
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "json",
+        "value": {}
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": 76
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": [
+          "u2",
+          4,
+          false,
+          null
+        ]
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": 74
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": [
+          "",
+          8,
+          true,
+          null
+        ]
+      }
+    }
+  ]
+}

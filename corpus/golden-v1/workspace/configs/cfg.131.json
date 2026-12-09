@@ -3,48 +3,154 @@
   "projectId": "golden",
   "key": "cfg.131",
   "type": "config",
-  "valueType": "string",
+  "valueType": "json",
   "sendToClientSdk": false,
   "environments": [
     {
-      "id": "Production",
+      "id": "production",
       "rules": [
         {
           "criteria": [
             {
-              "operator": "PROP_GREATER_THAN_OR_EQUAL",
-              "propertyName": "user.",
+              "operator": "PROP_LESS_THAN",
+              "propertyName": "request.status",
               "valueToMatch": {
-                "type": "double",
-                "value": "88.5"
+                "type": "int",
+                "value": "100"
+              }
+            },
+            {
+              "operator": "PROP_GREATER_THAN_OR_EQUAL",
+              "propertyName": "request.status",
+              "valueToMatch": {
+                "type": "int",
+                "value": "17"
               }
             }
           ],
           "value": {
-            "type": "string",
-            "value": "free"
-          }
-        },
-        {
-          "criteria": [],
-          "value": {
             "type": "weighted_values",
             "value": {
-              "hashByPropertyName": "user.a.b",
+              "hashByPropertyName": "key",
               "weightedValues": [
                 {
                   "value": {
-                    "type": "string",
-                    "value": "2.0.0-beta.1"
+                    "type": "json",
+                    "value": 0
                   },
-                  "weight": 412
+                  "weight": 30361
                 },
                 {
                   "value": {
-                    "type": "string",
-                    "value": "android"
+                    "type": "json",
+                    "value": {
+                      "a": 2,
+                      "nested": {
+                        "l": [
+                          "ios",
+                          "u2"
+                        ]
+                      }
+                    }
                   },
-                  "weight": 412
+                  "weight": 42291
+                },
+                {
+                  "value": {
+                    "type": "json",
+                    "value": {
+                      "a": 0,
+                      "nested": {
+                        "l": []
+                      }
+                    }
+                  },
+                  "weight": 27348
+                }
+              ]
+            }
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_DOES_NOT_END_WITH_ONE_OF",
+              "propertyName": "user.plan",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "1.2.3",
+                  "alice@example.com",
+                  "OPTIONS"
+                ]
+              }
+            }
+          ],
+          "value": {
+            "type": "json",
+            "value": {}
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_LESS_THAN",
+              "propertyName": "user.a",
+              "valueToMatch": {
+                "type": "int",
+                "value": "17"
+              }
+            },
+            {
+              "operator": "IS_PRESENT",
+              "propertyName": "org.id"
+            }
+          ],
+          "value": {
+            "type": "weighted_values",
+            "value": {
+              "hashByPropertyName": "org.key",
+              "weightedValues": [
+                {
+                  "value": {
+                    "confidential": true,
+                    "type": "json",
+                    "value": [
+                      "1577836800000",
+                      4,
+                      true,
+                      null
+                    ]
+                  },
+                  "weight": 448
+                },
+                {
+                  "value": {
+                    "type": "json",
+                    "value": [
+                      "1234567",
+                      3,
+                      true,
+                      null
+                    ]
+                  },
+                  "weight": 448
+                },
+                {
+                  "value": {
+                    "type": "json",
+                    "value": {
+                      "a": 0,
+                      "nested": {
+                        "l": [
+                          "true",
+                          "1234567",
+                          "42"
+                        ]
+                      }
+                    }
+                  },
+                  "weight": 448
                 }
               ]
             }
@@ -57,15 +163,251 @@
             }
           ],
           "value": {
-            "confidential": true,
-            "type": "string",
-            "value": "android"
+            "type": "json",
+            "value": [
+              "u3",
+              0,
+              true,
+              null
+            ]
           }
         }
       ]
     }
   ],
   "default": {
-    "rules": []
-  }
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_GREATER_THAN_OR_EQUAL",
+            "propertyName": "user.tags",
+            "valueToMatch": {
+              "type": "int",
+              "value": "0"
+            }
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "user.a.b",
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "json",
+                  "value": [
+                    "u3",
+                    1,
+                    true,
+                    null
+                  ]
+                },
+                "weight": 28920
+              },
+              {
+                "value": {
+                  "type": "json",
+                  "value": [
+                    "bob@corp.io",
+                    1,
+                    false,
+                    null
+                  ]
+                },
+                "weight": 24935
+              },
+              {
+                "value": {
+                  "type": "json",
+                  "value": {}
+                },
+                "weight": 46145
+              }
+            ]
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_GREATER_THAN_OR_EQUAL",
+            "propertyName": "user.age",
+            "valueToMatch": {
+              "type": "int",
+              "value": "70"
+            }
+          },
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "json",
+          "value": {}
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_LESS_THAN_OR_EQUAL",
+            "propertyName": "user.age",
+            "valueToMatch": {
+              "type": "int",
+              "value": "100"
+            }
+          }
+        ],
+        "value": {
+          "confidential": true,
+          "type": "json",
+          "value": 79
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "user.created",
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "json",
+                  "value": {}
+                },
+                "weight": 42222
+              },
+              {
+                "value": {
+                  "type": "json",
+                  "value": {}
+                },
+                "weight": 57778
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "json",
+        "value": [
+          "u3",
+          1,
+          true,
+          null
+        ]
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": [
+          "bob@corp.io",
+          1,
+          false,
+          null
+        ]
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": {}
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": 79
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": 0
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": {
+          "a": 2,
+          "nested": {
+            "l": [
+              "ios",
+              "u2"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": {
+          "a": 0,
+          "nested": {
+            "l": []
+          }
+        }
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": [
+          "1577836800000",
+          4,
+          true,
+          null
+        ]
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": [
+          "1234567",
+          3,
+          true,
+          null
+        ]
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": {
+          "a": 0,
+          "nested": {
+            "l": [
+              "true",
+              "1234567",
+              "42"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": [
+          "u3",
+          0,
+          true,
+          null
+        ]
+      }
+    }
+  ]
 }

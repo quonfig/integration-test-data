@@ -10,21 +10,35 @@
       {
         "criteria": [
           {
-            "operator": "PROP_IS_ONE_OF",
-            "propertyName": "user.tags",
-            "valueToMatch": {
-              "type": "string_list",
-              "value": []
-            }
+            "operator": "IS_NOT_PRESENT",
+            "propertyName": "device.os"
           },
           {
-            "operator": "PROP_STARTS_WITH_ONE_OF",
-            "propertyName": "request.status",
+            "operator": "PROP_DOES_NOT_END_WITH_ONE_OF",
+            "propertyName": "user.plan",
             "valueToMatch": {
               "type": "string_list",
               "value": [
-                "1.2.3"
+                "2020-01-01T00:00:00Z",
+                "not-semver",
+                "enterprise"
               ]
+            }
+          }
+        ],
+        "value": {
+          "type": "bool",
+          "value": true
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_MATCHES",
+            "propertyName": "org.tier",
+            "valueToMatch": {
+              "type": "string",
+              "value": "^(pro|free)$"
             }
           }
         ],

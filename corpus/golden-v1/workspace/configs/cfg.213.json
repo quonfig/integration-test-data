@@ -3,53 +3,58 @@
   "projectId": "golden",
   "key": "cfg.213",
   "type": "config",
-  "valueType": "bool",
+  "valueType": "string_list",
   "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "staging",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "PROP_MATCHES",
+              "propertyName": "user.created",
+              "valueToMatch": {
+                "type": "string",
+                "value": "^(pro|free)$"
+              }
+            }
+          ],
+          "value": {
+            "type": "string_list",
+            "value": [
+              "1577836800000",
+              "GET"
+            ]
+          }
+        },
+        {
+          "criteria": [],
+          "value": {
+            "type": "string_list",
+            "value": [
+              "u2",
+              "2.0.0"
+            ]
+          }
+        }
+      ]
+    }
+  ],
   "default": {
     "rules": [
       {
-        "criteria": [],
-        "value": {
-          "type": "provided",
-          "value": {
-            "lookup": "GOLD_DOUBLE",
-            "source": "ENV_VAR"
-          }
-        }
-      },
-      {
-        "criteria": [],
-        "value": {
-          "confidential": true,
-          "type": "provided",
-          "value": {
-            "lookup": "GOLD_MISSING",
-            "source": "ENV_VAR"
-          }
-        }
-      },
-      {
         "criteria": [
           {
-            "operator": "NOT_IN_SEG",
-            "propertyName": ".id",
-            "valueToMatch": {
-              "type": "string",
-              "value": "seg.18"
-            }
-          },
-          {
-            "operator": "PROP_LESS_THAN",
-            "propertyName": "request.status",
-            "valueToMatch": {
-              "type": "int",
-              "value": "399"
-            }
+            "operator": "ALWAYS_TRUE"
           }
         ],
         "value": {
-          "type": "bool",
-          "value": true
+          "type": "string_list",
+          "value": [
+            "ios",
+            "2020-01-01T00:00:00Z"
+          ]
         }
       }
     ]

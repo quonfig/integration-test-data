@@ -3,26 +3,64 @@
   "projectId": "golden",
   "key": "cfg.96",
   "type": "config",
-  "valueType": "string_list",
-  "sendToClientSdk": true,
+  "valueType": "duration",
+  "sendToClientSdk": false,
   "environments": [
     {
-      "id": "Production",
+      "id": "staging",
       "rules": [
         {
           "criteria": [
             {
-              "operator": "PROP_GREATER_THAN_OR_EQUAL",
-              "propertyName": "org.id",
+              "operator": "PROP_CONTAINS_ONE_OF",
+              "propertyName": "user.email",
               "valueToMatch": {
-                "type": "int",
-                "value": "553"
+                "type": "string_list",
+                "value": [
+                  "2020-01-01T00:00:00Z",
+                  "",
+                  "2999-01-01T00:00:00Z"
+                ]
+              }
+            },
+            {
+              "operator": "PROP_MATCHES",
+              "propertyName": "user.id",
+              "valueToMatch": {
+                "type": "string",
+                "value": ".*@example\\.com"
+              }
+            },
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "duration",
+            "value": "P1D"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_DOES_NOT_START_WITH_ONE_OF",
+              "propertyName": "org.key",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "OPTIONS",
+                  "enterprise",
+                  "not-semver"
+                ]
               }
             }
           ],
           "value": {
-            "type": "string_list",
-            "value": []
+            "type": "provided",
+            "value": {
+              "lookup": "GOLD_DUR",
+              "source": "ENV_VAR"
+            }
           }
         },
         {
@@ -31,25 +69,17 @@
               "operator": "PROP_GREATER_THAN_OR_EQUAL",
               "propertyName": "request.status",
               "valueToMatch": {
-                "type": "double",
-                "value": "20.25"
+                "type": "int",
+                "value": "227"
               }
             },
             {
-              "operator": "PROP_BEFORE",
-              "propertyName": "user.created",
-              "valueToMatch": {
-                "type": "provided",
-                "value": {
-                  "lookup": "GOLD_INT",
-                  "source": "ENV_VAR"
-                }
-              }
+              "operator": "ALWAYS_TRUE"
             }
           ],
           "value": {
-            "type": "string_list",
-            "value": []
+            "type": "duration",
+            "value": "PT1H30M"
           }
         },
         {
@@ -59,10 +89,33 @@
             }
           ],
           "value": {
-            "type": "string_list",
-            "value": [
-              "pro"
-            ]
+            "type": "weighted_values",
+            "value": {
+              "hashByPropertyName": "request.status",
+              "weightedValues": [
+                {
+                  "value": {
+                    "type": "duration",
+                    "value": "PT5S"
+                  },
+                  "weight": 93269
+                },
+                {
+                  "value": {
+                    "type": "duration",
+                    "value": "PT0.5S"
+                  },
+                  "weight": 0
+                },
+                {
+                  "value": {
+                    "type": "duration",
+                    "value": "PT0.5S"
+                  },
+                  "weight": 6731
+                }
+              ]
+            }
           }
         }
       ]
@@ -73,17 +126,134 @@
       {
         "criteria": [
           {
+            "operator": "PROP_GREATER_THAN_OR_EQUAL",
+            "propertyName": "request.status",
+            "valueToMatch": {
+              "type": "double",
+              "value": "18.25"
+            }
+          },
+          {
+            "operator": "PROP_IS_ONE_OF",
+            "propertyName": "user.plan",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "1577836800000",
+                "android"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "duration",
+          "value": "PT1H30M"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "NOT_IN_SEG",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.21"
+            }
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "device.version",
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "duration",
+                  "value": "PT5S"
+                },
+                "weight": 798
+              }
+            ]
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_SEMVER_GREATER_THAN",
+            "propertyName": "request.method",
+            "valueToMatch": {
+              "type": "string",
+              "value": "1.2.3+build.5"
+            }
+          },
+          {
+            "operator": "PROP_SEMVER_EQUAL",
+            "propertyName": "user.version",
+            "valueToMatch": {
+              "type": "string",
+              "value": "1.2.3+build.5"
+            }
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "duration",
+                  "value": "P1D"
+                },
+                "weight": 13669
+              },
+              {
+                "value": {
+                  "type": "duration",
+                  "value": "PT1H30M"
+                },
+                "weight": 86331
+              }
+            ]
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
             "operator": "ALWAYS_TRUE"
           }
         ],
         "value": {
-          "type": "provided",
-          "value": {
-            "lookup": "GOLD_DOUBLE",
-            "source": "ENV_VAR"
-          }
+          "type": "duration",
+          "value": "PT1H30M"
         }
       }
     ]
-  }
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "duration",
+        "value": "PT1H30M"
+      }
+    },
+    {
+      "value": {
+        "type": "duration",
+        "value": "PT5S"
+      }
+    },
+    {
+      "value": {
+        "type": "duration",
+        "value": "P1D"
+      }
+    },
+    {
+      "value": {
+        "type": "duration",
+        "value": "PT0.5S"
+      }
+    }
+  ]
 }

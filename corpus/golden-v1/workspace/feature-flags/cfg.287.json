@@ -4,113 +4,16 @@
   "key": "cfg.287",
   "type": "feature_flag",
   "valueType": "bool",
-  "sendToClientSdk": false,
-  "environments": [
-    {
-      "id": "Production",
-      "rules": [
-        {
-          "criteria": [],
-          "value": {
-            "type": "bool",
-            "value": false
-          }
-        },
-        {
-          "criteria": [],
-          "value": {
-            "type": "log_level",
-            "value": "FATAL"
-          }
-        },
-        {
-          "criteria": [
-            {
-              "operator": "ALWAYS_TRUE"
-            }
-          ],
-          "value": {
-            "type": "bool",
-            "value": false
-          }
-        }
-      ]
-    }
-  ],
   "default": {
     "rules": [
       {
         "criteria": [
           {
-            "operator": "PROP_IS_ONE_OF",
-            "propertyName": "user.plan"
-          },
-          {
-            "operator": "NOT_A_REAL_OPERATOR",
-            "propertyName": "user.plan",
-            "valueToMatch": {
-              "type": "string",
-              "value": "2.0.0-beta.1"
-            }
-          }
-        ],
-        "value": {
-          "type": "duration",
-          "value": "PT0.5S"
-        }
-      },
-      {
-        "criteria": [
-          {
-            "operator": "PROP_SEMVER_GREATER_THAN",
-            "propertyName": "user.version",
-            "valueToMatch": {
-              "type": "string",
-              "value": "2.0.0-beta.1"
-            }
-          }
-        ],
-        "value": {
-          "type": "weighted_values",
-          "value": {
-            "weightedValues": [
-              {
-                "value": {
-                  "confidential": true,
-                  "type": "bool",
-                  "value": false
-                },
-                "weight": 423
-              },
-              {
-                "value": {
-                  "type": "bool",
-                  "value": true
-                },
-                "weight": 423
-              }
-            ]
-          }
-        }
-      },
-      {
-        "criteria": [
-          {
-            "operator": "IN_SEG",
+            "operator": "PROP_GREATER_THAN_OR_EQUAL",
             "propertyName": "request.status",
             "valueToMatch": {
-              "type": "string",
-              "value": "seg.14"
-            }
-          },
-          {
-            "operator": "PROP_DOES_NOT_START_WITH_ONE_OF",
-            "propertyName": "org.id",
-            "valueToMatch": {
-              "type": "string_list",
-              "value": [
-                "alice@example.com"
-              ]
+              "type": "int",
+              "value": "83"
             }
           }
         ],

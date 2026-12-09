@@ -3,103 +3,60 @@
   "projectId": "golden",
   "key": "cfg.308",
   "type": "config",
-  "valueType": "double",
-  "sendToClientSdk": false,
+  "valueType": "int",
+  "sendToClientSdk": true,
+  "environments": [
+    {
+      "id": "production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "int",
+            "value": "12"
+          }
+        }
+      ]
+    }
+  ],
   "default": {
     "rules": [
       {
         "criteria": [
           {
-            "operator": "PROP_GREATER_THAN_OR_EQUAL",
-            "propertyName": "ghost.prop",
+            "operator": "PROP_CONTAINS_ONE_OF",
+            "propertyName": "user.a",
             "valueToMatch": {
-              "type": "int",
-              "value": "188"
+              "type": "string_list",
+              "value": [
+                "2999-01-01T00:00:00Z"
+              ]
             }
           }
         ],
         "value": {
-          "confidential": true,
-          "type": "provided",
-          "value": {
-            "lookup": "GOLD_BOOL",
-            "source": "ENV_VAR"
-          }
+          "type": "int",
+          "value": "9007199254740991"
         }
       },
       {
         "criteria": [
           {
-            "operator": "NOT_A_REAL_OPERATOR",
-            "propertyName": "device.version",
+            "operator": "PROP_BEFORE",
+            "propertyName": "user.created",
             "valueToMatch": {
-              "type": "string",
-              "value": "u3"
-            }
-          },
-          {
-            "operator": "ALWAYS_TRUE",
-            "valueToMatch": {
-              "type": "string",
-              "value": "u1"
-            }
-          },
-          {
-            "operator": "NOT_A_REAL_OPERATOR",
-            "propertyName": "user.a",
-            "valueToMatch": {
-              "type": "string",
+              "type": "int",
               "value": "1577836800000"
             }
           }
         ],
         "value": {
-          "type": "weighted_values",
-          "value": {
-            "hashByPropertyName": "request.status",
-            "weightedValues": [
-              {
-                "value": {
-                  "type": "double",
-                  "value": "111.125"
-                },
-                "weight": 95791
-              },
-              {
-                "value": {
-                  "type": "double",
-                  "value": "3.0"
-                },
-                "weight": 4209
-              }
-            ]
-          }
-        }
-      },
-      {
-        "criteria": [
-          {
-            "operator": "ALWAYS_TRUE"
-          }
-        ],
-        "value": {
-          "type": "weighted_values",
-          "value": {
-            "hashByPropertyName": "user.created",
-            "weightedValues": [
-              {
-                "value": {
-                  "confidential": true,
-                  "type": "provided",
-                  "value": {
-                    "lookup": "GOLD_MISSING",
-                    "source": "ENV_VAR"
-                  }
-                },
-                "weight": 100000
-              }
-            ]
-          }
+          "type": "int",
+          "value": "181"
         }
       }
     ]

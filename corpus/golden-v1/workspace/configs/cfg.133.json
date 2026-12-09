@@ -3,73 +3,57 @@
   "projectId": "golden",
   "key": "cfg.133",
   "type": "config",
-  "valueType": "int",
+  "valueType": "log_level",
   "sendToClientSdk": false,
   "environments": [
     {
-      "id": "Production",
+      "id": "production",
       "rules": [
         {
           "criteria": [
             {
-              "operator": "PROP_AFTER",
-              "propertyName": "org.id",
-              "valueToMatch": {
-                "type": "string",
-                "value": "2020-01-01T00:00:00Z"
-              }
+              "operator": "IS_PRESENT",
+              "propertyName": "device.os"
             }
           ],
           "value": {
-            "type": "int",
-            "value": "371"
+            "type": "log_level",
+            "value": "DEBUG"
           }
         },
         {
           "criteria": [
             {
-              "operator": "PROP_CONTAINS_ONE_OF",
-              "propertyName": "user.age",
-              "valueToMatch": {
-                "type": "string_list",
-                "value": []
-              }
-            }
-          ],
-          "value": {
-            "type": "int",
-            "value": "12"
-          }
-        },
-        {
-          "criteria": [
-            {
-              "operator": "PROP_LESS_THAN",
-              "propertyName": "user.",
-              "valueToMatch": {
-                "type": "int",
-                "value": "399"
-              }
-            },
-            {
-              "operator": "ALWAYS_TRUE",
-              "propertyName": "user.age",
+              "operator": "PROP_SEMVER_EQUAL",
+              "propertyName": "user.tags",
               "valueToMatch": {
                 "type": "string",
-                "value": "not-semver"
+                "value": "2.0.0-beta.1"
               }
             }
           ],
           "value": {
-            "type": "int",
-            "value": "9007199254740991"
-          }
-        },
-        {
-          "criteria": [],
-          "value": {
-            "type": "int",
-            "value": "not-an-int"
+            "type": "weighted_values",
+            "value": {
+              "hashByPropertyName": "ghost.prop",
+              "weightedValues": [
+                {
+                  "value": {
+                    "type": "log_level",
+                    "value": "DEBUG"
+                  },
+                  "weight": 864
+                },
+                {
+                  "value": {
+                    "confidential": true,
+                    "type": "log_level",
+                    "value": "FATAL"
+                  },
+                  "weight": 864
+                }
+              ]
+            }
           }
         }
       ]
@@ -80,96 +64,69 @@
       {
         "criteria": [
           {
-            "operator": "PROP_DOES_NOT_START_WITH_ONE_OF",
-            "propertyName": "key",
+            "operator": "PROP_MATCHES",
+            "propertyName": "org.tier",
             "valueToMatch": {
-              "type": "string_list",
-              "value": [
-                "42"
-              ]
+              "type": "string",
+              "value": "^(pro|free)$"
             }
           }
         ],
         "value": {
-          "type": "weighted_values",
-          "value": {
-            "hashByPropertyName": "key",
-            "weightedValues": [
-              {
-                "value": {
-                  "type": "int",
-                  "value": "12"
-                },
-                "weight": 512
-              },
-              {
-                "value": {
-                  "type": "int",
-                  "value": "12"
-                },
-                "weight": 512
-              },
-              {
-                "value": {
-                  "type": "int",
-                  "value": "698"
-                },
-                "weight": 512
-              }
-            ]
-          }
+          "type": "log_level",
+          "value": "FATAL"
         }
       },
       {
         "criteria": [
           {
-            "operator": "IN_SEG",
-            "propertyName": ".id",
+            "operator": "PROP_GREATER_THAN_OR_EQUAL",
+            "propertyName": "user.age",
             "valueToMatch": {
-              "type": "string",
-              "value": "seg.9"
+              "type": "double",
+              "value": "399.5"
             }
           },
           {
-            "operator": "PROP_DOES_NOT_CONTAIN_ONE_OF",
-            "propertyName": "plan",
-            "valueToMatch": {
-              "type": "string_list",
-              "value": []
-            }
-          }
-        ],
-        "value": {
-          "confidential": true,
-          "type": "int",
-          "value": "not-an-int"
-        }
-      },
-      {
-        "criteria": [
-          {
-            "operator": "NOT_SET",
-            "propertyName": "user.",
-            "valueToMatch": {
-              "type": "string",
-              "value": "ios"
-            }
-          }
-        ],
-        "value": {
-          "type": "int",
-          "value": null
-        }
-      },
-      {
-        "criteria": [
+            "operator": "ALWAYS_TRUE"
+          },
           {
             "operator": "ALWAYS_TRUE"
           }
         ],
         "value": {
-          "type": "int",
-          "value": "121"
+          "type": "log_level",
+          "value": "FATAL"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_CONTAINS_ONE_OF",
+            "propertyName": "key",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "GET",
+                "GET",
+                "2.0.0-beta.1"
+              ]
+            }
+          },
+          {
+            "operator": "PROP_IS_ONE_OF",
+            "propertyName": "key",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "u1"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "log_level",
+          "value": "FATAL"
         }
       }
     ]

@@ -1,0 +1,75 @@
+{
+  "id": "1204",
+  "projectId": "golden",
+  "key": "cfg.204",
+  "type": "config",
+  "valueType": "duration",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_SEMVER_LESS_THAN",
+            "propertyName": "plan",
+            "valueToMatch": {
+              "type": "string",
+              "value": "1.10.0"
+            }
+          },
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "user.plan",
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "duration",
+                  "value": "P1D"
+                },
+                "weight": 0
+              },
+              {
+                "value": {
+                  "confidential": true,
+                  "type": "duration",
+                  "value": "P1D"
+                },
+                "weight": 100000
+              }
+            ]
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "duration",
+          "value": "P1DT6H"
+        }
+      }
+    ]
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "duration",
+        "value": "P1D"
+      }
+    },
+    {
+      "value": {
+        "type": "duration",
+        "value": "P1DT6H"
+      }
+    }
+  ]
+}

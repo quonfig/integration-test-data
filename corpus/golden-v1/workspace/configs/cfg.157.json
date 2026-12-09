@@ -7,24 +7,51 @@
   "sendToClientSdk": false,
   "environments": [
     {
-      "id": "Staging",
+      "id": "production",
       "rules": [
+        {
+          "criteria": [],
+          "value": {
+            "type": "double",
+            "value": "102.625"
+          }
+        },
         {
           "criteria": [
             {
-              "operator": "IS_PRESENT",
-              "propertyName": "user.id",
+              "operator": "PROP_GREATER_THAN",
+              "propertyName": "user.a.b",
               "valueToMatch": {
-                "type": "string",
-                "value": "alice@example.com"
+                "type": "int",
+                "value": "382"
               }
             },
             {
-              "operator": "PROP_GREATER_THAN",
-              "propertyName": "org.key",
+              "operator": "PROP_DOES_NOT_END_WITH_ONE_OF",
+              "propertyName": "key",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "true",
+                  "u3",
+                  "free"
+                ]
+              }
+            }
+          ],
+          "value": {
+            "type": "double",
+            "value": "3.0"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_GREATER_THAN_OR_EQUAL",
+              "propertyName": "user.age",
               "valueToMatch": {
                 "type": "int",
-                "value": "440"
+                "value": "99"
               }
             }
           ],
@@ -50,39 +77,60 @@
   "default": {
     "rules": [
       {
-        "criteria": [],
-        "value": {
-          "confidential": true,
-          "type": "provided",
-          "value": {
-            "lookup": "GOLD_BAD_INT",
-            "source": "ENV_VAR"
-          }
-        }
-      },
-      {
         "criteria": [
           {
-            "operator": "IN_SEG",
-            "propertyName": "user.age",
+            "operator": "PROP_DOES_NOT_CONTAIN_ONE_OF",
+            "propertyName": "org.key",
             "valueToMatch": {
-              "type": "string",
-              "value": "seg.18"
+              "type": "string_list",
+              "value": [
+                "alice@example.com",
+                "OPTIONS",
+                "u1"
+              ]
             }
           },
           {
-            "operator": "NOT_IN_SEG",
-            "propertyName": "reforge.current-time",
+            "operator": "PROP_SEMVER_GREATER_THAN",
+            "propertyName": "device.version",
             "valueToMatch": {
               "type": "string",
-              "value": "seg.10"
+              "value": "2.0.0-rc.1"
+            }
+          },
+          {
+            "operator": "PROP_DOES_NOT_START_WITH_ONE_OF",
+            "propertyName": "org.tier",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "u3"
+              ]
             }
           }
         ],
         "value": {
-          "confidential": true,
-          "type": "double",
-          "value": "47.5"
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "user.email",
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "double",
+                  "value": "2.5"
+                },
+                "weight": 231
+              },
+              {
+                "value": {
+                  "confidential": true,
+                  "type": "double",
+                  "value": "17.875"
+                },
+                "weight": 231
+              }
+            ]
+          }
         }
       },
       {
@@ -92,37 +140,42 @@
           }
         ],
         "value": {
-          "type": "weighted_values",
-          "value": {
-            "weightedValues": [
-              {
-                "value": {
-                  "type": "double",
-                  "value": "2.5"
-                },
-                "weight": 40260
-              },
-              {
-                "value": {
-                  "type": "double",
-                  "value": "3.0"
-                },
-                "weight": 55713
-              },
-              {
-                "value": {
-                  "type": "provided",
-                  "value": {
-                    "lookup": "GOLD_BAD_INT",
-                    "source": "ENV_VAR"
-                  }
-                },
-                "weight": 4027
-              }
-            ]
-          }
+          "type": "double",
+          "value": "3.0"
         }
       }
     ]
-  }
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "double",
+        "value": "2.5"
+      }
+    },
+    {
+      "value": {
+        "type": "double",
+        "value": "17.875"
+      }
+    },
+    {
+      "value": {
+        "type": "double",
+        "value": "3.0"
+      }
+    },
+    {
+      "value": {
+        "type": "double",
+        "value": "102.625"
+      }
+    },
+    {
+      "value": {
+        "type": "double",
+        "value": "1e300"
+      }
+    }
+  ]
 }

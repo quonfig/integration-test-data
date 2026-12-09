@@ -3,15 +3,21 @@
   "projectId": "golden",
   "key": "cfg.155",
   "type": "config",
-  "valueType": "double",
-  "sendToClientSdk": false,
-  "environments": [
-    {
-      "id": "Staging",
-      "rules": []
-    }
-  ],
+  "valueType": "string",
+  "sendToClientSdk": true,
   "default": {
-    "rules": []
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "string",
+          "value": "2.0.0"
+        }
+      }
+    ]
   }
 }

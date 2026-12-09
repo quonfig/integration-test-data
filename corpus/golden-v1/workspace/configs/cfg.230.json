@@ -1,0 +1,47 @@
+{
+  "id": "1230",
+  "projectId": "golden",
+  "key": "cfg.230",
+  "type": "config",
+  "valueType": "string_list",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_STARTS_WITH_ONE_OF",
+            "propertyName": "user.a.b",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "not-semver",
+                "u3"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "string_list",
+          "value": [
+            "enterprise",
+            "2020-01-01T00:00:00Z"
+          ]
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "string_list",
+          "value": [
+            "pro"
+          ]
+        }
+      }
+    ]
+  }
+}

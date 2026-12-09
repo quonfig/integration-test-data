@@ -149,7 +149,7 @@ func setProcessEnv() error {
 }
 
 // newClient builds a datadir client the way the README requires: public
-// constructor, environment Production, telemetry at default settings sending
+// constructor, environment production, telemetry at default settings sending
 // to a no-op sink, dev-context injection off.
 func newClient(workspace, sinkURL string, global *quonfig.ContextSet, logger *slog.Logger) (*quonfig.Client, error) {
 	opts := []quonfig.Option{
@@ -199,7 +199,7 @@ func writeWorkspace(dir string, docs []*doc) error {
 			return err
 		}
 	}
-	qj, err := marshalIndent(obj{"environments": []string{"Production", "Staging"}})
+	qj, err := marshalIndent(obj{"environments": environments})
 	if err != nil {
 		return err
 	}

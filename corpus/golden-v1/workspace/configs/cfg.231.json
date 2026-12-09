@@ -1,0 +1,80 @@
+{
+  "id": "1231",
+  "projectId": "golden",
+  "key": "cfg.231",
+  "type": "config",
+  "valueType": "string_list",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_GREATER_THAN_OR_EQUAL",
+            "propertyName": "user.age",
+            "valueToMatch": {
+              "type": "int",
+              "value": "480"
+            }
+          },
+          {
+            "operator": "ALWAYS_TRUE"
+          },
+          {
+            "operator": "PROP_SEMVER_LESS_THAN",
+            "propertyName": "key",
+            "valueToMatch": {
+              "type": "string",
+              "value": "1.2.3"
+            }
+          }
+        ],
+        "value": {
+          "type": "string_list",
+          "value": [
+            "2020-01-01T00:00:00Z",
+            "2020-01-01T00:00:00Z",
+            "u2"
+          ]
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_IS_ONE_OF",
+            "propertyName": "org.tier",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "bob@corp.io",
+                "2.0.0-beta.1",
+                "1.2.3"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "confidential": true,
+          "type": "provided",
+          "value": {
+            "lookup": "GOLD_LIST",
+            "source": "ENV_VAR"
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "string_list",
+          "value": [
+            "1234567"
+          ]
+        }
+      }
+    ]
+  }
+}

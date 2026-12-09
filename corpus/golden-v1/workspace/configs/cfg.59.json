@@ -3,62 +3,70 @@
   "projectId": "golden",
   "key": "cfg.59",
   "type": "config",
-  "valueType": "string_list",
+  "valueType": "double",
   "sendToClientSdk": false,
-  "environments": [
-    {
-      "id": "Production",
-      "rules": []
-    }
-  ],
   "default": {
     "rules": [
       {
-        "criteria": [],
-        "value": {
-          "type": "string_list",
-          "value": null
-        }
-      },
-      {
         "criteria": [
           {
-            "operator": "HIERARCHICAL_MATCH",
+            "operator": "PROP_GREATER_THAN",
+            "propertyName": "quonfig.current-time",
             "valueToMatch": {
-              "type": "string",
-              "value": "2.0.0-beta.1"
+              "type": "int",
+              "value": "254"
             }
           },
           {
-            "operator": "PROP_GREATER_THAN_OR_EQUAL",
-            "propertyName": ".id",
+            "operator": "IN_SEG",
             "valueToMatch": {
-              "type": "int",
-              "value": "500"
+              "type": "string",
+              "value": "seg.0"
             }
           }
         ],
         "value": {
-          "type": "string_list",
-          "value": [
-            "GET"
-          ]
+          "type": "double",
+          "value": "3.0"
         }
       },
       {
         "criteria": [
           {
-            "operator": "ALWAYS_TRUE"
+            "operator": "PROP_BEFORE",
+            "propertyName": "prefab.current-time",
+            "valueToMatch": {
+              "type": "string",
+              "value": "2024-06-01T12:00:00Z"
+            }
           }
         ],
         "value": {
-          "type": "json",
-          "value": [
-            "OPTIONS",
-            7,
-            false,
-            null
-          ]
+          "type": "double",
+          "value": "77.0"
+        }
+      },
+      {
+        "criteria": [],
+        "value": {
+          "type": "double",
+          "value": "1e300"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_SEMVER_EQUAL",
+            "propertyName": "device.version",
+            "valueToMatch": {
+              "type": "string",
+              "value": "1.10.0"
+            }
+          }
+        ],
+        "value": {
+          "type": "double",
+          "value": "-0.5"
         }
       }
     ]

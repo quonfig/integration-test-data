@@ -3,11 +3,11 @@
   "projectId": "golden",
   "key": "cfg.63",
   "type": "config",
-  "valueType": "string_list",
+  "valueType": "json",
   "sendToClientSdk": false,
   "environments": [
     {
-      "id": "Production",
+      "id": "production",
       "rules": [
         {
           "criteria": [
@@ -16,10 +16,13 @@
             }
           ],
           "value": {
-            "type": "string_list",
-            "value": [
-              "2020-01-01T00:00:00Z"
-            ]
+            "type": "json",
+            "value": {
+              "a": 4,
+              "nested": {
+                "l": []
+              }
+            }
           }
         }
       ]
@@ -30,17 +33,195 @@
       {
         "criteria": [
           {
+            "operator": "IS_NOT_PRESENT",
+            "propertyName": "user.id"
+          },
+          {
+            "operator": "PROP_GREATER_THAN_OR_EQUAL",
+            "propertyName": "request.status",
+            "valueToMatch": {
+              "type": "double",
+              "value": "399.5"
+            }
+          },
+          {
+            "operator": "PROP_ENDS_WITH_ONE_OF",
+            "propertyName": "user.a",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "42",
+                "enterprise"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "json",
+                  "value": {}
+                },
+                "weight": 884
+              }
+            ]
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_ENDS_WITH_ONE_OF",
+            "propertyName": "org.key",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "",
+                "ios"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "json",
+          "value": {}
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_GREATER_THAN_OR_EQUAL",
+            "propertyName": "request.status",
+            "valueToMatch": {
+              "type": "double",
+              "value": "399.5"
+            }
+          },
+          {
+            "operator": "PROP_DOES_NOT_MATCH",
+            "propertyName": "user.id",
+            "valueToMatch": {
+              "type": "string",
+              "value": "pro|free"
+            }
+          },
+          {
+            "operator": "PROP_MATCHES",
+            "propertyName": "user.created",
+            "valueToMatch": {
+              "type": "string",
+              "value": "^u[0-9]$"
+            }
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "device.version",
+            "weightedValues": [
+              {
+                "value": {
+                  "confidential": true,
+                  "type": "json",
+                  "value": 56
+                },
+                "weight": 23405
+              },
+              {
+                "value": {
+                  "type": "json",
+                  "value": [
+                    "",
+                    8,
+                    false,
+                    null
+                  ]
+                },
+                "weight": 36982
+              },
+              {
+                "value": {
+                  "type": "json",
+                  "value": [
+                    "enterprise",
+                    1,
+                    true,
+                    null
+                  ]
+                },
+                "weight": 39613
+              }
+            ]
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
             "operator": "ALWAYS_TRUE"
           }
         ],
         "value": {
-          "type": "string_list",
-          "value": [
-            "alice@example.com",
-            "1234567"
-          ]
+          "type": "json",
+          "value": 58
         }
       }
     ]
-  }
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "json",
+        "value": {}
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": 56
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": [
+          "",
+          8,
+          false,
+          null
+        ]
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": [
+          "enterprise",
+          1,
+          true,
+          null
+        ]
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": 58
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": {
+          "a": 4,
+          "nested": {
+            "l": []
+          }
+        }
+      }
+    }
+  ]
 }

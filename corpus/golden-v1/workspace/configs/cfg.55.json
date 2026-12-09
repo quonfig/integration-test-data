@@ -1,0 +1,113 @@
+{
+  "id": "1055",
+  "projectId": "golden",
+  "key": "cfg.55",
+  "type": "config",
+  "valueType": "double",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "IS_PRESENT",
+            "propertyName": "org.key"
+          },
+          {
+            "operator": "IS_PRESENT",
+            "propertyName": "org.key"
+          }
+        ],
+        "value": {
+          "type": "double",
+          "value": "-0.5"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_MATCHES",
+            "propertyName": "user.email",
+            "valueToMatch": {
+              "type": "string",
+              "value": "^[0-9]+$"
+            }
+          },
+          {
+            "operator": "PROP_GREATER_THAN_OR_EQUAL",
+            "propertyName": "user.age",
+            "valueToMatch": {
+              "type": "int",
+              "value": "100"
+            }
+          },
+          {
+            "operator": "PROP_MATCHES",
+            "propertyName": "org.id",
+            "valueToMatch": {
+              "type": "string",
+              "value": ""
+            }
+          }
+        ],
+        "value": {
+          "confidential": true,
+          "type": "provided",
+          "value": {
+            "lookup": "GOLD_STR",
+            "source": "ENV_VAR"
+          }
+        }
+      },
+      {
+        "criteria": [],
+        "value": {
+          "type": "double",
+          "value": "2.5"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "user.a",
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "double",
+                  "value": "3.0"
+                },
+                "weight": 879
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "double",
+        "value": "-0.5"
+      }
+    },
+    {
+      "value": {
+        "type": "double",
+        "value": "2.5"
+      }
+    },
+    {
+      "value": {
+        "type": "double",
+        "value": "3.0"
+      }
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "id": "1271",
+  "projectId": "golden",
+  "key": "cfg.271",
+  "type": "feature_flag",
+  "valueType": "json",
+  "environments": [
+    {
+      "id": "staging",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "PROP_SEMVER_LESS_THAN",
+              "propertyName": "user.version",
+              "valueToMatch": {
+                "type": "string",
+                "value": "1.2.3"
+              }
+            },
+            {
+              "operator": "PROP_GREATER_THAN_OR_EQUAL",
+              "propertyName": "request.status",
+              "valueToMatch": {
+                "type": "int",
+                "value": "404"
+              }
+            }
+          ],
+          "value": {
+            "type": "json",
+            "value": {}
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            },
+            {
+              "operator": "PROP_LESS_THAN_OR_EQUAL",
+              "propertyName": "reforge.current-time",
+              "valueToMatch": {
+                "type": "double",
+                "value": "0.25"
+              }
+            }
+          ],
+          "value": {
+            "type": "json",
+            "value": [
+              "2.0.0-beta.1",
+              8,
+              false,
+              null
+            ]
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_AFTER",
+              "propertyName": "user.created",
+              "valueToMatch": {
+                "type": "string",
+                "value": "2024-06-01T12:00:00Z"
+              }
+            }
+          ],
+          "value": {
+            "type": "provided",
+            "value": {
+              "lookup": "GOLD_BAD_INT",
+              "source": "ENV_VAR"
+            }
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "json",
+            "value": 7
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "json",
+          "value": {}
+        }
+      }
+    ]
+  }
+}

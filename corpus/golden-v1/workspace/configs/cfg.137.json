@@ -3,118 +3,32 @@
   "projectId": "golden",
   "key": "cfg.137",
   "type": "config",
-  "valueType": "json",
-  "sendToClientSdk": false,
+  "valueType": "log_level",
+  "sendToClientSdk": true,
+  "environments": [
+    {
+      "id": "production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "IN_SEG",
+              "valueToMatch": {
+                "type": "string",
+                "value": "seg.8"
+              }
+            }
+          ],
+          "value": {
+            "type": "log_level",
+            "value": "WARN"
+          }
+        }
+      ]
+    }
+  ],
   "default": {
     "rules": [
-      {
-        "criteria": [
-          {
-            "operator": "PROP_LESS_THAN_OR_EQUAL",
-            "propertyName": "user.age",
-            "valueToMatch": {
-              "type": "int",
-              "value": "220"
-            }
-          }
-        ],
-        "value": {
-          "type": "weighted_values",
-          "value": {
-            "hashByPropertyName": "user.version",
-            "weightedValues": [
-              {
-                "value": {
-                  "confidential": true,
-                  "type": "provided",
-                  "value": {
-                    "lookup": "GOLD_DOUBLE",
-                    "source": "ENV_VAR"
-                  }
-                },
-                "weight": 888
-              },
-              {
-                "value": {
-                  "type": "json",
-                  "value": {}
-                },
-                "weight": 17761
-              },
-              {
-                "value": {
-                  "type": "provided",
-                  "value": {
-                    "lookup": "GOLD_LIST",
-                    "source": "OTHER"
-                  }
-                },
-                "weight": 81351
-              }
-            ]
-          }
-        }
-      },
-      {
-        "criteria": [
-          {
-            "operator": "IS_PRESENT",
-            "propertyName": "key",
-            "valueToMatch": {
-              "type": "string",
-              "value": "OPTIONS"
-            }
-          },
-          {
-            "operator": "PROP_DOES_NOT_MATCH"
-          }
-        ],
-        "value": {
-          "type": "weighted_values",
-          "value": {
-            "hashByPropertyName": "user.id",
-            "weightedValues": [
-              {
-                "value": {
-                  "confidential": true,
-                  "type": "json",
-                  "value": [
-                    "pro",
-                    7,
-                    true,
-                    null
-                  ]
-                },
-                "weight": 100000
-              }
-            ]
-          }
-        }
-      },
-      {
-        "criteria": [
-          {
-            "operator": "PROP_AFTER",
-            "propertyName": "user.a",
-            "valueToMatch": {
-              "type": "string",
-              "value": "2999-01-01T00:00:00Z"
-            }
-          },
-          {
-            "operator": "PROP_GREATER_THAN_OR_EQUAL",
-            "propertyName": "user.age",
-            "valueToMatch": {
-              "type": "int",
-              "value": "18"
-            }
-          }
-        ],
-        "value": {
-          "type": "json",
-          "value": 40
-        }
-      },
       {
         "criteria": [
           {
@@ -122,8 +36,8 @@
           }
         ],
         "value": {
-          "type": "json",
-          "value": {}
+          "type": "log_level",
+          "value": "ERROR"
         }
       }
     ]

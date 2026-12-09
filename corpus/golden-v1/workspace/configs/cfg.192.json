@@ -3,47 +3,167 @@
   "projectId": "golden",
   "key": "cfg.192",
   "type": "config",
-  "valueType": "bool",
-  "sendToClientSdk": true,
+  "valueType": "string",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "staging",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "string",
+            "value": "1577836800000"
+          }
+        }
+      ]
+    }
+  ],
   "default": {
     "rules": [
       {
         "criteria": [
           {
-            "operator": "ALWAYS_TRUE"
+            "operator": "IN_SEG",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.10"
+            }
           }
         ],
         "value": {
           "type": "weighted_values",
           "value": {
-            "hashByPropertyName": "request.method",
+            "hashByPropertyName": "plan",
             "weightedValues": [
               {
                 "value": {
-                  "type": "bool",
-                  "value": null
+                  "type": "string",
+                  "value": "enterprise"
                 },
-                "weight": 741
-              },
-              {
-                "value": {
-                  "type": "bool",
-                  "value": false
-                },
-                "weight": 741
-              },
-              {
-                "value": {
-                  "confidential": true,
-                  "type": "bool",
-                  "value": true
-                },
-                "weight": 741
+                "weight": 100000
               }
             ]
           }
         }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_IS_ONE_OF",
+            "propertyName": "user.tags",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "not-semver"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "string",
+          "value": "free"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_IS_ONE_OF",
+            "propertyName": "user.tags",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "GET",
+                "1.2.3",
+                "1.2.3"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "user.a",
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "string",
+                  "value": "GET"
+                },
+                "weight": 50713
+              },
+              {
+                "value": {
+                  "type": "string",
+                  "value": "u3"
+                },
+                "weight": 49287
+              }
+            ]
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_CONTAINS_ONE_OF",
+            "propertyName": "user.plan",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "1234567",
+                "enterprise"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "string",
+          "value": "u1"
+        }
       }
     ]
-  }
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "string",
+        "value": "enterprise"
+      }
+    },
+    {
+      "value": {
+        "type": "string",
+        "value": "free"
+      }
+    },
+    {
+      "value": {
+        "type": "string",
+        "value": "GET"
+      }
+    },
+    {
+      "value": {
+        "type": "string",
+        "value": "u3"
+      }
+    },
+    {
+      "value": {
+        "type": "string",
+        "value": "u1"
+      }
+    },
+    {
+      "value": {
+        "type": "string",
+        "value": "1577836800000"
+      }
+    }
+  ]
 }

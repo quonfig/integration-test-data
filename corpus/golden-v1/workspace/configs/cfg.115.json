@@ -1,16 +1,90 @@
 {
+  "id": "1115",
   "projectId": "golden",
   "key": "cfg.115",
   "type": "config",
-  "valueType": "bool",
-  "sendToClientSdk": true,
-  "environments": [
-    {
-      "id": "Production",
-      "rules": []
-    }
-  ],
+  "valueType": "json",
+  "sendToClientSdk": false,
   "default": {
-    "rules": []
-  }
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_CONTAINS_ONE_OF",
+            "propertyName": "user.plan",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "2.0.0-beta.1"
+              ]
+            }
+          },
+          {
+            "operator": "IN_INT_RANGE",
+            "propertyName": "user.created",
+            "valueToMatch": {
+              "type": "int_range",
+              "value": {
+                "end": 207,
+                "start": 7
+              }
+            }
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "json",
+                  "value": 92
+                },
+                "weight": 0
+              },
+              {
+                "value": {
+                  "type": "json",
+                  "value": {}
+                },
+                "weight": 100000
+              }
+            ]
+          }
+        }
+      },
+      {
+        "criteria": [],
+        "value": {
+          "type": "json",
+          "value": {}
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "json",
+          "value": {}
+        }
+      }
+    ]
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "json",
+        "value": 92
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": {}
+      }
+    }
+  ]
 }

@@ -3,72 +3,12 @@
   "projectId": "golden",
   "key": "cfg.21",
   "type": "config",
-  "valueType": "double",
+  "valueType": "int",
   "sendToClientSdk": false,
   "environments": [
     {
-      "id": "Production",
+      "id": "production",
       "rules": [
-        {
-          "criteria": [
-            {
-              "operator": "ALWAYS_TRUE",
-              "propertyName": "user.plan",
-              "valueToMatch": {
-                "type": "string",
-                "value": "2020-01-01T00:00:00Z"
-              }
-            },
-            {
-              "operator": "ALWAYS_TRUE",
-              "propertyName": "user.",
-              "valueToMatch": {
-                "type": "duration",
-                "value": "PT0.5S"
-              }
-            }
-          ],
-          "value": {
-            "type": "double",
-            "value": "1e300"
-          }
-        },
-        {
-          "criteria": [
-            {
-              "operator": "PROP_DOES_NOT_START_WITH_ONE_OF",
-              "propertyName": "request.method",
-              "valueToMatch": {
-                "type": "string_list",
-                "value": [
-                  "true",
-                  "alice@example.com"
-                ]
-              }
-            }
-          ],
-          "value": {
-            "decryptWith": "some.key",
-            "type": "double",
-            "value": "3.0"
-          }
-        },
-        {
-          "criteria": [
-            {
-              "operator": "PROP_BEFORE",
-              "propertyName": "user.plan",
-              "valueToMatch": {
-                "type": "string",
-                "value": "1.2.3"
-              }
-            }
-          ],
-          "value": {
-            "type": "double",
-            "value": "108.625"
-          }
-        },
         {
           "criteria": [
             {
@@ -76,8 +16,8 @@
             }
           ],
           "value": {
-            "type": "double",
-            "value": "3.75"
+            "type": "int",
+            "value": "9007199254740991"
           }
         }
       ]
@@ -86,10 +26,19 @@
   "default": {
     "rules": [
       {
-        "criteria": [],
+        "criteria": [
+          {
+            "operator": "PROP_SEMVER_EQUAL",
+            "propertyName": "user.plan",
+            "valueToMatch": {
+              "type": "string",
+              "value": "1.10.0"
+            }
+          }
+        ],
         "value": {
-          "type": "double",
-          "value": "3.0"
+          "type": "int",
+          "value": "164"
         }
       },
       {
@@ -99,11 +48,8 @@
           }
         ],
         "value": {
-          "type": "provided",
-          "value": {
-            "lookup": "GOLD_BOOL",
-            "source": "ENV_VAR"
-          }
+          "type": "int",
+          "value": "9007199254740991"
         }
       }
     ]

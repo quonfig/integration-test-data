@@ -3,10 +3,200 @@
   "projectId": "golden",
   "key": "cfg.132",
   "type": "config",
-  "valueType": "double",
-  "sendToClientSdk": true,
+  "valueType": "log_level",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "PROP_SEMVER_EQUAL",
+              "propertyName": "device.version",
+              "valueToMatch": {
+                "type": "string",
+                "value": "1.10.0"
+              }
+            }
+          ],
+          "value": {
+            "type": "weighted_values",
+            "value": {
+              "weightedValues": [
+                {
+                  "value": {
+                    "type": "log_level",
+                    "value": "DEBUG"
+                  },
+                  "weight": 29603
+                },
+                {
+                  "value": {
+                    "type": "log_level",
+                    "value": "ERROR"
+                  },
+                  "weight": 70397
+                }
+              ]
+            }
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "IN_SEG",
+              "valueToMatch": {
+                "type": "string",
+                "value": "seg.3"
+              }
+            }
+          ],
+          "value": {
+            "type": "log_level",
+            "value": "WARN"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            },
+            {
+              "operator": "NOT_IN_SEG",
+              "valueToMatch": {
+                "type": "string",
+                "value": "seg.4"
+              }
+            }
+          ],
+          "value": {
+            "type": "log_level",
+            "value": "FATAL"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "IN_INT_RANGE",
+              "propertyName": "device.version",
+              "valueToMatch": {
+                "type": "int_range",
+                "value": {
+                  "end": 459,
+                  "start": 18
+                }
+              }
+            },
+            {
+              "operator": "IS_PRESENT",
+              "propertyName": "user.email"
+            },
+            {
+              "operator": "PROP_SEMVER_EQUAL",
+              "propertyName": "device.version",
+              "valueToMatch": {
+                "type": "string",
+                "value": "1.2.3+build.5"
+              }
+            }
+          ],
+          "value": {
+            "confidential": true,
+            "type": "provided",
+            "value": {
+              "lookup": "GOLD_BAD_INT",
+              "source": "ENV_VAR"
+            }
+          }
+        }
+      ]
+    }
+  ],
   "default": {
     "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_DOES_NOT_END_WITH_ONE_OF",
+            "propertyName": "key",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "1234567"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "user.plan",
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "log_level",
+                  "value": "DEBUG"
+                },
+                "weight": 180
+              }
+            ]
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "IN_SEG",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.10"
+            }
+          },
+          {
+            "operator": "PROP_DOES_NOT_MATCH",
+            "propertyName": "user.tags",
+            "valueToMatch": {
+              "type": "string",
+              "value": "^(pro|free)$"
+            }
+          }
+        ],
+        "value": {
+          "type": "provided",
+          "value": {
+            "lookup": "GOLD_BAD_INT",
+            "source": "ENV_VAR"
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_GREATER_THAN_OR_EQUAL",
+            "propertyName": "quonfig.current-time",
+            "valueToMatch": {
+              "type": "int",
+              "value": "400"
+            }
+          },
+          {
+            "operator": "PROP_STARTS_WITH_ONE_OF",
+            "propertyName": "device.os",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "bob@corp.io",
+                "2.0.0"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "log_level",
+          "value": "FATAL"
+        }
+      },
       {
         "criteria": [
           {
@@ -14,12 +204,8 @@
           }
         ],
         "value": {
-          "type": "string_list",
-          "value": [
-            "2.0.0",
-            "2.0.0-beta.1",
-            "true"
-          ]
+          "type": "log_level",
+          "value": "FATAL"
         }
       }
     ]

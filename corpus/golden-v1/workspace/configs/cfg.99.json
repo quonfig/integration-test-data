@@ -3,77 +3,41 @@
   "projectId": "golden",
   "key": "cfg.99",
   "type": "config",
-  "valueType": "int",
+  "valueType": "json",
   "sendToClientSdk": false,
   "environments": [
     {
-      "id": "Production",
+      "id": "production",
       "rules": [
         {
           "criteria": [
             {
-              "operator": "NOT_IN_SEG",
-              "propertyName": "ghost.prop",
+              "operator": "PROP_IS_ONE_OF",
+              "propertyName": "org.key",
               "valueToMatch": {
-                "type": "string",
-                "value": "seg.23"
-              }
-            }
-          ],
-          "value": {
-            "type": "int",
-            "value": "9007199254740991"
-          }
-        },
-        {
-          "criteria": [
-            {
-              "operator": "ALWAYS_TRUE",
-              "propertyName": "request.status",
-              "valueToMatch": {
-                "type": "string",
-                "value": "u2"
+                "type": "string_list",
+                "value": [
+                  "1577836800000"
+                ]
               }
             },
             {
-              "operator": "PROP_GREATER_THAN",
-              "propertyName": "key",
-              "valueToMatch": {
-                "type": "double",
-                "value": "17.75"
+              "operator": "IS_NOT_PRESENT",
+              "propertyName": "user.email"
+            }
+          ],
+          "value": {
+            "type": "json",
+            "value": {
+              "a": 3,
+              "nested": {
+                "l": [
+                  "android",
+                  "GET",
+                  "not-semver"
+                ]
               }
             }
-          ],
-          "value": {
-            "type": "int",
-            "value": "9007199254740991"
-          }
-        },
-        {
-          "criteria": [
-            {
-              "operator": "HIERARCHICAL_MATCH",
-              "propertyName": "user.version",
-              "valueToMatch": {
-                "type": "string",
-                "value": "2999-01-01T00:00:00Z"
-              }
-            }
-          ],
-          "value": {
-            "type": "int",
-            "value": "9007199254740991"
-          }
-        },
-        {
-          "criteria": [
-            {
-              "operator": "ALWAYS_TRUE"
-            }
-          ],
-          "value": {
-            "type": "int",
-            "value": "not-an-int"
           }
         }
       ]
@@ -84,52 +48,194 @@
       {
         "criteria": [
           {
-            "operator": "PROP_DOES_NOT_CONTAIN_ONE_OF",
-            "propertyName": "user.email",
+            "operator": "NOT_IN_SEG",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.22"
+            }
+          },
+          {
+            "operator": "PROP_ENDS_WITH_ONE_OF",
+            "propertyName": "org.tier",
             "valueToMatch": {
               "type": "string_list",
-              "value": []
+              "value": [
+                "free",
+                "not-semver",
+                "2999-01-01T00:00:00Z"
+              ]
             }
           }
         ],
         "value": {
-          "confidential": true,
-          "type": "int",
-          "value": "12"
+          "type": "json",
+          "value": {}
         }
       },
       {
         "criteria": [
           {
-            "operator": "PROP_AFTER",
-            "propertyName": "request.status",
+            "operator": "PROP_DOES_NOT_END_WITH_ONE_OF",
+            "propertyName": "user.age",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "free",
+                "2999-01-01T00:00:00Z"
+              ]
+            }
+          },
+          {
+            "operator": "NOT_IN_SEG",
             "valueToMatch": {
               "type": "string",
-              "value": "2020-01-01T00:00:00Z"
+              "value": "seg.16"
             }
           }
         ],
         "value": {
-          "type": "bool",
-          "value": false
+          "type": "json",
+          "value": {
+            "a": 4,
+            "nested": {
+              "l": [
+                "enterprise",
+                "u1"
+              ]
+            }
+          }
         }
       },
       {
         "criteria": [
           {
-            "operator": "PROP_DOES_NOT_MATCH",
-            "propertyName": "quonfig.current-time",
+            "operator": "PROP_GREATER_THAN_OR_EQUAL",
+            "propertyName": "org.key",
             "valueToMatch": {
-              "type": "string",
-              "value": "("
+              "type": "int",
+              "value": "404"
             }
           }
         ],
         "value": {
-          "type": "int",
-          "value": "91"
+          "type": "json",
+          "value": {
+            "a": 2,
+            "nested": {
+              "l": []
+            }
+          }
+        }
+      },
+      {
+        "criteria": [],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "user.email",
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "json",
+                  "value": {
+                    "a": 1,
+                    "nested": {
+                      "l": [
+                        "2999-01-01T00:00:00Z"
+                      ]
+                    }
+                  }
+                },
+                "weight": 62058
+              },
+              {
+                "value": {
+                  "type": "json",
+                  "value": [
+                    "2.0.0-beta.1",
+                    1,
+                    true,
+                    null
+                  ]
+                },
+                "weight": 37942
+              }
+            ]
+          }
         }
       }
     ]
-  }
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "json",
+        "value": {}
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": {
+          "a": 4,
+          "nested": {
+            "l": [
+              "enterprise",
+              "u1"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": {
+          "a": 2,
+          "nested": {
+            "l": []
+          }
+        }
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": {
+          "a": 1,
+          "nested": {
+            "l": [
+              "2999-01-01T00:00:00Z"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": [
+          "2.0.0-beta.1",
+          1,
+          true,
+          null
+        ]
+      }
+    },
+    {
+      "value": {
+        "type": "json",
+        "value": {
+          "a": 3,
+          "nested": {
+            "l": [
+              "android",
+              "GET",
+              "not-semver"
+            ]
+          }
+        }
+      }
+    }
+  ]
 }

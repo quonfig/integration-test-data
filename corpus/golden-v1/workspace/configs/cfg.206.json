@@ -3,9 +3,110 @@
   "projectId": "golden",
   "key": "cfg.206",
   "type": "config",
-  "valueType": "bool",
-  "sendToClientSdk": false,
+  "valueType": "string",
+  "sendToClientSdk": true,
+  "environments": [
+    {
+      "id": "production",
+      "rules": [
+        {
+          "criteria": [],
+          "value": {
+            "type": "string",
+            "value": "u3"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "provided",
+            "value": {
+              "lookup": "GOLD_MISSING",
+              "source": "ENV_VAR"
+            }
+          }
+        }
+      ]
+    }
+  ],
   "default": {
-    "rules": []
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_GREATER_THAN_OR_EQUAL",
+            "propertyName": "user.age",
+            "valueToMatch": {
+              "type": "int",
+              "value": "148"
+            }
+          }
+        ],
+        "value": {
+          "type": "string",
+          "value": "1577836800000"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_SEMVER_GREATER_THAN",
+            "propertyName": "reforge.current-time",
+            "valueToMatch": {
+              "type": "string",
+              "value": "1.10.0"
+            }
+          }
+        ],
+        "value": {
+          "type": "string",
+          "value": "android"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_IS_NOT_ONE_OF",
+            "propertyName": "user.a.b",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "not-semver"
+              ]
+            }
+          },
+          {
+            "operator": "IN_SEG",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.0"
+            }
+          },
+          {
+            "operator": "IS_PRESENT",
+            "propertyName": "org.key"
+          }
+        ],
+        "value": {
+          "type": "string",
+          "value": "2020-01-01T00:00:00Z"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "string",
+          "value": "free"
+        }
+      }
+    ]
   }
 }

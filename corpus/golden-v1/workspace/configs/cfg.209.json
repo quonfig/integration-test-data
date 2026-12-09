@@ -3,67 +3,71 @@
   "projectId": "golden",
   "key": "cfg.209",
   "type": "config",
-  "valueType": "string_list",
+  "valueType": "bool",
   "sendToClientSdk": false,
   "default": {
     "rules": [
       {
         "criteria": [
           {
-            "operator": "PROP_MATCHES",
-            "propertyName": "org.id"
-          },
-          {
-            "operator": "PROP_MATCHES",
-            "propertyName": "user.id",
+            "operator": "PROP_IS_NOT_ONE_OF",
+            "propertyName": "request.status",
             "valueToMatch": {
-              "type": "string",
-              "value": ".*@example\\.com"
+              "type": "string_list",
+              "value": [
+                "",
+                "android",
+                "1577836800000"
+              ]
             }
           }
         ],
         "value": {
-          "type": "string_list",
-          "value": null
+          "type": "bool",
+          "value": true
         }
       },
       {
         "criteria": [
           {
-            "operator": "ALWAYS_TRUE"
+            "operator": "PROP_GREATER_THAN",
+            "propertyName": "quonfig.current-time",
+            "valueToMatch": {
+              "type": "int",
+              "value": "18"
+            }
+          },
+          {
+            "operator": "PROP_CONTAINS_ONE_OF",
+            "propertyName": "user.plan",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "OPTIONS",
+                "bob@corp.io"
+              ]
+            }
           }
         ],
         "value": {
-          "type": "weighted_values",
-          "value": {
-            "hashByPropertyName": "user.plan",
-            "weightedValues": [
-              {
-                "value": {
-                  "type": "string_list",
-                  "value": [
-                    "1.2.3",
-                    "GET"
-                  ]
-                },
-                "weight": 582
-              },
-              {
-                "value": {
-                  "type": "log_level",
-                  "value": "INFO"
-                },
-                "weight": 582
-              },
-              {
-                "value": {
-                  "type": "string_list",
-                  "value": null
-                },
-                "weight": 582
-              }
-            ]
+          "type": "bool",
+          "value": false
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_AFTER",
+            "propertyName": "org.key",
+            "valueToMatch": {
+              "type": "string",
+              "value": "2999-01-01T00:00:00Z"
+            }
           }
+        ],
+        "value": {
+          "type": "bool",
+          "value": true
         }
       }
     ]

@@ -3,77 +3,46 @@
   "projectId": "golden",
   "key": "cfg.214",
   "type": "config",
-  "valueType": "bool",
+  "valueType": "log_level",
   "sendToClientSdk": false,
   "environments": [
     {
-      "id": "Staging",
+      "id": "production",
       "rules": [
         {
           "criteria": [
             {
               "operator": "PROP_IS_ONE_OF",
-              "propertyName": "user.tags",
+              "propertyName": "user.plan",
               "valueToMatch": {
                 "type": "string_list",
                 "value": [
-                  "u1",
-                  "u1",
-                  "android"
+                  "2020-01-01T00:00:00Z",
+                  "1.2.3"
                 ]
               }
-            },
-            {
-              "operator": "NOT_IN_SEG",
-              "propertyName": "user.plan",
-              "valueToMatch": {
-                "type": "string",
-                "value": "seg.5"
-              }
             }
           ],
           "value": {
-            "type": "provided",
+            "type": "weighted_values",
             "value": {
-              "lookup": "GOLD_LIST",
-              "source": "ENV_VAR"
-            }
-          }
-        },
-        {
-          "criteria": [
-            {
-              "operator": "PROP_IS_ONE_OF",
-              "propertyName": "key",
-              "valueToMatch": {
-                "type": "string_list",
-                "value": []
-              }
-            }
-          ],
-          "value": {
-            "type": "bool",
-            "value": true
-          }
-        },
-        {
-          "criteria": [
-            {
-              "operator": "PROP_MATCHES",
-              "propertyName": "quonfig.current-time",
-              "valueToMatch": {
-                "confidential": true,
-                "type": "provided",
-                "value": {
-                  "lookup": "GOLD_BOOL",
-                  "source": "OTHER"
+              "weightedValues": [
+                {
+                  "value": {
+                    "type": "log_level",
+                    "value": "TRACE"
+                  },
+                  "weight": 100000
                 }
-              }
+              ]
             }
-          ],
+          }
+        },
+        {
+          "criteria": [],
           "value": {
-            "type": "bool",
-            "value": false
+            "type": "log_level",
+            "value": "FATAL"
           }
         },
         {
@@ -83,8 +52,8 @@
             }
           ],
           "value": {
-            "type": "bool",
-            "value": false
+            "type": "log_level",
+            "value": "INFO"
           }
         }
       ]
@@ -95,29 +64,101 @@
       {
         "criteria": [
           {
-            "operator": "IN_SEG",
-            "propertyName": "user.a.b",
+            "operator": "PROP_GREATER_THAN_OR_EQUAL",
+            "propertyName": "user.age",
+            "valueToMatch": {
+              "type": "int",
+              "value": "491"
+            }
+          },
+          {
+            "operator": "PROP_DOES_NOT_MATCH",
+            "propertyName": "ghost.prop",
             "valueToMatch": {
               "type": "string",
-              "value": "seg.3"
+              "value": "pro|free"
             }
           }
         ],
         "value": {
-          "confidential": true,
-          "type": "bool",
-          "value": false
+          "type": "log_level",
+          "value": "ERROR"
         }
       },
       {
         "criteria": [
           {
-            "operator": "ALWAYS_TRUE"
+            "operator": "PROP_SEMVER_LESS_THAN",
+            "propertyName": "user.version",
+            "valueToMatch": {
+              "type": "string",
+              "value": "2.0.0-beta.1"
+            }
           }
         ],
         "value": {
-          "type": "bool",
-          "value": true
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "request.method",
+            "weightedValues": [
+              {
+                "value": {
+                  "confidential": true,
+                  "type": "log_level",
+                  "value": "WARN"
+                },
+                "weight": 66255
+              },
+              {
+                "value": {
+                  "type": "log_level",
+                  "value": "TRACE"
+                },
+                "weight": 0
+              },
+              {
+                "value": {
+                  "type": "log_level",
+                  "value": "FATAL"
+                },
+                "weight": 33745
+              }
+            ]
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_GREATER_THAN_OR_EQUAL",
+            "propertyName": "request.status",
+            "valueToMatch": {
+              "type": "double",
+              "value": "7.25"
+            }
+          },
+          {
+            "operator": "IN_SEG",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.0"
+            }
+          },
+          {
+            "operator": "PROP_GREATER_THAN_OR_EQUAL",
+            "propertyName": "request.status",
+            "valueToMatch": {
+              "type": "double",
+              "value": "399.5"
+            }
+          }
+        ],
+        "value": {
+          "type": "provided",
+          "value": {
+            "lookup": "GOLD_JSON",
+            "source": "ENV_VAR"
+          }
         }
       }
     ]

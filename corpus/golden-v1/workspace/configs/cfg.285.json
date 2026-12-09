@@ -3,51 +3,95 @@
   "projectId": "golden",
   "key": "cfg.285",
   "type": "config",
-  "valueType": "bool",
-  "sendToClientSdk": false,
+  "valueType": "duration",
+  "sendToClientSdk": true,
+  "environments": [
+    {
+      "id": "production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "PROP_GREATER_THAN_OR_EQUAL",
+              "propertyName": "plan",
+              "valueToMatch": {
+                "type": "int",
+                "value": "500"
+              }
+            },
+            {
+              "operator": "PROP_IS_ONE_OF",
+              "propertyName": "device.os",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "u3"
+                ]
+              }
+            }
+          ],
+          "value": {
+            "type": "duration",
+            "value": "P1D"
+          }
+        }
+      ]
+    }
+  ],
   "default": {
     "rules": [
       {
         "criteria": [
           {
-            "operator": "PROP_SEMVER_LESS_THAN",
-            "propertyName": "user.version",
-            "valueToMatch": {
-              "type": "string",
-              "value": "2.0.0-beta.1"
-            }
-          },
-          {
-            "operator": "IS_NOT_PRESENT",
-            "propertyName": "user.a.b",
-            "valueToMatch": {
-              "type": "string",
-              "value": "u2"
-            }
-          }
-        ],
-        "value": {
-          "type": "json",
-          "value": {}
-        }
-      },
-      {
-        "criteria": [
-          {
-            "operator": "PROP_STARTS_WITH_ONE_OF",
-            "propertyName": "request.method",
+            "operator": "PROP_IS_ONE_OF",
+            "propertyName": "user.tags",
             "valueToMatch": {
               "type": "string_list",
               "value": [
-                "pro",
-                "android"
+                "1577836800000",
+                "pro"
               ]
             }
           }
         ],
         "value": {
-          "type": "bool",
-          "value": false
+          "type": "duration",
+          "value": "PT1H30M"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_IS_NOT_ONE_OF",
+            "propertyName": "device.os",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "2.0.0-beta.1",
+                "2.0.0"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "duration",
+          "value": "PT1H30M"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_GREATER_THAN_OR_EQUAL",
+            "propertyName": "user.a.b",
+            "valueToMatch": {
+              "type": "double",
+              "value": "18.25"
+            }
+          }
+        ],
+        "value": {
+          "type": "duration",
+          "value": "PT0.5S"
         }
       },
       {
@@ -57,8 +101,8 @@
           }
         ],
         "value": {
-          "type": "bool",
-          "value": false
+          "type": "duration",
+          "value": "PT0.5S"
         }
       }
     ]

@@ -3,49 +3,77 @@
   "projectId": "golden",
   "key": "cfg.318",
   "type": "config",
-  "valueType": "bool",
+  "valueType": "json",
   "sendToClientSdk": false,
-  "environments": [
-    {
-      "id": "Production",
-      "rules": [
-        {
-          "criteria": [
-            {
-              "operator": "ALWAYS_TRUE"
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_SEMVER_LESS_THAN",
+            "propertyName": "device.version",
+            "valueToMatch": {
+              "type": "string",
+              "value": "1.10.0"
             }
-          ],
+          }
+        ],
+        "value": {
+          "type": "json",
           "value": {
-            "type": "weighted_values",
-            "value": {
-              "weightedValues": [
-                {
-                  "value": {
-                    "type": "bool",
-                    "value": false
-                  },
-                  "weight": 731
-                },
-                {
-                  "value": {
-                    "confidential": true,
-                    "type": "provided",
-                    "value": {
-                      "lookup": "GOLD_DOUBLE",
-                      "source": "ENV_VAR"
-                    }
-                  },
-                  "weight": 731
-                }
+            "a": 1,
+            "nested": {
+              "l": [
+                "android",
+                "1577836800000",
+                "1.2.3"
               ]
             }
           }
         }
-      ]
-    }
-  ],
-  "default": {
-    "rules": [
+      },
+      {
+        "criteria": [],
+        "value": {
+          "type": "json",
+          "value": [
+            "android",
+            6,
+            true,
+            null
+          ]
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_GREATER_THAN",
+            "propertyName": "org.tier",
+            "valueToMatch": {
+              "type": "int",
+              "value": "17"
+            }
+          },
+          {
+            "operator": "IN_SEG",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.17"
+            }
+          }
+        ],
+        "value": {
+          "type": "json",
+          "value": {
+            "a": 4,
+            "nested": {
+              "l": [
+                "1234567"
+              ]
+            }
+          }
+        }
+      },
       {
         "criteria": [
           {
@@ -53,12 +81,8 @@
           }
         ],
         "value": {
-          "confidential": true,
-          "type": "provided",
-          "value": {
-            "lookup": "GOLD_DOUBLE",
-            "source": "OTHER"
-          }
+          "type": "json",
+          "value": 22
         }
       }
     ]

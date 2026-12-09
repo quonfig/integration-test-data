@@ -1,0 +1,235 @@
+{
+  "id": "1039",
+  "projectId": "golden",
+  "key": "cfg.39",
+  "type": "config",
+  "valueType": "string",
+  "sendToClientSdk": true,
+  "environments": [
+    {
+      "id": "production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "PROP_GREATER_THAN_OR_EQUAL",
+              "propertyName": "user.age",
+              "valueToMatch": {
+                "type": "int",
+                "value": "256"
+              }
+            }
+          ],
+          "value": {
+            "type": "provided",
+            "value": {
+              "lookup": "GOLD_DOUBLE",
+              "source": "ENV_VAR"
+            }
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "string",
+            "value": "2.0.0-beta.1"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "weighted_values",
+            "value": {
+              "hashByPropertyName": "request.method",
+              "weightedValues": [
+                {
+                  "value": {
+                    "type": "string",
+                    "value": "2.0.0-beta.1"
+                  },
+                  "weight": 547
+                },
+                {
+                  "value": {
+                    "type": "string",
+                    "value": "not-semver"
+                  },
+                  "weight": 547
+                },
+                {
+                  "value": {
+                    "type": "string",
+                    "value": "OPTIONS"
+                  },
+                  "weight": 547
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_IS_ONE_OF",
+            "propertyName": "request.method",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "android",
+                "2020-01-01T00:00:00Z",
+                "u1"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "string",
+          "value": "u1"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          },
+          {
+            "operator": "PROP_DOES_NOT_END_WITH_ONE_OF",
+            "propertyName": "user.version",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "true",
+                "u1",
+                "2.0.0-beta.1"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "string",
+          "value": "u2"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_IS_ONE_OF",
+            "propertyName": "user.tags",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "ios"
+              ]
+            }
+          },
+          {
+            "operator": "PROP_IS_NOT_ONE_OF",
+            "propertyName": "user.created",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "u3"
+              ]
+            }
+          },
+          {
+            "operator": "IS_PRESENT",
+            "propertyName": "org.key"
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "device.version",
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "string",
+                  "value": "enterprise"
+                },
+                "weight": 169
+              },
+              {
+                "value": {
+                  "type": "string",
+                  "value": "alice@example.com"
+                },
+                "weight": 169
+              },
+              {
+                "value": {
+                  "type": "string",
+                  "value": "2020-01-01T00:00:00Z"
+                },
+                "weight": 169
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "string",
+        "value": "u1"
+      }
+    },
+    {
+      "value": {
+        "type": "string",
+        "value": "u2"
+      }
+    },
+    {
+      "value": {
+        "type": "string",
+        "value": "enterprise"
+      }
+    },
+    {
+      "value": {
+        "type": "string",
+        "value": "alice@example.com"
+      }
+    },
+    {
+      "value": {
+        "type": "string",
+        "value": "2020-01-01T00:00:00Z"
+      }
+    },
+    {
+      "value": {
+        "type": "string",
+        "value": "2.0.0-beta.1"
+      }
+    },
+    {
+      "value": {
+        "type": "string",
+        "value": "not-semver"
+      }
+    },
+    {
+      "value": {
+        "type": "string",
+        "value": "OPTIONS"
+      }
+    }
+  ]
+}

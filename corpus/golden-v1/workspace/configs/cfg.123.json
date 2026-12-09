@@ -3,16 +3,47 @@
   "projectId": "golden",
   "key": "cfg.123",
   "type": "config",
-  "valueType": "string",
+  "valueType": "double",
   "sendToClientSdk": false,
   "environments": [
     {
-      "id": "Production",
+      "id": "production",
       "rules": [
         {
           "criteria": [
             {
-              "operator": "ALWAYS_TRUE"
+              "operator": "PROP_LESS_THAN",
+              "propertyName": "user.age",
+              "valueToMatch": {
+                "type": "int",
+                "value": "100"
+              }
+            }
+          ],
+          "value": {
+            "type": "double",
+            "value": "92.5"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_SEMVER_EQUAL",
+              "propertyName": "user.version",
+              "valueToMatch": {
+                "type": "string",
+                "value": "2.0.0-rc.1"
+              }
+            },
+            {
+              "operator": "PROP_IS_NOT_ONE_OF",
+              "propertyName": "user.id",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "ios"
+                ]
+              }
             }
           ],
           "value": {
@@ -21,6 +52,48 @@
               "lookup": "GOLD_BOOL",
               "source": "ENV_VAR"
             }
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            },
+            {
+              "operator": "PROP_IS_ONE_OF",
+              "propertyName": "device.os",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "OPTIONS",
+                  "alice@example.com",
+                  "1.2.3"
+                ]
+              }
+            },
+            {
+              "operator": "PROP_SEMVER_GREATER_THAN",
+              "propertyName": "user.version",
+              "valueToMatch": {
+                "type": "string",
+                "value": "2.0.0-rc.1"
+              }
+            }
+          ],
+          "value": {
+            "type": "double",
+            "value": "3.0"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "double",
+            "value": "55.625"
           }
         }
       ]
@@ -31,12 +104,28 @@
       {
         "criteria": [
           {
+            "operator": "PROP_GREATER_THAN",
+            "propertyName": "org.tier",
+            "valueToMatch": {
+              "type": "int",
+              "value": "254"
+            }
+          }
+        ],
+        "value": {
+          "type": "double",
+          "value": "59.5"
+        }
+      },
+      {
+        "criteria": [
+          {
             "operator": "ALWAYS_TRUE"
           }
         ],
         "value": {
-          "type": "string",
-          "value": "true"
+          "type": "double",
+          "value": "3.0"
         }
       }
     ]

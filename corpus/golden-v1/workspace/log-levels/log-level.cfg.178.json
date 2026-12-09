@@ -1,0 +1,161 @@
+{
+  "id": "1178",
+  "projectId": "golden",
+  "key": "log-level.cfg.178",
+  "type": "log_level",
+  "valueType": "log_level",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "staging",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "PROP_DOES_NOT_MATCH",
+              "propertyName": "user.plan",
+              "valueToMatch": {
+                "type": "string",
+                "value": "pro|free"
+              }
+            }
+          ],
+          "value": {
+            "type": "weighted_values",
+            "value": {
+              "hashByPropertyName": "org.tier",
+              "weightedValues": [
+                {
+                  "value": {
+                    "type": "log_level",
+                    "value": "TRACE"
+                  },
+                  "weight": 343
+                },
+                {
+                  "value": {
+                    "type": "log_level",
+                    "value": "TRACE"
+                  },
+                  "weight": 343
+                },
+                {
+                  "value": {
+                    "type": "log_level",
+                    "value": "DEBUG"
+                  },
+                  "weight": 343
+                }
+              ]
+            }
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "IS_PRESENT",
+              "propertyName": "device.os"
+            }
+          ],
+          "value": {
+            "type": "log_level",
+            "value": "FATAL"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_IS_NOT_ONE_OF",
+              "propertyName": "request.method",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "bob@corp.io"
+                ]
+              }
+            },
+            {
+              "operator": "PROP_IS_ONE_OF",
+              "propertyName": "device.os",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "OPTIONS",
+                  "u2",
+                  "42"
+                ]
+              }
+            }
+          ],
+          "value": {
+            "type": "weighted_values",
+            "value": {
+              "hashByPropertyName": "org.tier",
+              "weightedValues": [
+                {
+                  "value": {
+                    "type": "log_level",
+                    "value": "TRACE"
+                  },
+                  "weight": 378
+                },
+                {
+                  "value": {
+                    "type": "log_level",
+                    "value": "TRACE"
+                  },
+                  "weight": 378
+                }
+              ]
+            }
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "log_level",
+            "value": "TRACE"
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_SEMVER_EQUAL",
+            "propertyName": "ghost.prop",
+            "valueToMatch": {
+              "type": "string",
+              "value": "1.10.0"
+            }
+          }
+        ],
+        "value": {
+          "type": "provided",
+          "value": {
+            "lookup": "GOLD_DOUBLE",
+            "source": "ENV_VAR"
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "log_level",
+          "value": "TRACE"
+        }
+      }
+    ]
+  }
+}

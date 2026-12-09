@@ -8,18 +8,19 @@
   "default": {
     "rules": [
       {
+        "criteria": [],
+        "value": {
+          "type": "bool",
+          "value": true
+        }
+      },
+      {
         "criteria": [
           {
-            "operator": "PROP_LESS_THAN_OR_EQUAL",
-            "propertyName": "request.status",
-            "valueToMatch": {
-              "type": "double",
-              "value": "18.25"
-            }
+            "operator": "ALWAYS_TRUE"
           }
         ],
         "value": {
-          "decryptWith": "some.key",
           "type": "bool",
           "value": true
         }

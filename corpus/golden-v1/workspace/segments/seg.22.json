@@ -10,22 +10,6 @@
       {
         "criteria": [
           {
-            "operator": "PROP_SEMVER_GREATER_THAN",
-            "propertyName": "user.version",
-            "valueToMatch": {
-              "type": "string",
-              "value": "not-semver"
-            }
-          }
-        ],
-        "value": {
-          "type": "bool",
-          "value": false
-        }
-      },
-      {
-        "criteria": [
-          {
             "operator": "ALWAYS_TRUE"
           }
         ],

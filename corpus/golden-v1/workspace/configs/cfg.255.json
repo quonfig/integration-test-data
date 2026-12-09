@@ -1,0 +1,112 @@
+{
+  "id": "1255",
+  "projectId": "golden",
+  "key": "cfg.255",
+  "type": "config",
+  "valueType": "log_level",
+  "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "PROP_LESS_THAN_OR_EQUAL",
+              "propertyName": "request.status",
+              "valueToMatch": {
+                "type": "double",
+                "value": "18.25"
+              }
+            }
+          ],
+          "value": {
+            "type": "log_level",
+            "value": "TRACE"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "IS_PRESENT",
+              "propertyName": "device.os"
+            },
+            {
+              "operator": "PROP_DOES_NOT_MATCH",
+              "propertyName": "org.tier",
+              "valueToMatch": {
+                "type": "string",
+                "value": ""
+              }
+            }
+          ],
+          "value": {
+            "confidential": true,
+            "type": "provided",
+            "value": {
+              "lookup": "GOLD_MISSING",
+              "source": "ENV_VAR"
+            }
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_GREATER_THAN_OR_EQUAL",
+              "propertyName": "user.age",
+              "valueToMatch": {
+                "type": "double",
+                "value": "27.75"
+              }
+            },
+            {
+              "operator": "PROP_IS_NOT_ONE_OF",
+              "propertyName": "org.id",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "2020-01-01T00:00:00Z",
+                  "",
+                  "true"
+                ]
+              }
+            }
+          ],
+          "value": {
+            "type": "log_level",
+            "value": "WARN"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "provided",
+            "value": {
+              "lookup": "GOLD_STR",
+              "source": "ENV_VAR"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "log_level",
+          "value": "WARN"
+        }
+      }
+    ]
+  }
+}

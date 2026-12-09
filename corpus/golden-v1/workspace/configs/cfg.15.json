@@ -1,49 +1,39 @@
 {
+  "id": "1015",
   "projectId": "golden",
   "key": "cfg.15",
   "type": "config",
-  "valueType": "json",
-  "sendToClientSdk": true,
+  "valueType": "int",
+  "sendToClientSdk": false,
   "environments": [
     {
-      "id": "Production",
+      "id": "production",
       "rules": [
         {
           "criteria": [
             {
-              "operator": "PROP_IS_NOT_ONE_OF",
-              "propertyName": "user.tags",
+              "operator": "PROP_GREATER_THAN",
+              "propertyName": "request.status",
               "valueToMatch": {
-                "type": "string_list",
-                "value": []
+                "type": "int",
+                "value": "17"
               }
+            },
+            {
+              "operator": "ALWAYS_TRUE"
             }
           ],
           "value": {
-            "decryptWith": "some.key",
-            "type": "json",
-            "value": {}
+            "confidential": true,
+            "type": "provided",
+            "value": {
+              "lookup": "GOLD_STR",
+              "source": "ENV_VAR"
+            }
           }
         },
         {
           "criteria": [],
-          "value": {
-            "decryptWith": "some.key",
-            "type": "duration",
-            "value": "P1D"
-          }
-        },
-        {
-          "criteria": [
-            {
-              "operator": "PROP_STARTS_WITH_ONE_OF",
-              "propertyName": "device.os",
-              "valueToMatch": {
-                "type": "string_list",
-                "value": []
-              }
-            }
-          ],
           "value": {
             "type": "weighted_values",
             "value": {
@@ -51,34 +41,10 @@
                 {
                   "value": {
                     "confidential": true,
-                    "type": "provided",
-                    "value": {
-                      "lookup": "GOLD_MISSING",
-                      "source": "ENV_VAR"
-                    }
+                    "type": "int",
+                    "value": "135"
                   },
-                  "weight": 45941
-                },
-                {
-                  "value": {
-                    "type": "json",
-                    "value": {
-                      "a": 1,
-                      "nested": {
-                        "l": [
-                          "enterprise"
-                        ]
-                      }
-                    }
-                  },
-                  "weight": 32159
-                },
-                {
-                  "value": {
-                    "type": "json",
-                    "value": 6
-                  },
-                  "weight": 21900
+                  "weight": 100000
                 }
               ]
             }
@@ -87,12 +53,38 @@
         {
           "criteria": [
             {
-              "operator": "ALWAYS_TRUE"
+              "operator": "PROP_DOES_NOT_START_WITH_ONE_OF",
+              "propertyName": "user.email",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "OPTIONS"
+                ]
+              }
+            },
+            {
+              "operator": "PROP_SEMVER_LESS_THAN",
+              "propertyName": "org.key",
+              "valueToMatch": {
+                "type": "string",
+                "value": "1.2.3"
+              }
             }
           ],
           "value": {
-            "type": "json",
-            "value": 54
+            "type": "weighted_values",
+            "value": {
+              "hashByPropertyName": "user.version",
+              "weightedValues": [
+                {
+                  "value": {
+                    "type": "int",
+                    "value": "-7"
+                  },
+                  "weight": 587
+                }
+              ]
+            }
           }
         }
       ]
@@ -101,33 +93,56 @@
   "default": {
     "rules": [
       {
-        "criteria": [
-          {
-            "operator": "ALWAYS_TRUE"
-          }
-        ],
+        "criteria": [],
         "value": {
           "type": "weighted_values",
           "value": {
+            "hashByPropertyName": "user.email",
             "weightedValues": [
               {
                 "value": {
-                  "type": "json",
-                  "value": {}
+                  "type": "int",
+                  "value": "9007199254740991"
                 },
-                "weight": 32
+                "weight": 89870
               },
               {
                 "value": {
-                  "type": "string_list",
-                  "value": []
+                  "type": "int",
+                  "value": "262"
                 },
-                "weight": 32
+                "weight": 10130
               }
             ]
           }
         }
       }
     ]
-  }
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "int",
+        "value": "9007199254740991"
+      }
+    },
+    {
+      "value": {
+        "type": "int",
+        "value": "262"
+      }
+    },
+    {
+      "value": {
+        "type": "int",
+        "value": "135"
+      }
+    },
+    {
+      "value": {
+        "type": "int",
+        "value": "-7"
+      }
+    }
+  ]
 }

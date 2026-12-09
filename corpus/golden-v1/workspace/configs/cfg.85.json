@@ -3,15 +3,29 @@
   "projectId": "golden",
   "key": "cfg.85",
   "type": "config",
-  "valueType": "string",
+  "valueType": "duration",
   "sendToClientSdk": false,
-  "environments": [
-    {
-      "id": "Production",
-      "rules": []
-    }
-  ],
   "default": {
-    "rules": []
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "IN_INT_RANGE",
+            "propertyName": "request.status",
+            "valueToMatch": {
+              "type": "int_range",
+              "value": {
+                "start": 40
+              }
+            }
+          }
+        ],
+        "value": {
+          "confidential": true,
+          "type": "duration",
+          "value": "PT0.5S"
+        }
+      }
+    ]
   }
 }

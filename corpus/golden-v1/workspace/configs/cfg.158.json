@@ -3,34 +3,117 @@
   "projectId": "golden",
   "key": "cfg.158",
   "type": "config",
-  "valueType": "log_level",
+  "valueType": "string",
   "sendToClientSdk": false,
+  "environments": [
+    {
+      "id": "production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "PROP_IS_ONE_OF",
+              "propertyName": "device.os",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "u1",
+                  "OPTIONS",
+                  "GET"
+                ]
+              }
+            },
+            {
+              "operator": "IN_SEG",
+              "valueToMatch": {
+                "type": "string",
+                "value": "seg.17"
+              }
+            }
+          ],
+          "value": {
+            "type": "string",
+            "value": "42"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_BEFORE",
+              "propertyName": "user.created",
+              "valueToMatch": {
+                "type": "int",
+                "value": "1577836800000"
+              }
+            },
+            {
+              "operator": "PROP_STARTS_WITH_ONE_OF",
+              "propertyName": "device.os",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "bob@corp.io",
+                  "bob@corp.io"
+                ]
+              }
+            },
+            {
+              "operator": "PROP_IS_ONE_OF",
+              "propertyName": "ghost.prop",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "2999-01-01T00:00:00Z",
+                  "true",
+                  "alice@example.com"
+                ]
+              }
+            }
+          ],
+          "value": {
+            "type": "string",
+            "value": "2.0.0-beta.1"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "string",
+            "value": ""
+          }
+        }
+      ]
+    }
+  ],
   "default": {
     "rules": [
       {
         "criteria": [
           {
-            "operator": "PROP_GREATER_THAN",
-            "propertyName": "request.status",
-            "valueToMatch": {
-              "type": "double",
-              "value": "18.25"
-            }
-          },
-          {
-            "operator": "PROP_IS_NOT_ONE_OF",
-            "propertyName": "plan",
+            "operator": "PROP_IS_ONE_OF",
+            "propertyName": "org.key",
             "valueToMatch": {
               "type": "string_list",
               "value": [
-                "2020-01-01T00:00:00Z"
+                "pro"
               ]
+            }
+          },
+          {
+            "operator": "IN_SEG",
+            "valueToMatch": {
+              "type": "string",
+              "value": "seg.8"
             }
           }
         ],
         "value": {
-          "type": "log_level",
-          "value": "ERROR"
+          "type": "string",
+          "value": "1234567"
         }
       },
       {
@@ -40,8 +123,8 @@
           }
         ],
         "value": {
-          "type": "log_level",
-          "value": "FATAL"
+          "type": "string",
+          "value": "enterprise"
         }
       }
     ]

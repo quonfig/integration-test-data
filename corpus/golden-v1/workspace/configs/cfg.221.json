@@ -3,40 +3,32 @@
   "projectId": "golden",
   "key": "cfg.221",
   "type": "config",
-  "valueType": "double",
+  "valueType": "int",
   "sendToClientSdk": false,
   "environments": [
     {
-      "id": "Staging",
+      "id": "production",
       "rules": [
         {
           "criteria": [
             {
-              "operator": "IS_PRESENT",
-              "propertyName": "ghost.prop"
+              "operator": "PROP_DOES_NOT_START_WITH_ONE_OF",
+              "propertyName": "org.id",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "u2"
+                ]
+              }
             }
           ],
           "value": {
-            "type": "double",
-            "value": "2.5"
-          }
-        },
-        {
-          "criteria": [],
-          "value": {
-            "type": "double",
-            "value": "1e300"
-          }
-        },
-        {
-          "criteria": [
-            {
-              "operator": "ALWAYS_TRUE"
+            "confidential": true,
+            "type": "provided",
+            "value": {
+              "lookup": "GOLD_LIST",
+              "source": "ENV_VAR"
             }
-          ],
-          "value": {
-            "type": "double",
-            "value": "58.625"
           }
         }
       ]
@@ -47,13 +39,64 @@
       {
         "criteria": [
           {
-            "operator": "PROP_SEMVER_EQUAL",
-            "propertyName": "device.version"
+            "operator": "IS_NOT_PRESENT",
+            "propertyName": "user.id"
+          },
+          {
+            "operator": "PROP_GREATER_THAN",
+            "propertyName": "user.age",
+            "valueToMatch": {
+              "type": "int",
+              "value": "575"
+            }
+          },
+          {
+            "operator": "IN_INT_RANGE",
+            "propertyName": "request.status",
+            "valueToMatch": {
+              "type": "int_range",
+              "value": {
+                "end": 494,
+                "start": 48
+              }
+            }
           }
         ],
         "value": {
-          "type": "double",
-          "value": null
+          "type": "provided",
+          "value": {
+            "lookup": "GOLD_INT",
+            "source": "ENV_VAR"
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_IS_ONE_OF",
+            "propertyName": "user.created",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "bob@corp.io"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "int",
+          "value": "161"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "int",
+          "value": "12"
         }
       }
     ]

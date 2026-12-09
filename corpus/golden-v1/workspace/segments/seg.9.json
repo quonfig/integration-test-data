@@ -10,20 +10,22 @@
       {
         "criteria": [
           {
-            "operator": "PROP_GREATER_THAN_OR_EQUAL",
-            "propertyName": "user.plan",
+            "operator": "ALWAYS_TRUE"
+          },
+          {
+            "operator": "IN_INT_RANGE",
+            "propertyName": "user.id",
             "valueToMatch": {
-              "type": "double",
-              "value": "18.25"
+              "type": "int_range",
+              "value": {
+                "end": 174,
+                "start": 4
+              }
             }
           },
           {
-            "operator": "PROP_DOES_NOT_START_WITH_ONE_OF",
-            "propertyName": "org.tier",
-            "valueToMatch": {
-              "type": "string_list",
-              "value": []
-            }
+            "operator": "IS_NOT_PRESENT",
+            "propertyName": "org.key"
           }
         ],
         "value": {
@@ -34,24 +36,75 @@
       {
         "criteria": [
           {
-            "operator": "IN_SEG",
+            "operator": "PROP_IS_ONE_OF",
+            "propertyName": "org.tier",
             "valueToMatch": {
-              "type": "string",
-              "value": "seg.22"
+              "type": "string_list",
+              "value": [
+                "2020-01-01T00:00:00Z",
+                "42"
+              ]
             }
           },
           {
-            "operator": "IN_SEG",
-            "propertyName": "org.tier",
+            "operator": "PROP_DOES_NOT_MATCH",
+            "propertyName": "org.id",
             "valueToMatch": {
               "type": "string",
-              "value": "seg.8"
+              "value": ""
             }
           }
         ],
         "value": {
-          "type": "bool",
-          "value": true
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "user.version",
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "bool",
+                  "value": false
+                },
+                "weight": 89165
+              },
+              {
+                "value": {
+                  "type": "bool",
+                  "value": true
+                },
+                "weight": 10835
+              }
+            ]
+          }
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "device.version",
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "bool",
+                  "value": false
+                },
+                "weight": 865
+              },
+              {
+                "value": {
+                  "type": "bool",
+                  "value": false
+                },
+                "weight": 99135
+              }
+            ]
+          }
         }
       }
     ]

@@ -3,41 +3,61 @@
   "projectId": "golden",
   "key": "cfg.45",
   "type": "config",
-  "valueType": "int",
-  "sendToClientSdk": false,
-  "default": {
-    "rules": [
-      {
-        "criteria": [],
-        "value": {
-          "type": "int",
-          "value": "536"
-        }
-      },
-      {
-        "criteria": [
-          {
-            "operator": "PROP_IS_NOT_ONE_OF",
-            "propertyName": "org.key",
-            "valueToMatch": {
-              "type": "int",
-              "value": "770"
+  "valueType": "bool",
+  "sendToClientSdk": true,
+  "environments": [
+    {
+      "id": "production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "PROP_IS_NOT_ONE_OF",
+              "propertyName": "device.version",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "42",
+                  "android"
+                ]
+              }
             }
-          },
-          {
-            "operator": "PROP_GREATER_THAN_OR_EQUAL",
-            "propertyName": "request.status",
-            "valueToMatch": {
-              "type": "int",
-              "value": "21"
+          ],
+          "value": {
+            "type": "bool",
+            "value": false
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "NOT_IN_SEG",
+              "valueToMatch": {
+                "type": "string",
+                "value": "seg.4"
+              }
+            }
+          ],
+          "value": {
+            "type": "weighted_values",
+            "value": {
+              "weightedValues": [
+                {
+                  "value": {
+                    "type": "bool",
+                    "value": true
+                  },
+                  "weight": 377
+                }
+              ]
             }
           }
-        ],
-        "value": {
-          "type": "json",
-          "value": 16
         }
-      },
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
       {
         "criteria": [
           {
@@ -45,11 +65,17 @@
           }
         ],
         "value": {
-          "confidential": true,
-          "type": "provided",
+          "type": "weighted_values",
           "value": {
-            "lookup": "GOLD_BOOL",
-            "source": "ENV_VAR"
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "bool",
+                  "value": true
+                },
+                "weight": 100000
+              }
+            ]
           }
         }
       }

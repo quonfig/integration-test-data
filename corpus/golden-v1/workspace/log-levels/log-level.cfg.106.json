@@ -1,0 +1,60 @@
+{
+  "id": "1106",
+  "projectId": "golden",
+  "key": "log-level.cfg.106",
+  "type": "log_level",
+  "valueType": "log_level",
+  "sendToClientSdk": false,
+  "default": {
+    "rules": [
+      {
+        "criteria": [
+          {
+            "operator": "PROP_ENDS_WITH_ONE_OF",
+            "propertyName": "org.key",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "android",
+                "42"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "type": "log_level",
+          "value": "ERROR"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "PROP_LESS_THAN_OR_EQUAL",
+            "propertyName": "user.age",
+            "valueToMatch": {
+              "type": "int",
+              "value": "404"
+            }
+          },
+          {
+            "operator": "PROP_IS_ONE_OF",
+            "propertyName": "user.created",
+            "valueToMatch": {
+              "type": "string_list",
+              "value": [
+                "1.2.3",
+                "GET",
+                "free"
+              ]
+            }
+          }
+        ],
+        "value": {
+          "confidential": true,
+          "type": "log_level",
+          "value": "FATAL"
+        }
+      }
+    ]
+  }
+}

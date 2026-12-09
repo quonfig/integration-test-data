@@ -10,40 +10,13 @@
       {
         "criteria": [
           {
-            "operator": "ALWAYS_TRUE",
-            "propertyName": "ghost.prop",
-            "valueToMatch": {
-              "confidential": true,
-              "type": "provided",
-              "value": {
-                "lookup": "GOLD_INT",
-                "source": "ENV_VAR"
-              }
-            }
-          },
-          {
-            "operator": "PROP_AFTER",
-            "propertyName": ".id",
-            "valueToMatch": {
-              "type": "int",
-              "value": "1577836800000"
-            }
-          }
-        ],
-        "value": {
-          "type": "bool",
-          "value": null
-        }
-      },
-      {
-        "criteria": [
-          {
-            "operator": "PROP_IS_ONE_OF",
-            "propertyName": "plan",
+            "operator": "PROP_DOES_NOT_CONTAIN_ONE_OF",
+            "propertyName": "user.age",
             "valueToMatch": {
               "type": "string_list",
               "value": [
-                "pro"
+                "ios",
+                "android"
               ]
             }
           }
@@ -56,28 +29,12 @@
       {
         "criteria": [
           {
-            "operator": "PROP_LESS_THAN_OR_EQUAL",
-            "propertyName": "request.status",
-            "valueToMatch": {
-              "type": "int",
-              "value": "500"
-            }
-          },
-          {
-            "operator": "PROP_DOES_NOT_START_WITH_ONE_OF",
-            "propertyName": "request.method",
-            "valueToMatch": {
-              "type": "string_list",
-              "value": [
-                "pro",
-                "android"
-              ]
-            }
+            "operator": "ALWAYS_TRUE"
           }
         ],
         "value": {
-          "type": "int",
-          "value": "12"
+          "type": "bool",
+          "value": true
         }
       }
     ]

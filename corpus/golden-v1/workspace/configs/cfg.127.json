@@ -1,115 +1,27 @@
 {
+  "id": "1127",
   "projectId": "golden",
   "key": "cfg.127",
   "type": "config",
-  "valueType": "json",
-  "sendToClientSdk": true,
-  "environments": [
-    {
-      "id": "Production",
-      "rules": [
-        {
-          "criteria": [
-            {
-              "operator": "PROP_SEMVER_LESS_THAN",
-              "propertyName": "user.version",
-              "valueToMatch": {
-                "type": "string",
-                "value": "not-semver"
-              }
-            }
-          ],
-          "value": {
-            "type": "json",
-            "value": [
-              "u2",
-              8,
-              false,
-              null
-            ]
-          }
-        }
-      ]
-    }
-  ],
+  "valueType": "bool",
+  "sendToClientSdk": false,
   "default": {
     "rules": [
       {
         "criteria": [
           {
-            "operator": "PROP_CONTAINS_ONE_OF",
-            "propertyName": "org.tier",
+            "operator": "PROP_DOES_NOT_MATCH",
+            "propertyName": "user.id",
             "valueToMatch": {
-              "type": "string_list",
-              "value": []
+              "type": "string",
+              "value": ""
             }
           }
         ],
         "value": {
           "type": "provided",
           "value": {
-            "lookup": "GOLD_MISSING",
-            "source": "ENV_VAR"
-          }
-        }
-      },
-      {
-        "criteria": [
-          {
-            "operator": "PROP_SEMVER_LESS_THAN",
-            "propertyName": "user.version",
-            "valueToMatch": {
-              "type": "string",
-              "value": "1.10.0"
-            }
-          }
-        ],
-        "value": {
-          "type": "json",
-          "value": {
-            "a": 1,
-            "nested": {
-              "l": []
-            }
-          }
-        }
-      },
-      {
-        "criteria": [
-          {
-            "operator": "PROP_SEMVER_EQUAL",
-            "propertyName": "",
-            "valueToMatch": {
-              "type": "string",
-              "value": "not-semver"
-            }
-          },
-          {
-            "operator": "PROP_DOES_NOT_END_WITH_ONE_OF",
-            "propertyName": "org.tier",
-            "valueToMatch": {
-              "type": "string_list",
-              "value": [
-                "android"
-              ]
-            }
-          }
-        ],
-        "value": {
-          "type": "json",
-          "value": {}
-        }
-      },
-      {
-        "criteria": [
-          {
-            "operator": "ALWAYS_TRUE"
-          }
-        ],
-        "value": {
-          "type": "provided",
-          "value": {
-            "lookup": "GOLD_BAD_INT",
+            "lookup": "GOLD_STR",
             "source": "ENV_VAR"
           }
         }

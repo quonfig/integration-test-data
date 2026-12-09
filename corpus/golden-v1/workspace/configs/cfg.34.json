@@ -4,84 +4,63 @@
   "key": "cfg.34",
   "type": "config",
   "valueType": "string",
-  "sendToClientSdk": false,
+  "sendToClientSdk": true,
+  "environments": [
+    {
+      "id": "production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "PROP_AFTER",
+              "propertyName": "plan",
+              "valueToMatch": {
+                "type": "string",
+                "value": "2024-06-01T12:00:00Z"
+              }
+            }
+          ],
+          "value": {
+            "type": "provided",
+            "value": {
+              "lookup": "GOLD_STR",
+              "source": "ENV_VAR"
+            }
+          }
+        }
+      ]
+    }
+  ],
   "default": {
     "rules": [
       {
         "criteria": [
           {
-            "operator": "IN_SEG",
-            "propertyName": "org.tier",
+            "operator": "IN_INT_RANGE",
+            "propertyName": "user.tags",
             "valueToMatch": {
-              "type": "string",
-              "value": "seg.4"
-            }
-          }
-        ],
-        "value": {
-          "decryptWith": "some.key",
-          "type": "string",
-          "value": "android"
-        }
-      },
-      {
-        "criteria": [
-          {
-            "operator": "PROP_IS_ONE_OF",
-            "propertyName": ".id",
-            "valueToMatch": {
-              "type": "string_list",
-              "value": [
-                "pro",
-                "pro",
-                ""
-              ]
-            }
-          },
-          {
-            "operator": "PROP_DOES_NOT_START_WITH_ONE_OF",
-            "propertyName": "device.os",
-            "valueToMatch": {
-              "type": "string_list",
-              "value": []
-            }
-          }
-        ],
-        "value": {
-          "type": "double",
-          "value": "not-a-double"
-        }
-      },
-      {
-        "criteria": [
-          {
-            "operator": "PROP_IS_ONE_OF",
-            "propertyName": "plan",
-            "valueToMatch": {
-              "type": "string_list",
-              "value": []
-            }
-          },
-          {
-            "operator": "PROP_LESS_THAN",
-            "propertyName": "user.age",
-            "valueToMatch": {
-              "type": "int",
-              "value": "500"
-            }
-          },
-          {
-            "operator": "PROP_SEMVER_LESS_THAN",
-            "propertyName": "user.created",
-            "valueToMatch": {
-              "type": "string",
-              "value": "bob@corp.io"
+              "type": "int_range",
+              "value": {
+                "end": 404,
+                "start": 100
+              }
             }
           }
         ],
         "value": {
           "type": "string",
-          "value": "pro"
+          "value": "enterprise"
+        }
+      },
+      {
+        "criteria": [
+          {
+            "operator": "ALWAYS_TRUE"
+          }
+        ],
+        "value": {
+          "type": "string",
+          "value": "free"
         }
       }
     ]

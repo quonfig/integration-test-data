@@ -3,179 +3,72 @@
   "projectId": "golden",
   "key": "cfg.277",
   "type": "config",
-  "valueType": "json",
+  "valueType": "log_level",
   "sendToClientSdk": false,
-  "environments": [
-    {
-      "id": "Production",
-      "rules": [
-        {
-          "criteria": [
-            {
-              "operator": "PROP_GREATER_THAN_OR_EQUAL",
-              "propertyName": "device.version",
-              "valueToMatch": {
-                "type": "double",
-                "value": "43.5"
-              }
-            }
-          ],
-          "value": {
-            "type": "json",
-            "value": {}
-          }
-        },
-        {
-          "criteria": [
-            {
-              "operator": "PROP_GREATER_THAN_OR_EQUAL",
-              "propertyName": "request.status",
-              "valueToMatch": {
-                "type": "int",
-                "value": "404"
-              }
-            }
-          ],
-          "value": {
-            "type": "json",
-            "value": 88
-          }
-        },
-        {
-          "criteria": [
-            {
-              "operator": "PROP_GREATER_THAN_OR_EQUAL",
-              "propertyName": "request.status",
-              "valueToMatch": {
-                "type": "int",
-                "value": "387"
-              }
-            },
-            {
-              "operator": "PROP_IS_NOT_ONE_OF",
-              "propertyName": "user.tags",
-              "valueToMatch": {
-                "type": "string_list",
-                "value": [
-                  "bob@corp.io",
-                  "bob@corp.io",
-                  "u1"
-                ]
-              }
-            }
-          ],
-          "value": {
-            "type": "weighted_values",
-            "value": {
-              "hashByPropertyName": "user.email",
-              "weightedValues": [
-                {
-                  "value": {
-                    "type": "provided",
-                    "value": {
-                      "lookup": "GOLD_STR",
-                      "source": "ENV_VAR"
-                    }
-                  },
-                  "weight": 380
-                }
-              ]
-            }
-          }
-        },
-        {
-          "criteria": [
-            {
-              "operator": "ALWAYS_TRUE"
-            }
-          ],
-          "value": {
-            "type": "provided",
-            "value": {
-              "lookup": "GOLD_STR",
-              "source": "ENV_VAR"
-            }
-          }
-        }
-      ]
-    }
-  ],
   "default": {
     "rules": [
       {
-        "criteria": [],
-        "value": {
-          "type": "json",
-          "value": 91
-        }
-      },
-      {
         "criteria": [
           {
-            "operator": "PROP_CONTAINS_ONE_OF",
-            "propertyName": "device.version",
+            "operator": "PROP_IS_NOT_ONE_OF",
+            "propertyName": "request.method",
             "valueToMatch": {
               "type": "string_list",
               "value": [
-                "u3",
-                "42"
-              ]
-            }
-          }
-        ],
-        "value": {
-          "type": "provided",
-          "value": {
-            "lookup": "GOLD_BAD_INT",
-            "source": "ENV_VAR"
-          }
-        }
-      },
-      {
-        "criteria": [
-          {
-            "operator": "PROP_DOES_NOT_START_WITH_ONE_OF",
-            "propertyName": "user.email",
-            "valueToMatch": {
-              "type": "string_list",
-              "value": [
-                "1577836800000",
-                "true",
+                "42",
                 "free"
               ]
             }
           },
           {
-            "operator": "IN_SEG",
-            "propertyName": "request.status",
+            "operator": "IN_INT_RANGE",
+            "propertyName": "user.age",
             "valueToMatch": {
-              "type": "string",
-              "value": "seg.12"
+              "type": "int_range",
+              "value": {
+                "end": 404,
+                "start": 400
+              }
             }
           }
         ],
         "value": {
-          "type": "json",
-          "value": 11
+          "type": "log_level",
+          "value": "FATAL"
         }
       },
       {
         "criteria": [
           {
-            "operator": "PROP_DOES_NOT_END_WITH_ONE_OF",
-            "propertyName": "user.created",
+            "operator": "PROP_LESS_THAN_OR_EQUAL",
+            "propertyName": "ghost.prop",
             "valueToMatch": {
-              "type": "string_list",
-              "value": [
-                "enterprise",
-                "pro"
-              ]
+              "type": "double",
+              "value": "103.75"
             }
           }
         ],
         "value": {
-          "type": "json",
-          "value": {}
+          "type": "weighted_values",
+          "value": {
+            "hashByPropertyName": "device.version",
+            "weightedValues": [
+              {
+                "value": {
+                  "type": "log_level",
+                  "value": "TRACE"
+                },
+                "weight": 172
+              },
+              {
+                "value": {
+                  "type": "log_level",
+                  "value": "INFO"
+                },
+                "weight": 172
+              }
+            ]
+          }
         }
       }
     ]

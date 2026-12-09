@@ -3,26 +3,126 @@
   "projectId": "golden",
   "key": "cfg.299",
   "type": "config",
-  "valueType": "string",
+  "valueType": "double",
   "sendToClientSdk": false,
-  "default": {
-    "rules": [
-      {
-        "criteria": [
-          {
-            "operator": "PROP_SEMVER_LESS_THAN",
-            "propertyName": "key",
-            "valueToMatch": {
-              "type": "string",
-              "value": "1577836800000"
+  "environments": [
+    {
+      "id": "production",
+      "rules": [
+        {
+          "criteria": [
+            {
+              "operator": "PROP_DOES_NOT_END_WITH_ONE_OF",
+              "propertyName": "ghost.prop",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "1.2.3",
+                  "u3",
+                  "pro"
+                ]
+              }
+            },
+            {
+              "operator": "PROP_DOES_NOT_MATCH",
+              "propertyName": "user.id",
+              "valueToMatch": {
+                "type": "string",
+                "value": "^u[0-9]$"
+              }
+            }
+          ],
+          "value": {
+            "confidential": true,
+            "type": "double",
+            "value": "3.0"
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_ENDS_WITH_ONE_OF",
+              "propertyName": "user.email",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "true"
+                ]
+              }
+            }
+          ],
+          "value": {
+            "type": "provided",
+            "value": {
+              "lookup": "GOLD_MISSING",
+              "source": "ENV_VAR"
             }
           }
-        ],
-        "value": {
-          "type": "string",
-          "value": null
+        },
+        {
+          "criteria": [
+            {
+              "operator": "PROP_DOES_NOT_START_WITH_ONE_OF",
+              "propertyName": "user.a",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "u3",
+                  "u3",
+                  "alice@example.com"
+                ]
+              }
+            },
+            {
+              "operator": "PROP_DOES_NOT_END_WITH_ONE_OF",
+              "propertyName": "device.os",
+              "valueToMatch": {
+                "type": "string_list",
+                "value": [
+                  "u2",
+                  "true"
+                ]
+              }
+            }
+          ],
+          "value": {
+            "type": "weighted_values",
+            "value": {
+              "weightedValues": [
+                {
+                  "value": {
+                    "type": "double",
+                    "value": "1e300"
+                  },
+                  "weight": 118
+                },
+                {
+                  "value": {
+                    "type": "double",
+                    "value": "3.0"
+                  },
+                  "weight": 118
+                }
+              ]
+            }
+          }
+        },
+        {
+          "criteria": [
+            {
+              "operator": "ALWAYS_TRUE"
+            }
+          ],
+          "value": {
+            "type": "double",
+            "value": "36.375"
+          }
         }
-      },
+      ]
+    }
+  ],
+  "default": {
+    "rules": [
       {
         "criteria": [
           {
@@ -30,10 +130,37 @@
           }
         ],
         "value": {
-          "type": "string",
-          "value": "2.0.0"
+          "confidential": true,
+          "type": "double",
+          "value": "1.125"
         }
       }
     ]
-  }
+  },
+  "variants": [
+    {
+      "value": {
+        "type": "double",
+        "value": "1.125"
+      }
+    },
+    {
+      "value": {
+        "type": "double",
+        "value": "3.0"
+      }
+    },
+    {
+      "value": {
+        "type": "double",
+        "value": "1e300"
+      }
+    },
+    {
+      "value": {
+        "type": "double",
+        "value": "36.375"
+      }
+    }
+  ]
 }

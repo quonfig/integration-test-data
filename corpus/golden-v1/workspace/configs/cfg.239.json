@@ -3,7 +3,7 @@
   "projectId": "golden",
   "key": "cfg.239",
   "type": "config",
-  "valueType": "log_level",
+  "valueType": "string_list",
   "sendToClientSdk": true,
   "default": {
     "rules": [
@@ -14,9 +14,11 @@
           }
         ],
         "value": {
-          "decryptWith": "some.key",
-          "type": "log_level",
-          "value": "INFO"
+          "type": "provided",
+          "value": {
+            "lookup": "GOLD_INT",
+            "source": "ENV_VAR"
+          }
         }
       }
     ]
