@@ -25,6 +25,7 @@ import { loadYamlFile } from '../yaml-loader.js';
 import { rubyMethodSuffix, uniqueSuffix } from '../shared/case-id.js';
 import { lookupErrorClass } from '../shared/error-mapping.js';
 import { caseKeysets, rejectKeysets } from '../shared/qf1.js';
+import { detailsExpectation, isDetailsCase, type DetailsType } from '../shared/details.js';
 import {
   assertGetterAfterContinue,
   initFailureClient,
@@ -591,6 +592,16 @@ function initFailureArgs(ic: InitFailureClient): string {
  * SDK logs the init failure on purpose; that log line IS the behavior, so
  * the teardown's unexpected-log check is disarmed with `$logs = nil`.
  */
+/** YAML type -> sdk-ruby public typed details getter (no default parameter). */
+const RUBY_DETAILS_GETTERS: Record<DetailsType, string> = {
+  STRING: 'get_string_details',
+  INT: 'get_int_details',
+  DOUBLE: 'get_float_details',
+  BOOLEAN: 'get_bool_details',
+  STRING_LIST: 'get_string_list_details',
+  JSON: 'get_json_details',
+};
+
 function renderInitFailureBody(kase: YamlCase): string {
   const ic = initFailureClient(kase);
   const fn = (kase.function ?? 'get').toString();
@@ -629,6 +640,17 @@ function renderInitFailureBody(kase: YamlCase): string {
       }
       body += `${indent}end\n`;
     }
+  } else if (isDetailsCase(kase)) {
+    // get_details (qfg-8seuf.29.17, shared/details.ts): the public typed
+    // details getter on the client Client.new returned.
+    assertGetterAfterContinue(ic);
+    const d = detailsExpectation(kase);
+    body += `${indent}assert_nil err, 'on_init_failure continue: Client.new must return'\n`;
+    body += `${indent}refute_nil client\n`;
+    body += `${indent}details = client.${RUBY_DETAILS_GETTERS[d.type]}(${rubyStringLiteral(d.key)})\n`;
+    body += `${indent}assert_equal ${rubyStringLiteral(d.reason)}, details.reason\n`;
+    body += `${indent}assert_equal ${rubyStringLiteral(d.errorCode)}, details.error_code\n`;
+    body += `${indent}assert_nil details.value\n`;
   } else {
     assertGetterAfterContinue(ic);
     const plan = planCall(kase);

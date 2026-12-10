@@ -40,6 +40,7 @@ import {
   type InitFailureClient,
 } from '../shared/init-failure.js';
 import { caseKeysets, rejectKeysets } from '../shared/qf1.js';
+import { detailsExpectation, isDetailsCase, type DetailsType } from '../shared/details.js';
 import type { ContextTypes, NormalizedCase, YamlCase } from '../types.js';
 
 interface SuiteEntry {
@@ -283,7 +284,47 @@ function renderBody(yamlBasename: string, kase: YamlCase): RenderedBody {
     return renderInitFailureInitBody(kase);
   }
 
+  if (isDetailsCase(kase)) {
+    rejectKeysets(kase, 'function: get_details');
+    return renderDetailsBody(kase);
+  }
+
   return renderEvalBody(kase);
+}
+
+/** YAML type -> sdk-node public typed details getter (no default parameter). */
+const DETAILS_GETTERS: Record<DetailsType, string> = {
+  STRING: 'getStringDetails',
+  INT: 'getNumberDetails',
+  DOUBLE: 'getNumberDetails',
+  BOOLEAN: 'getBoolDetails',
+  STRING_LIST: 'getStringListDetails',
+  JSON: 'getJSONDetails',
+};
+
+/**
+ * get_details (qfg-8seuf.29.17, shared/details.ts): the public typed details
+ * getter on the client init() returned under on_init_failure continue.
+ */
+function renderDetailsBody(kase: YamlCase): RenderedBody {
+  const d = detailsExpectation(kase);
+  const ic = initFailureClient(kase);
+  assertGetterAfterContinue(ic);
+  const body = wrapEnv(kase, '    ', (i) => {
+    const j = i + '  ';
+    let out = `${i}const init = await initFailureClient(${initFailureArgs(ic)});\n`;
+    out += `${i}try {\n`;
+    out += `${j}expect(init.error, "on_init_failure continue: init() must resolve").toBeUndefined();\n`;
+    out += `${j}const details = init.client.${DETAILS_GETTERS[d.type]}(${tsStringLiteral(d.key)});\n`;
+    out += `${j}expect(details.reason).toBe(${tsStringLiteral(d.reason)});\n`;
+    out += `${j}expect(details.errorCode).toBe(${tsStringLiteral(d.errorCode)});\n`;
+    out += `${j}expect(details.value ?? null).toBeNull();\n`;
+    out += `${i}} finally {\n`;
+    out += `${j}await init.close();\n`;
+    out += `${i}}\n`;
+    return out;
+  });
+  return { body, timeoutMs: INIT_FAILURE_TEST_TIMEOUT_MS };
 }
 
 // ---------------------------------------------------------------------------

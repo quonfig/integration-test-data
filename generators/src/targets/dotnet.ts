@@ -53,6 +53,7 @@ import {
   type InitFailureClient,
 } from '../shared/init-failure.js';
 import { caseKeysets, rejectKeysets } from '../shared/qf1.js';
+import { detailsExpectation, isDetailsCase, pascalCase, type DetailsType } from '../shared/details.js';
 import type { ContextTypes, NormalizedCase, YamlCase } from '../types.js';
 
 interface SuiteEntry {
@@ -716,6 +717,16 @@ function onInitFailureEnum(v: string): string {
  * A getter case runs on a continue client. api_status = two WireMock servers
  * answering every request with that status, used as the legs.
  */
+/** YAML type -> sdk-net public typed details getter on IQuonfig (no default passed). */
+const NET_DETAILS_GETTERS: Record<DetailsType, string> = {
+  STRING: 'GetStringDetails',
+  INT: 'GetIntDetails',
+  DOUBLE: 'GetDoubleDetails',
+  BOOLEAN: 'GetBoolDetails',
+  STRING_LIST: 'GetStringListDetails',
+  JSON: 'GetJsonDetails',
+};
+
 function renderInitFailureBody(kase: YamlCase): string {
   const ic: InitFailureClient = initFailureClient(kase);
   const fn = (kase.function ?? 'get').toString();
@@ -770,6 +781,21 @@ function renderInitFailureBody(kase: YamlCase): string {
       }
       body += `${I}}\n`;
     }
+    return body;
+  }
+  if (isDetailsCase(kase)) {
+    // get_details (qfg-8seuf.29.17, shared/details.ts): the public typed
+    // Get*Details getter, no default, on the client after InitAsync returns.
+    // The error code is compared by name so the test compiles on an SDK whose
+    // ErrorCode enum lacks the member yet (sdk-net 2.x has no
+    // ProviderNotReady): it fails at run time instead, which is the point.
+    assertGetterAfterContinue(ic);
+    const d = detailsExpectation(kase);
+    body += `${I}await client.InitAsync();\n`;
+    body += `${I}var details = client.${NET_DETAILS_GETTERS[d.type]}(${csStringLiteral(d.key)});\n`;
+    body += `${I}Assert.Equal(global::Quonfig.Sdk.Reason.${pascalCase(d.reason)}, details.Reason);\n`;
+    body += `${I}Assert.Equal(${csStringLiteral(pascalCase(d.errorCode))}, details.ErrorCode?.ToString());\n`;
+    body += `${I}Assert.Null(details.Value);\n`;
     return body;
   }
   assertGetterAfterContinue(ic);
