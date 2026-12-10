@@ -18,6 +18,65 @@ Areas used below:
 
 ## Unreleased
 
+## v2026.12.10 - 2026-12-10
+
+The SDK 3.0 wave tag (epic qfg-8seuf.29): the six backend SDK majors
+regenerate their tests from it once.
+
+- **Eval corpus** (qfg-8seuf.29.5): removed the `decryptWith` old-data cases
+  and fixtures. Gone: the `qf1.legacy.decrypt.with` cases in `get.yaml` and
+  `get_or_raise.yaml`, the `qf1.secret.shadowed` case in `get.yaml`, and the
+  fixtures `configs/qf1.legacy.decrypt.with.json`,
+  `configs/qf1.secret.shadowed.json`, `configs/qf1.legacy.key.json` and
+  `secrets/qf1.secret.shadowed.json`. The other `secrets/` fixtures keep
+  their content; their positional `id`s renumber (`qf1:sync`).
+- **Eval corpus** (qfg-8seuf.29.17): pre-ready getter cases in
+  `get_or_raise.yaml` (sync/async analysis 2026-11-03, section 3.2 and
+  section 4 cases 1, 2, 4). On an `on_init_failure: continue` client whose
+  delivery legs both refuse: every typed `*_details` getter reports reason
+  `ERROR`, error code `PROVIDER_NOT_READY` and no value (new function
+  `get_details`, 6 cases); `enabled` returns false; every typed getter
+  without a default raises `missing_default` (6 new types next to the
+  existing STRING case).
+- **Contracts** (qfg-8seuf.29.17): `chaos/scenarios/00-boot-both-down-then-restore.yaml`,
+  `wait` test: while init is pending, `getString('config.with.only.default.env.row',
+  'CODE-DEFAULT')` returns `'CODE-DEFAULT'` for the whole 4500 ms window
+  (case 7).
+- **qf1 vectors** (qfg-0wbpl.1): `tests/secrets/qf1-vectors.json` is the copy
+  of project `plans/secrets-qf1/vectors.json` at project c4db790 (spec 6.2
+  step 4, decision 50): a well-formed future-version private entry
+  (`^qf([2-9]|[1-9][0-9]+)-priv-[A-Za-z0-9_-]+$`) in a keyset env var is
+  skipped with one warning; any other bad entry still makes the keyset
+  `keyset_invalid`; a keyset of only future entries gives `key_not_held`.
+  New entries only: `decryptOnly` `env-future-entry-*`, `negative`
+  `keyset-not-future-*` (all `mustReject`) and `keyset-only-future-entries`,
+  `keyEntryCases` `env-future-entry-skipped`, `env-only-future-entries`,
+  `env-not-future-*`, and the optional `expectedSkipped` member on
+  `envValue` cases. No eval case or fixture uses them.
+- **Generators**: `function: get_details` (`generators/src/shared/details.ts`,
+  all six targets, through each SDK's public details getter: go
+  `Client.EvaluateDetails`; node `get*Details`; python/ruby
+  `get_*_details`; java `get*Details(key, null)`; net `Get*Details(key)`,
+  error code compared by name so it compiles before `ErrorCode.ProviderNotReady`
+  exists). python and java now fail the generator on an unknown function
+  instead of rendering a plain getter. Node's `unable_to_decrypt` pattern
+  no longer accepts `decryptWith`.
+
+### Upgrade notes
+
+- All SDKs: the qf1 vector file changed; SDK unit tests that read it must
+  pass the new `decryptOnly` / `negative` / `keyEntryCases` entries, which
+  require skipping future-version keyset entries (qfg-0wbpl.2-.8). An SDK
+  that does not yet skip them fails `env-future-entry-*` and
+  `keyset-only-future-entries` (it reports `keyset_invalid`).
+- sdk-net: the six `pre-ready * details report PROVIDER_NOT_READY` cases fail
+  until pre-ready `Get*Details` report `ProviderNotReady` instead of
+  `FlagNotFound` (qfg-8seuf.29.19).
+- sdk-node: the chaos `wait` test fails until a getter during pending init
+  returns the default instead of throwing `Not initialized` (qfg-8seuf.29.18).
+- go, python, ruby, java: the new eval cases pass on their current main
+  (checked 2026-12-10 against origin/main).
+
 ## v2026.12.09 - 2026-12-09
 
 - **Bench** (qfg-hcu43.1): new `bench/` directory, the canonical benchmark
