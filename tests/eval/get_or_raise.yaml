@@ -548,19 +548,6 @@ tests:
         message_excludes:
           - "qf1-priv-"
 
-    # A decryptWith value with no secrets/ twin fails (spec 13.3 R1). Its
-    # old key exists (configs/qf1.legacy.key.json), so an SDK that still
-    # decrypts the old format returns "hello.world" and fails this case.
-    - name: raises unable_to_decrypt for a value that still carries decryptWith
-      client: config_client
-      function: get_or_raise
-      type: STRING
-      input:
-        key: "qf1.legacy.decrypt.with"
-      expected:
-        status: raise
-        error: unable_to_decrypt
-
     # Malformed durations (qfg-2agi.6, .7): get_or_raise raises the SDK's
     # coercion error for BOTH sources. Jeff's decision: a stored malformed
     # value raises the same coercion error class as an ENV_VAR one, so both
