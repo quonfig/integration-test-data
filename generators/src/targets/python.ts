@@ -29,6 +29,7 @@ import { pythonTestFunctionName, uniqueSuffix } from '../shared/case-id.js';
 import { mergeContexts } from '../shared/contexts.js';
 import { lookupErrorClass } from '../shared/error-mapping.js';
 import { caseKeysets, hasKeysets, rejectKeysets } from '../shared/qf1.js';
+import { detailsExpectation, isDetailsCase, type DetailsType } from '../shared/details.js';
 import { repeatSpec, repeatValueType } from '../shared/repeat.js';
 import {
   assertGetterAfterContinue,
@@ -550,6 +551,16 @@ function initFailureArgs(ic: InitFailureClient): string {
  * imports on an SDK that predates the class), split on
  * QuonfigInitTimeoutError. A getter case runs on a continue client.
  */
+/** YAML type -> sdk-python public typed details getter (no default parameter). */
+const PY_DETAILS_GETTERS: Record<DetailsType, string> = {
+  STRING: 'get_string_details',
+  INT: 'get_int_details',
+  DOUBLE: 'get_float_details',
+  BOOLEAN: 'get_bool_details',
+  STRING_LIST: 'get_string_list_details',
+  JSON: 'get_json_details',
+};
+
 function renderInitFailureBody(kase: YamlCase, exceptions: Set<string>): string {
   const ic = initFailureClient(kase);
   const fn = (kase.function ?? 'get').toString();
@@ -585,6 +596,16 @@ function renderInitFailureBody(kase: YamlCase, exceptions: Set<string>): string 
         body += `${j}    assert ${pyStringLiteral(sub)} not in str(link), repr(link)\n`;
       }
     }
+  } else if (isDetailsCase(kase)) {
+    // get_details (qfg-8seuf.29.17, shared/details.ts): the public typed
+    // details getter on the client init() returned.
+    assertGetterAfterContinue(ic);
+    const d = detailsExpectation(kase);
+    body += `${j}assert err is None, f"on_init_failure continue: init() must return, raised {err!r}"\n`;
+    body += `${j}details = c.${PY_DETAILS_GETTERS[d.type]}(${pyStringLiteral(d.key)})\n`;
+    body += `${j}assert details.reason == ${pyStringLiteral(d.reason)}, details\n`;
+    body += `${j}assert details.error_code == ${pyStringLiteral(d.errorCode)}, details\n`;
+    body += `${j}assert details.value is None, details\n`;
   } else {
     assertGetterAfterContinue(ic);
     if (Object.keys(kase.env_vars ?? {}).length > 0) throw new Error('env_vars on an init-failure case is unsupported');
@@ -712,6 +733,12 @@ function makeGetterCall(kase: YamlCase, key: string, merged: ContextTypes): stri
   const yamlType = (kase.type ?? 'STRING').toString().toUpperCase();
   const hasDefault = Object.prototype.hasOwnProperty.call(input, 'default');
   const def = (input as { default?: unknown }).default;
+
+  // Any other function (get_details, init, ...) has its own renderer; never
+  // let it fall back to a plain getter here (that would make it vacuous).
+  if (!['get', 'get_or_raise', 'get_feature_flag', 'enabled'].includes(func)) {
+    throw new Error(`no python getter call for function: ${func}`);
+  }
 
   const ctxLit = renderContextsLiteral(merged);
   const keyLit = pyStringLiteral(key);

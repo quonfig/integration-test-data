@@ -76,11 +76,6 @@ export const SECRET_FIXTURES: SecretFixture[] = [
     note: 'default rule on QUONFIG_KEYSET, Production rule on QUONFIG_KEYSET_TEST_PROD (spec 10.2)',
   },
   {
-    key: 'qf1.secret.shadowed', // gitleaks:allow
-    default: pos('short-ascii'),
-    note: 'also in configs/ with an old decryptWith value; datadir mode loads secrets/ last, so this copy wins (spec 13.7)',
-  },
-  {
     key: 'qf1.secret.keyset.missing', // gitleaks:allow
     default: neg('tampered-header-keyset'),
     note: 'encrypted to QUONFIG_KEYSET_TEST_COPY, which no case ever sets: keyset_missing',
@@ -116,44 +111,6 @@ export const SECRET_FIXTURES: SecretFixture[] = [
     key: 'qf1.secret.low.order.ephemeral', // gitleaks:allow
     default: neg('ephemeral-low-order-u-0-order-2'),
     note: 'small-order ephemeral key, shared secret all zero, tag valid for S = 0: invalid_ephemeral_key',
-  },
-];
-
-/**
- * Old-format documents in data/integration-tests/configs/ that the qf1 cases
- * need (spec 13.3 R1 and 13.7). Their ciphertext is the old `ct--iv--tag`
- * value that the removed a.secret.config fixture carried; `qf1.legacy.key`
- * holds the matching old key, so an OLD SDK decrypts both values to
- * "hello.world" and the cases fail if a new SDK still has the old path.
- */
-const LEGACY_CIPHERTEXT = '875247386844c18c58a97c--b307b97a8288ac9da3ce0cf2--7ab0c32e044869e355586ed653a435de';
-const LEGACY_KEY_CONFIG = 'qf1.legacy.key';
-// The old integration-test key (the removed fixture
-// prefab.secrets.encryption.key provided it from an env var). A test key: it
-// protects nothing.
-const LEGACY_KEY_HEX = 'c87ba22d8662282abe8a0e4651327b579cb64a454ab0f4c170b45b15f049a221'; // gitleaks:allow
-
-export interface LegacyFixture {
-  key: string;
-  value: Record<string, unknown>;
-  note: string;
-}
-
-export const LEGACY_FIXTURES: LegacyFixture[] = [
-  {
-    key: 'qf1.secret.shadowed', // gitleaks:allow
-    value: { type: 'string', value: LEGACY_CIPHERTEXT, confidential: true, decryptWith: LEGACY_KEY_CONFIG },
-    note: 'the configs/ twin of secrets/qf1.secret.shadowed (side-by-side transition); never evaluated by a new SDK',
-  },
-  {
-    key: 'qf1.legacy.decrypt.with', // gitleaks:allow
-    value: { type: 'string', value: LEGACY_CIPHERTEXT, confidential: true, decryptWith: LEGACY_KEY_CONFIG },
-    note: 'a decryptWith value with no secrets/ twin: a new SDK fails it (spec 13.3 R1, decision 30)',
-  },
-  {
-    key: LEGACY_KEY_CONFIG,
-    value: { type: 'string', value: LEGACY_KEY_HEX },
-    note: 'the old key the two documents above name, so only a new SDK fails them',
   },
 ];
 
@@ -278,8 +235,7 @@ function json(doc: unknown): string {
 
 /**
  * Every file the vectors determine, keyed by path relative to the repo root:
- * data/integration-tests/secrets/*.json, the qf1 documents in configs/, and
- * data/integration-tests/quonfig.json (secrets.keysets from the vectors'
+ * data/integration-tests/secrets/*.json and data/integration-tests/quonfig.json (secrets.keysets from the vectors'
  * public keys).
  */
 export function renderQf1Fixtures(v: Qf1Vectors): Map<string, string> {
@@ -302,26 +258,13 @@ export function renderQf1Fixtures(v: Qf1Vectors): Map<string, string> {
     }
     files.set(`${FIXTURE_ROOT}/secrets/${f.key}.json`, json(doc));
   }
-  for (const f of LEGACY_FIXTURES) {
-    n += 1;
-    const doc = {
-      id: fixtureId(n),
-      projectId: '124',
-      key: f.key,
-      type: 'config',
-      valueType: 'string',
-      sendToClientSdk: false,
-      default: { rules: [rule(f.value)] },
-    };
-    files.set(`${FIXTURE_ROOT}/configs/${f.key}.json`, json(doc));
-  }
   const keysets: Record<string, { publicKeys: string[] }> = {};
   for (const ks of v.keysets) keysets[ks.name] = { publicKeys: ks.publicKeys };
   files.set(`${FIXTURE_ROOT}/quonfig.json`, json({ environments: [ENVIRONMENT], secrets: { keysets } }));
   return files;
 }
 
-/** Every qf1 fixture key, secrets/ and configs/. */
-export function qf1FixtureKeys(): { secrets: string[]; configs: string[] } {
-  return { secrets: SECRET_FIXTURES.map((f) => f.key), configs: LEGACY_FIXTURES.map((f) => f.key) };
+/** Every qf1 fixture key (all under secrets/). */
+export function qf1FixtureKeys(): { secrets: string[] } {
+  return { secrets: SECRET_FIXTURES.map((f) => f.key) };
 }

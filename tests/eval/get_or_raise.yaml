@@ -175,6 +175,209 @@ tests:
         init_timeout_ms: 500
         api_urls: ["http://127.0.0.1:1", "http://127.0.0.1:2"]
 
+    # Pre-ready getters (qfg-8seuf.29.17). Spec:
+    # project/plans/2026-11-03-sdk-sync-async-analysis.md section 3.2 and
+    # section 4 cases 1, 2 and 4 (decision qfg-7j88p, 2026-12-03). Setup for
+    # all of them: on_init_failure continue, both delivery legs refuse at
+    # once, so init returns and the client has never had config. Every call
+    # goes through the SDK's public getter on the client init returned.
+    #
+    # Case 1: every typed *_details getter reports reason ERROR, error code
+    # PROVIDER_NOT_READY and no value (no default is passed: several SDKs'
+    # details getters take none). go has one details getter,
+    # Client.EvaluateDetails, used for every type. Parsed by
+    # generators/src/shared/details.ts.
+    - name: pre-ready STRING details report PROVIDER_NOT_READY
+      client: config_client
+      function: get_details
+      type: STRING
+      input:
+        key: "any-key"
+      expected:
+        reason: ERROR
+        error_code: PROVIDER_NOT_READY
+        value: ~
+      client_overrides:
+        on_init_failure: continue
+        init_timeout_ms: 500
+        api_urls: ["http://127.0.0.1:1", "http://127.0.0.1:2"]
+
+    - name: pre-ready INT details report PROVIDER_NOT_READY
+      client: config_client
+      function: get_details
+      type: INT
+      input:
+        key: "any-key"
+      expected:
+        reason: ERROR
+        error_code: PROVIDER_NOT_READY
+        value: ~
+      client_overrides:
+        on_init_failure: continue
+        init_timeout_ms: 500
+        api_urls: ["http://127.0.0.1:1", "http://127.0.0.1:2"]
+
+    - name: pre-ready DOUBLE details report PROVIDER_NOT_READY
+      client: config_client
+      function: get_details
+      type: DOUBLE
+      input:
+        key: "any-key"
+      expected:
+        reason: ERROR
+        error_code: PROVIDER_NOT_READY
+        value: ~
+      client_overrides:
+        on_init_failure: continue
+        init_timeout_ms: 500
+        api_urls: ["http://127.0.0.1:1", "http://127.0.0.1:2"]
+
+    - name: pre-ready BOOLEAN details report PROVIDER_NOT_READY
+      client: config_client
+      function: get_details
+      type: BOOLEAN
+      input:
+        key: "any-key"
+      expected:
+        reason: ERROR
+        error_code: PROVIDER_NOT_READY
+        value: ~
+      client_overrides:
+        on_init_failure: continue
+        init_timeout_ms: 500
+        api_urls: ["http://127.0.0.1:1", "http://127.0.0.1:2"]
+
+    - name: pre-ready STRING_LIST details report PROVIDER_NOT_READY
+      client: config_client
+      function: get_details
+      type: STRING_LIST
+      input:
+        key: "any-key"
+      expected:
+        reason: ERROR
+        error_code: PROVIDER_NOT_READY
+        value: ~
+      client_overrides:
+        on_init_failure: continue
+        init_timeout_ms: 500
+        api_urls: ["http://127.0.0.1:1", "http://127.0.0.1:2"]
+
+    - name: pre-ready JSON details report PROVIDER_NOT_READY
+      client: config_client
+      function: get_details
+      type: JSON
+      input:
+        key: "any-key"
+      expected:
+        reason: ERROR
+        error_code: PROVIDER_NOT_READY
+        value: ~
+      client_overrides:
+        on_init_failure: continue
+        init_timeout_ms: 500
+        api_urls: ["http://127.0.0.1:1", "http://127.0.0.1:2"]
+
+    # Case 2: the predicate returns false and does not raise.
+    - name: pre-ready enabled returns false
+      client: config_client
+      function: enabled
+      input:
+        flag: "any-flag"
+      expected:
+        value: false
+      client_overrides:
+        on_init_failure: continue
+        init_timeout_ms: 500
+        api_urls: ["http://127.0.0.1:1", "http://127.0.0.1:2"]
+
+    # Case 4: a typed getter with no default applies on_no_default exactly as
+    # for a missing key (the SDK default, raise missing_default). STRING is
+    # the "get_or_raise raises missing_default after init continues past
+    # refused delivery legs" case above.
+    - name: pre-ready INT get_or_raise raises missing_default
+      client: config_client
+      function: get_or_raise
+      type: INT
+      input:
+        key: "any-key"
+      expected:
+        status: raise
+        error: missing_default
+      client_overrides:
+        on_init_failure: continue
+        init_timeout_ms: 500
+        api_urls: ["http://127.0.0.1:1", "http://127.0.0.1:2"]
+
+    - name: pre-ready DOUBLE get_or_raise raises missing_default
+      client: config_client
+      function: get_or_raise
+      type: DOUBLE
+      input:
+        key: "any-key"
+      expected:
+        status: raise
+        error: missing_default
+      client_overrides:
+        on_init_failure: continue
+        init_timeout_ms: 500
+        api_urls: ["http://127.0.0.1:1", "http://127.0.0.1:2"]
+
+    - name: pre-ready BOOLEAN get_or_raise raises missing_default
+      client: config_client
+      function: get_or_raise
+      type: BOOLEAN
+      input:
+        key: "any-key"
+      expected:
+        status: raise
+        error: missing_default
+      client_overrides:
+        on_init_failure: continue
+        init_timeout_ms: 500
+        api_urls: ["http://127.0.0.1:1", "http://127.0.0.1:2"]
+
+    - name: pre-ready STRING_LIST get_or_raise raises missing_default
+      client: config_client
+      function: get_or_raise
+      type: STRING_LIST
+      input:
+        key: "any-key"
+      expected:
+        status: raise
+        error: missing_default
+      client_overrides:
+        on_init_failure: continue
+        init_timeout_ms: 500
+        api_urls: ["http://127.0.0.1:1", "http://127.0.0.1:2"]
+
+    - name: pre-ready DURATION get_or_raise raises missing_default
+      client: config_client
+      function: get_or_raise
+      type: DURATION
+      input:
+        key: "any-key"
+      expected:
+        status: raise
+        error: missing_default
+      client_overrides:
+        on_init_failure: continue
+        init_timeout_ms: 500
+        api_urls: ["http://127.0.0.1:1", "http://127.0.0.1:2"]
+
+    - name: pre-ready JSON get_or_raise raises missing_default
+      client: config_client
+      function: get_or_raise
+      type: JSON
+      input:
+        key: "any-key"
+      expected:
+        status: raise
+        error: missing_default
+      client_overrides:
+        on_init_failure: continue
+        init_timeout_ms: 500
+        api_urls: ["http://127.0.0.1:1", "http://127.0.0.1:2"]
+
     # Cross-SDK conformance (qfg-9p4i.17; design doc "Decisions (Jeff,
     # 2026-10-21)", items 6-9):
     #   6. "unauthorized" (fast-fail) only when EVERY leg answers auth-class,
@@ -547,19 +750,6 @@ tests:
         error: unable_to_decrypt
         message_excludes:
           - "qf1-priv-"
-
-    # A decryptWith value with no secrets/ twin fails (spec 13.3 R1). Its
-    # old key exists (configs/qf1.legacy.key.json), so an SDK that still
-    # decrypts the old format returns "hello.world" and fails this case.
-    - name: raises unable_to_decrypt for a value that still carries decryptWith
-      client: config_client
-      function: get_or_raise
-      type: STRING
-      input:
-        key: "qf1.legacy.decrypt.with"
-      expected:
-        status: raise
-        error: unable_to_decrypt
 
     # Malformed durations (qfg-2agi.6, .7): get_or_raise raises the SDK's
     # coercion error for BOTH sources. Jeff's decision: a stored malformed

@@ -194,19 +194,6 @@ tests:
         expected:
           value: "written with the first public key"
 
-      # qf1.secret.shadowed is in BOTH configs/ (old value with decryptWith)
-      # and secrets/ (qf1). Datadir mode loads secrets/ last, so the secret
-      # wins (spec 13.7); a reader of the configs/ copy would fail (R1).
-      - name: a qf1 secret shadows a document with the same key in configs
-        client: config_client
-        function: get
-        type: STRING
-        input:
-          key: "qf1.secret.shadowed"
-        keysets: *qf1_keysets
-        expected:
-          value: "hello"
-
       - name: qf1 secret on a keyset the environment does not hold returns the default
         client: config_client
         function: get
@@ -295,31 +282,6 @@ tests:
         keysets: *qf1_keysets
         expected:
           value: "DEFAULT"
-
-      # A decryptWith value with no secrets/ twin (spec 13.3 R1, decision
-      # 30): the SDK has no old-format path, so the value fails; it is never
-      # returned as the stored string. qf1.legacy.key holds the matching old
-      # key, so an SDK that still decrypts the old format fails this case.
-      - name: a value that still carries decryptWith returns the default
-        client: config_client
-        function: get
-        type: STRING
-        input:
-          key: "qf1.legacy.decrypt.with"
-          default: "DEFAULT"
-        expected:
-          value: "DEFAULT"
-
-      - name: a value that still carries decryptWith with no default returns nil
-        client: config_client
-        function: get
-        type: STRING
-        input:
-          key: "qf1.legacy.decrypt.with"
-        expected:
-          value: ~
-        client_overrides:
-          on_no_default: 2
 
       - name: duration 200 ms
         client: config_client

@@ -502,7 +502,7 @@ tests:
   # ──────────────────────────────────────────────────
   - cases:
       # Plaintext source: "hello.world" (from confidential.new.string.json,
-      # confidential: true, no decryptWith). md5("hello.world") = 18aa7764566d19e9a9afb6ea0bf1fa81
+      # confidential: true). md5("hello.world") = 18aa7764566d19e9a9afb6ea0bf1fa81
       # First 5 hex = 18aa7 → redacted = "*****18aa7"
       - name: confidential plain string is redacted in selectedValue
         client: client

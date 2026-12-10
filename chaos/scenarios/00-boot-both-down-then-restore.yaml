@@ -36,6 +36,13 @@ tests:
       - within_ms: 5000
         must_hold_for_ms: 4500
         assert: "client.initState() == 'pending'"
+      # A getter called while init is still pending returns the code default
+      # and does not throw or block (qfg-8seuf.29.17; sync/async analysis
+      # 2026-11-03 section 3.2 and section 4 case 7). The runner evaluates
+      # from its own thread while the init call blocks on another.
+      - within_ms: 5000
+        must_hold_for_ms: 4500
+        assert: "client.initState() == 'pending' AND client.getString('config.with.only.default.env.row', 'CODE-DEFAULT') == 'CODE-DEFAULT'"
       # The retry after the restore lands inside the backoff cap (30s).
       - within_ms: 40000
         after_ms: 5000

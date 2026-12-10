@@ -25,6 +25,7 @@ import { resolve } from 'node:path';
 import { loadYamlFile } from '../yaml-loader.js';
 import { lookupErrorClass } from '../shared/error-mapping.js';
 import { caseKeysets, rejectKeysets } from '../shared/qf1.js';
+import { detailsExpectation, isDetailsCase } from '../shared/details.js';
 import {
   goSuiteName,
   goTestFunctionName,
@@ -461,10 +462,35 @@ function renderBody(
   return renderEvalBody(kase, features);
 }
 
+/**
+ * get_details (qfg-8seuf.29.17, shared/details.ts). sdk-go has one public
+ * details getter, Client.EvaluateDetails (untyped), so every YAML type calls
+ * it on the client the init-failure constructor returned.
+ */
+function renderDetailsBody(kase: YamlCase, features: Set<string>): string {
+  const d = detailsExpectation(kase);
+  features.add('assert');
+  features.add('require');
+  features.add('quonfig');
+  const reason = ({ ERROR: 'quonfig.ReasonError' } as Record<string, string>)[d.reason];
+  const code = ({ PROVIDER_NOT_READY: 'quonfig.ErrorCodeProviderNotReady' } as Record<string, string>)[d.errorCode];
+  if (!reason || !code) throw new Error(`no sdk-go constant for reason ${d.reason} / error code ${d.errorCode}`);
+  let body = clientSetup(kase, caseTiers(kase), features);
+  body += `\td := c.EvaluateDetails(${goStringLiteral(d.key)}, nil)\n`;
+  body += `\tassert.Equal(t, ${reason}, d.Reason)\n`;
+  body += `\tassert.Equal(t, ${code}, d.ErrorCode)\n`;
+  body += `\tassert.Nil(t, d.Value)\n`;
+  return body;
+}
+
 function renderEvalBody(kase: YamlCase, features: Set<string>): string {
   if ((kase.function ?? '').toString() === 'init') {
     rejectKeysets(kase, 'function: init');
     return renderInitFailureInitBody(kase, features);
+  }
+  if (isDetailsCase(kase)) {
+    rejectKeysets(kase, 'function: get_details');
+    return renderDetailsBody(kase, features);
   }
   const expected = kase.expected ?? {};
   // Rejects message_contains/message_excludes on a non-raise case.

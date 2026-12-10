@@ -38,6 +38,7 @@ import {
 } from '../shared/case-id.js';
 import { lookupErrorClass } from '../shared/error-mapping.js';
 import { caseKeysets, hasKeysets, rejectKeysets } from '../shared/qf1.js';
+import { detailsExpectation, isDetailsCase, type DetailsType } from '../shared/details.js';
 import { repeatSpec, repeatValueType } from '../shared/repeat.js';
 import { isMalformedDurationWithDefault } from '../shared/malformed-duration.js';
 import {
@@ -650,6 +651,11 @@ function renderEvalCall(
   exceptions: Set<string>,
   indent: string,
 ): string {
+  // Any other function (get_details, init, ...) has its own renderer; never
+  // let it fall through to a plain getter here (that would make it vacuous).
+  if (!['get', 'get_or_raise', 'get_feature_flag', 'enabled'].includes(fn)) {
+    throw new Error(`no java eval call for function: ${fn}`);
+  }
   const expected = kase.expected ?? {};
   const input = (kase.input ?? {}) as Record<string, unknown>;
   const hasDefault = Object.prototype.hasOwnProperty.call(input, 'default');
@@ -790,6 +796,16 @@ const INIT_TIMEOUT_EXC = 'com.quonfig.sdk.exceptions.QuonfigInitTimeoutException
  * continue client. api_status = two local HttpServers answering every
  * request with that status, used as the legs.
  */
+/** YAML type -> sdk-java public typed details getter and its default's type. */
+const JAVA_DETAILS_GETTERS: Record<DetailsType, { method: string; defaultType: string }> = {
+  STRING: { method: 'getStringDetails', defaultType: 'String' },
+  INT: { method: 'getIntDetails', defaultType: 'Long' },
+  DOUBLE: { method: 'getDoubleDetails', defaultType: 'Double' },
+  BOOLEAN: { method: 'getBoolDetails', defaultType: 'Boolean' },
+  STRING_LIST: { method: 'getStringListDetails', defaultType: 'java.util.List<String>' },
+  JSON: { method: 'getJsonDetails', defaultType: 'Object' },
+};
+
 function renderInitFailureBody(kase: YamlCase, exceptions: Set<string>): string {
   const ic: InitFailureClient = initFailureClient(kase);
   const fn = (kase.function ?? 'get').toString();
@@ -889,6 +905,18 @@ function renderInitFailureBody(kase: YamlCase, exceptions: Set<string>): string 
       }
       t += `${inner}}\n`;
     }
+  } else if (isDetailsCase(kase)) {
+    // get_details (qfg-8seuf.29.17, shared/details.ts): the public typed
+    // details getter, called with a null default, on the constructed client.
+    assertGetterAfterContinue(ic);
+    const d = detailsExpectation(kase);
+    const g = JAVA_DETAILS_GETTERS[d.type];
+    t += `${inner}try (Quonfig client = new Quonfig(o)) {\n`;
+    t += `${inner}  com.quonfig.sdk.EvaluationDetails<?> details = client.${g.method}(${javaStringLiteral(d.key)}, (${g.defaultType}) null);\n`;
+    t += `${inner}  assertEquals(com.quonfig.sdk.Reason.${d.reason}, details.reason());\n`;
+    t += `${inner}  assertEquals(com.quonfig.sdk.ErrorCode.${d.errorCode}, details.errorCode());\n`;
+    t += `${inner}  assertNull(details.value());\n`;
+    t += `${inner}}\n`;
   } else {
     assertGetterAfterContinue(ic);
     const input = kase.input ?? {};

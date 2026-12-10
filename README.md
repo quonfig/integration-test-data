@@ -213,6 +213,30 @@ body. On a `function: init` case, `expected.message_excludes` must hold for the 
 every message in its cause chain. Hung legs use `192.0.2.1:8001`/`:8002`, never port 1 (on the fetch
 bad-ports list, so node fails it at once).
 
+### Pre-ready details (`get_or_raise.yaml`, `function: get_details`)
+
+The `*_details` contract on a client that has never had config (qfg-8seuf.29.17; spec:
+`project/plans/2026-11-03-sdk-sync-async-analysis.md` section 3.2). Only on an init-failure client
+with `on_init_failure: continue`. Each target calls the SDK's public typed details getter for `type`
+(sdk-go: `Client.EvaluateDetails` for every type), with no default. Parsed by
+`generators/src/shared/details.ts`.
+
+```yaml
+      - name: "pre-ready STRING details report PROVIDER_NOT_READY"
+        function: get_details
+        type: STRING                     # STRING | INT | DOUBLE | BOOLEAN | STRING_LIST | JSON
+        input:
+          key: "any-key"                 # no default
+        expected:
+          reason: ERROR
+          error_code: PROVIDER_NOT_READY
+          value: ~
+        client_overrides:
+          on_init_failure: continue
+          init_timeout_ms: 500
+          api_urls: ["http://127.0.0.1:1", "http://127.0.0.1:2"]
+```
+
 ### Telemetry tests (`function: post`)
 
 ```yaml
