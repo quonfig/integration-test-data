@@ -292,6 +292,24 @@
           "description": "Optional: do not evaluate before this many ms from t=0 (absolute, like at_ms). Before it there is no evaluation, no PASS, no hold start, and the expectation is not terminal; holds start at or after it. within_ms is unchanged. Default 0. Must be < within_ms (checked by the validator). Harness loaders reject unknown expectation keys so a harness that predates this field fails loudly instead of ignoring it.",
           "type": "integer",
           "minimum": 0
+        },
+        "not_applicable": {
+          "description": "Optional: declares a runner state in which this expectation cannot be evaluated, with the reason (README Timeline rule 5). 'no_client_object_while_init_pending': a tick where the runner holds no client object and initState() is 'pending' is not applicable (no hold start, no reset, no failure). If any tick in the window has a client object while pending, the expectation is evaluated normally. If the hold never completed and no tick had a client object while pending, the result is NOT_APPLICABLE: its own status, never PASS, never SKIPPED, printed with the reason.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["when", "reason"],
+          "properties": {
+            "when": {
+              "type": "string",
+              "enum": ["no_client_object_while_init_pending"]
+            },
+            "reason": {
+              "description": "Why the state is unreachable, written for a human. Printed by the runner with the NOT_APPLICABLE result.",
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          }
         }
       }
     }

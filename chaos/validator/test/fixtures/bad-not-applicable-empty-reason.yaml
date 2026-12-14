@@ -1,0 +1,24 @@
+function: init_failure
+tests:
+  - name: "bad-not-applicable-empty-reason"
+    setup:
+      sdk: any
+      sse_endpoint: chaos
+      http_endpoint: chaos
+      wall_clock_seconds: 45
+      on_init_failure: wait
+      init_timeout_ms: 2000
+    chaos:
+      - at_ms: 0
+        inject:
+          name: boot_outage
+          both_down_ms: 5000
+      - at_ms: 5000
+        clear: boot_outage
+    expectations:
+      - within_ms: 5000
+        must_hold_for_ms: 4500
+        assert: "client.initState() == 'pending' AND client.getString('k', 'D') == 'D'"
+        not_applicable:
+          when: no_client_object_while_init_pending
+          reason: ""

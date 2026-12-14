@@ -196,6 +196,35 @@ SKIPPED (a whole-expression `server_metric(...)`) are terminal once reached. On 
 4. **Harness loaders reject unknown expectation keys**, naming the key, exactly as the schema
    does (`additionalProperties: false`). A harness pinned to a newer ITD than it implements must
    fail loudly, not silently drop a timing field such as `after_ms`.
+5. **`not_applicable`** (optional object on an expectation): declares a runner state in which the
+   expectation cannot be evaluated, with the reason. Both keys are required and nothing else is
+   allowed:
+
+   ```yaml
+   not_applicable:
+     when: no_client_object_while_init_pending   # the only value today
+     reason: "<why, written for a human>"         # non-empty
+   ```
+
+   Semantics for `when: no_client_object_while_init_pending`:
+   - Each tick, if the runner holds **no client object** and the runner-tracked `initState()` is
+     `'pending'`, the tick is not applicable: it neither starts nor resets the hold and is not a
+     failure.
+   - If at **any** tick in the window the runner holds a client object while `initState()` is
+     `'pending'`, the expectation is evaluated normally for the whole window (PASS/FAIL as usual).
+     SDKs that construct the client before init (node, python, net) always hold it before init, so
+     for them the key is inert and the expectation is a real test.
+   - At `within_ms`, if the hold never completed and no tick ever had a client object while
+     pending, the result is **NOT_APPLICABLE**. Otherwise the usual FAIL.
+   - NOT_APPLICABLE is its own terminal status: never counted as PASS, never labelled SKIPPED. The
+     runner prints the `reason` from the YAML with it and reports it in the run summary as its own
+     count (e.g. `not applicable: 1`).
+   - Without the key, a `client.<getter>` leaf evaluated with no client object fails the leaf (e.g.
+     "no client object yet (init call has not returned)"). A probe must never answer with the
+     expected default when there is no client to ask.
+
+   Used by case 7 of `00-boot-both-down-then-restore.yaml`, where go `NewClient`, the java
+   constructor and ruby `Client.new` return no object until init decides.
 
 The validator also rejects `after_ms >= within_ms` and `after_ms + must_hold_for_ms > within_ms`
 (with `after_ms` defaulting to 0, so a hold longer than its window is rejected too).
