@@ -280,3 +280,87 @@ test('schema accepts the ordering topology + per-upstream generation vocabulary'
   const result = validateObject(doc);
   assert.equal(result.valid, true, `expected valid, got errors: ${JSON.stringify(result.errors)}`);
 });
+
+test('accepts not_applicable on an expectation (Timeline rule 5)', () => {
+  const result = validateYaml(load(join(FIXTURES, 'good-not-applicable.yaml')));
+  assert.equal(result.valid, true, `expected valid, got errors: ${JSON.stringify(result.errors)}`);
+});
+
+test('rejects not_applicable without a reason', () => {
+  const result = validateYaml(load(join(FIXTURES, 'bad-not-applicable-missing-reason.yaml')));
+  assert.equal(result.valid, false);
+  assert.ok(
+    result.errors!.some((e) => /not_applicable/.test(e) && /reason/.test(e)),
+    `expected a missing-reason error, got: ${JSON.stringify(result.errors)}`,
+  );
+});
+
+test('rejects not_applicable with an empty reason', () => {
+  const result = validateYaml(load(join(FIXTURES, 'bad-not-applicable-empty-reason.yaml')));
+  assert.equal(result.valid, false);
+  assert.ok(
+    result.errors!.some((e) => /not_applicable\/reason/.test(e)),
+    `expected an empty-reason error, got: ${JSON.stringify(result.errors)}`,
+  );
+});
+
+test('rejects not_applicable with a whitespace-only reason', () => {
+  const doc = {
+    function: 'init_failure',
+    tests: [
+      {
+        name: 'probe',
+        setup: { sdk: 'any', sse_endpoint: 'chaos', on_init_failure: 'wait', init_timeout_ms: 2000 },
+        expectations: [
+          {
+            within_ms: 5000,
+            assert: "client.initState() == 'pending'",
+            not_applicable: { when: 'no_client_object_while_init_pending', reason: '   ' },
+          },
+        ],
+      },
+    ],
+  };
+  const result = validateObject(doc);
+  assert.equal(result.valid, false);
+  assert.ok(
+    result.errors!.some((e) => /not_applicable\/reason/.test(e)),
+    `expected a blank-reason error, got: ${JSON.stringify(result.errors)}`,
+  );
+});
+
+test('rejects not_applicable with an unknown when', () => {
+  const result = validateYaml(load(join(FIXTURES, 'bad-not-applicable-unknown-when.yaml')));
+  assert.equal(result.valid, false);
+  assert.ok(
+    result.errors!.some((e) => /not_applicable\/when/.test(e)),
+    `expected an unknown-when error, got: ${JSON.stringify(result.errors)}`,
+  );
+});
+
+test('rejects an extra key inside not_applicable', () => {
+  const result = validateYaml(load(join(FIXTURES, 'bad-not-applicable-extra-key.yaml')));
+  assert.equal(result.valid, false);
+  assert.ok(
+    result.errors!.some((e) => /not_applicable/.test(e) && /sdks/.test(e)),
+    `expected the extra key to be named, got: ${JSON.stringify(result.errors)}`,
+  );
+});
+
+test('scenario 00 case 7 (wait test, expectation 1) declares not_applicable with a reason', async () => {
+  const yaml = await import('js-yaml');
+  const doc = yaml.load(load(join(SCENARIOS, '00-boot-both-down-then-restore.yaml'))) as {
+    tests: Array<{
+      name: string;
+      setup: { on_init_failure?: string };
+      expectations: Array<{ not_applicable?: { when: string; reason: string } }>;
+    }>;
+  };
+  const wait = doc.tests.find((t) => t.setup.on_init_failure === 'wait');
+  assert.ok(wait, 'expected the wait test');
+  const na = wait!.expectations[1].not_applicable;
+  assert.equal(na?.when, 'no_client_object_while_init_pending');
+  assert.ok((na?.reason ?? '').trim().length > 0, 'expected a non-empty reason');
+  const others = doc.tests.flatMap((t) => t.expectations).filter((e) => e.not_applicable);
+  assert.equal(others.length, 1, 'only case 7 carries not_applicable');
+});

@@ -7,6 +7,12 @@
 # makes the init call (go NewClient, node/js init(), python init(), ruby
 # Client.new, net InitAsync, java constructor) on a separate thread/task so it
 # can tick while init blocks, and reports it through client.initState().
+# Whether the runner holds a client object while init is pending depends on
+# the SDK: node, python and net construct the client first and then call
+# init, so they hold it; go NewClient, ruby Client.new and the java
+# constructor ARE the init call and return no object until init decides. A
+# client.<getter> leaf with no client object fails, unless the expectation
+# declares not_applicable (README "Timeline rules" 5).
 #
 # Fixture key: config.with.only.default.env.row has only a default row, so it
 # resolves to "hello from no env row" whatever environment the SDK key maps to.
@@ -36,13 +42,19 @@ tests:
       - within_ms: 5000
         must_hold_for_ms: 4500
         assert: "client.initState() == 'pending'"
-      # A getter called while init is still pending returns the code default
-      # and does not throw or block (qfg-8seuf.29.17; sync/async analysis
-      # 2026-11-03 section 3.2 and section 4 case 7). The runner evaluates
-      # from its own thread while the init call blocks on another.
+      # A getter called on a client object the app already holds, while init
+      # is still pending, returns the code default and does not throw or
+      # block (qfg-8seuf.29.17; sync/async analysis 2026-11-03 section 3.2
+      # and section 4 case 7). The runner evaluates from its own thread while
+      # the init call blocks on another. Real for node, python and net, which
+      # hold the client before init; NOT_APPLICABLE for go, java and ruby
+      # while they hold no client object (README "Timeline rules" 5).
       - within_ms: 5000
         must_hold_for_ms: 4500
         assert: "client.initState() == 'pending' AND client.getString('config.with.only.default.env.row', 'CODE-DEFAULT') == 'CODE-DEFAULT'"
+        not_applicable:
+          when: no_client_object_while_init_pending
+          reason: "go NewClient, the java constructor and ruby Client.new are the init call and return no client object until init decides, so no app code can hold a client while a wait init is pending. The pre-ready property (a client that exists but has no config returns the code default) is covered with a real client object by the continue test and the caught-fail test in this file."
       # The retry after the restore lands inside the backoff cap (30s).
       - within_ms: 40000
         after_ms: 5000

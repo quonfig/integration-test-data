@@ -18,6 +18,42 @@ Areas used below:
 
 ## Unreleased
 
+## v2026.12.14 - 2026-12-14
+
+Case 7 becomes a declared, enforced not-applicable for SDKs whose init call
+returns no client object while a `wait` init is pending.
+
+- **Contracts**: new optional expectation key `not_applicable`
+  (`chaos/schema/scenario.schema.json`): an object with `when` (enum, only
+  `no_client_object_while_init_pending` today) and a non-empty `reason`, both
+  required, no other keys. The validator enforces it, with bad fixtures for a
+  missing, empty or blank `reason`, an unknown `when` and an extra key.
+  Semantics are README "Timeline rules" 5: a tick with no client object while
+  `initState()` is `'pending'` is not applicable (no hold start, no reset, not
+  a failure); any tick with a client object while pending makes the
+  expectation evaluate normally for the whole window; otherwise the result at
+  `within_ms` is NOT_APPLICABLE, its own status (never PASS, never SKIPPED),
+  printed with the `reason` and counted separately in the run summary.
+- **Contracts**: `chaos/scenarios/00-boot-both-down-then-restore.yaml`, `wait`
+  test, expectation 1 (case 7) carries `not_applicable` with the reason: go
+  `NewClient`, the java constructor and ruby `Client.new` return no client
+  object until init decides; the pre-ready property is covered with a real
+  client by the `continue` and caught-`fail` tests. The header comment no
+  longer implies every runner holds a client during the pending window.
+
+### Upgrade notes
+
+- Harness loaders must accept `not_applicable` on an expectation (Timeline
+  rule 4 rejects unknown keys, so a loader that predates it fails the
+  scenario) and implement the rule 5 semantics, including a distinct
+  NOT_APPLICABLE status that prints the reason.
+- A `client.<getter>` leaf with no client object must fail the leaf (or, under
+  the key, make the tick not applicable). Remove any probe fallback that
+  returns the caller's default when there is no client (go, ruby).
+- node, python and net hold a client before init, so the key is inert for
+  them: case 7 stays a real test. They only need the loader to accept the key
+  when they bump.
+
 ## v2026.12.10 - 2026-12-10
 
 The SDK 3.0 wave tag (epic qfg-8seuf.29): the six backend SDK majors
