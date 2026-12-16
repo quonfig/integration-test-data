@@ -31,14 +31,14 @@ function phpAvailable(): boolean {
 
 test('PHP_ERRORS maps every error key to a Quonfig\\Exception class', () => {
   const want: Record<string, string> = {
-    missing_default: 'Quonfig\\Exception\\MissingDefault',
-    type_mismatch: 'Quonfig\\Exception\\TypeMismatch',
-    unable_to_coerce_env_var: 'Quonfig\\Exception\\UnableToCoerce',
-    missing_env_var: 'Quonfig\\Exception\\MissingEnvVar',
-    unable_to_decrypt: 'Quonfig\\Exception\\UnableToDecrypt',
-    initialization_timeout: 'Quonfig\\Exception\\InitializationTimeout',
-    missing_environment: 'Quonfig\\Exception\\MissingEnvironment',
-    invalid_environment: 'Quonfig\\Exception\\InvalidEnvironment',
+    missing_default: 'Quonfig\\Exception\\MissingDefaultError',
+    type_mismatch: 'Quonfig\\Exception\\TypeMismatchError',
+    unable_to_coerce_env_var: 'Quonfig\\Exception\\EnvVarParseError',
+    missing_env_var: 'Quonfig\\Exception\\MissingEnvVarError',
+    unable_to_decrypt: 'Quonfig\\Exception\\DecryptionError',
+    initialization_timeout: 'Quonfig\\Exception\\InitializationTimeoutError',
+    missing_environment: 'Quonfig\\Exception\\MissingEnvironmentError',
+    invalid_environment: 'Quonfig\\Exception\\InvalidEnvironmentError',
   };
   for (const [key, cls] of Object.entries(want)) {
     assert.equal(lookupErrorClass('php', key), cls, key);
@@ -100,7 +100,37 @@ test('typed get_or_raise runs the typed getter on an onNoDefault error client', 
   });
   assert.match(body, /\$client = \$this->buildClient\(\['onNoDefault' => 'error'\]\);/);
   assert.match(body, /\$client->getString\('missing'\);/);
-  assert.match(body, /catch \(\\Quonfig\\Exception\\MissingDefault \$e\)/);
+  assert.match(body, /catch \(\\Quonfig\\Exception\\MissingDefaultError \$e\)/);
+});
+
+test('function: enabled calls isEnabled (sdk-node name, parity review P8)', () => {
+  const body = renderPhpCase('enabled.yaml', {
+    name: 'x',
+    function: 'enabled',
+    input: { flag: 'f' },
+    expected: { value: true },
+  });
+  assert.match(body, /\$client->isEnabled\('f'\)/);
+  assert.doesNotMatch(body, /featureIsOn/);
+});
+
+test('a datadir override passes the datadir option (sdk-node name, parity review P7)', () => {
+  const body = renderPhpCase('datadir_environment.yaml', {
+    name: 'x',
+    function: 'get',
+    type: 'STRING',
+    input: { key: 'james.test.key' },
+    client_overrides: { datadir: 'integration-tests', environment: 'Production' },
+    expected: { value: 'test4' },
+  });
+  assert.match(body, /'datadir' => \$this->dataDir\(\)/);
+  assert.doesNotMatch(body, /'dataDir' =>/);
+});
+
+test('init failures assert the Ruby-named InitializationError classes (parity review P12)', () => {
+  const src = readFileSync(new URL('../targets/php.ts', import.meta.url), 'utf8');
+  assert.match(src, /'\\\\Quonfig\\\\Exception\\\\InitializationError'/);
+  assert.match(src, /'\\\\Quonfig\\\\Exception\\\\InitializationTimeoutError'/);
 });
 
 test('renders every suite with one test per YAML case and no skips', () => {

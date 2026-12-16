@@ -131,22 +131,22 @@ const DOTNET_ERRORS: ErrorMap = {
 };
 
 // sdk-php exception classes, all under Quonfig\Exception\ (plan
-// project/plans/2026-12-15-sdk-php.md section 3, D8). One class per error
-// key: the typed getters raise them on a client with the default
+// project/plans/2026-12-15-sdk-php.md section 3, D8), named as sdk-ruby's
+// Quonfig::Errors (parity review P12). One class per error key: the typed getters raise them on a client with the default
 // onNoDefault: 'error', like sdk-node and sdk-ruby. Fully qualified without
 // the leading backslash; the php target adds it. The init errors
-// (InitFailed, InitializationTimeout) are asserted by the init-failure
+// (InitializationError, InitializationTimeoutError) are asserted by the init-failure
 // path in targets/php.ts; initialization_timeout is listed here too so a
 // getter case expecting it resolves.
 const PHP_ERRORS: ErrorMap = {
-  missing_default: 'Quonfig\\Exception\\MissingDefault',
-  initialization_timeout: 'Quonfig\\Exception\\InitializationTimeout',
-  missing_env_var: 'Quonfig\\Exception\\MissingEnvVar',
-  unable_to_coerce_env_var: 'Quonfig\\Exception\\UnableToCoerce',
-  unable_to_decrypt: 'Quonfig\\Exception\\UnableToDecrypt',
-  type_mismatch: 'Quonfig\\Exception\\TypeMismatch',
-  missing_environment: 'Quonfig\\Exception\\MissingEnvironment',
-  invalid_environment: 'Quonfig\\Exception\\InvalidEnvironment',
+  missing_default: 'Quonfig\\Exception\\MissingDefaultError',
+  initialization_timeout: 'Quonfig\\Exception\\InitializationTimeoutError',
+  missing_env_var: 'Quonfig\\Exception\\MissingEnvVarError',
+  unable_to_coerce_env_var: 'Quonfig\\Exception\\EnvVarParseError',
+  unable_to_decrypt: 'Quonfig\\Exception\\DecryptionError',
+  type_mismatch: 'Quonfig\\Exception\\TypeMismatchError',
+  missing_environment: 'Quonfig\\Exception\\MissingEnvironmentError',
+  invalid_environment: 'Quonfig\\Exception\\InvalidEnvironmentError',
 };
 
 const ERROR_MAPS: Record<TargetName, ErrorMap> = {

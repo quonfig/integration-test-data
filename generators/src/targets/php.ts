@@ -14,7 +14,7 @@
 //   3. PUBLIC API only. Every case drives Quonfig\Client the way a customer
 //      does: the typed getter named by the YAML `type:` (getString / getInt /
 //      getFloat / getBool / getStringList / getJson / getDuration),
-//      featureIsOn for `function: enabled`, and evaluateDetails for
+//      isEnabled for `function: enabled`, and evaluateDetails for
 //      `get_details` and the datadir raw-value check. A typed `get_or_raise`
 //      case is that typed getter on a client with onNoDefault 'error' (D8:
 //      there are no ...OrThrow methods), the same shape as the node and ruby
@@ -28,10 +28,10 @@
 // test/integration/test_helpers.rb). It provides:
 //
 //   buildClient(array $options = []): Client
-//       A client on the shared corpus (dataDir data/integration-tests,
+//       A client on the shared corpus (datadir data/integration-tests,
 //       environment Production), telemetry off, with $options merged in.
 //   newClient(array $options): Client
-//       `new Client($options)` plus only test isolation (a per-test storePath,
+//       `new Client($options)` plus only test isolation (a per-test store,
 //       telemetry off unless $options sets it).
 //   dataDir(): string
 //       Absolute path of integration-test-data/data/integration-tests.
@@ -75,10 +75,10 @@
 //
 // SDK surface the generated tests assume (plan section 3): exception classes
 // under Quonfig\Exception\ (PHP_ERRORS in shared/error-mapping.ts, plus
-// InitFailed); InitFailed and InitializationTimeout expose a public `reason`
-// ('unavailable' | 'unauthorized' | 'timeout'); evaluateDetails() returns an
-// object with public `value`, `reason` and `errorCode` (strings such as
-// 'ERROR' and 'PROVIDER_NOT_READY').
+// InitializationError); InitializationError and InitializationTimeoutError
+// expose a public `reason` ('unavailable' | 'unauthorized' | 'timeout');
+// evaluateDetails() returns an object with public `value`, `reason` and
+// `errorCode` (strings such as 'ERROR' and 'PROVIDER_NOT_READY').
 
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -105,8 +105,8 @@ import type { ContextTypes, NormalizedCase, YamlCase } from '../types.js';
 const GENERATOR_PATH = 'integration-test-data/generators/src/targets/php.ts';
 const NAMESPACE = 'Quonfig\\Tests\\Integration';
 const BASE_CLASS = 'IntegrationTestCase';
-const INIT_FAILED_CLASS = '\\Quonfig\\Exception\\InitFailed';
-const INIT_TIMEOUT_CLASS = '\\Quonfig\\Exception\\InitializationTimeout';
+const INIT_FAILED_CLASS = '\\Quonfig\\Exception\\InitializationError';
+const INIT_TIMEOUT_CLASS = '\\Quonfig\\Exception\\InitializationTimeoutError';
 
 /** YAML basename -> PHPUnit class name ("get.yaml" -> "GetTest"). */
 export function phpSuiteClassName(yamlBasename: string): string {
@@ -386,7 +386,7 @@ function planCall(kase: YamlCase): CallPlan {
 
   if (fn === 'enabled') {
     if (hasDefault) throw new Error('function: enabled does not take input.default');
-    return { setup, call: `${receiver}->featureIsOn(${[keyLit, ...(localLit ? [localLit] : [])].join(', ')})` };
+    return { setup, call: `${receiver}->isEnabled(${[keyLit, ...(localLit ? [localLit] : [])].join(', ')})` };
   }
   if (fn !== 'get' && fn !== 'get_or_raise') {
     throw new Error(`unsupported function ${JSON.stringify(fn)}`);
@@ -504,8 +504,8 @@ function initFailureArgs(ic: InitFailureClient, extra: Array<[string, string]>):
 
 /**
  * Init-failure case body (shared/init-failure.ts). The constructor is the
- * init call (D9): under fail it throws and there is no client. InitFailed
- * carries `reason`; InitializationTimeout is the deadline case (reason
+ * init call (D9): under fail it throws and there is no client.
+ * InitializationError carries `reason`; InitializationTimeoutError is the deadline case (reason
  * timeout). A getter case runs on a continue client. The SDK logs the init
  * failure on purpose, so the tearDown log check is disarmed.
  */
@@ -597,12 +597,12 @@ function datadirOptions(kase: YamlCase, allowed: string[]): Array<[string, strin
   for (const k of Object.keys(overrides)) {
     if (!allowed.includes(k)) throw new Error(`unsupported client_overrides.${k} on a datadir case`);
   }
-  if (hasOwn(overrides, 'datadir')) opts.push(['dataDir', '$this->dataDir()']);
+  if (hasOwn(overrides, 'datadir')) opts.push(['datadir', '$this->dataDir()']);
   if (hasOwn(overrides, 'environment')) opts.push(['environment', phpStringLiteral(String(overrides.environment))]);
   return opts;
 }
 
-/** datadir_environment.yaml: a client on dataDir + environment, or an init raise. */
+/** datadir_environment.yaml: a client on datadir + environment, or an init raise. */
 function renderDatadirBody(kase: YamlCase): string[] {
   const expected = kase.expected ?? {};
   const func = (kase.function ?? 'get').toString();

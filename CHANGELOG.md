@@ -18,6 +18,19 @@ Areas used below:
 
 ## Unreleased
 
+- **Generators**: the `php` target follows sdk-php's parity renames
+  (project/plans/2026-12-16-new-sdk-parity-review.md P7, P8, P12; bead
+  qfg-mbxe1.14): `function: enabled` calls `isEnabled()` (was
+  `featureIsOn()`), a `datadir` client override passes the `datadir` option
+  (was `dataDir`), and `PHP_ERRORS` and the init-failure assertions use
+  sdk-ruby's names with an `Error` suffix (`MissingDefaultError`,
+  `TypeMismatchError`, `EnvVarParseError`, `MissingEnvVarError`,
+  `DecryptionError`, `InitializationError`, `InitializationTimeoutError`,
+  `MissingEnvironmentError`, `InvalidEnvironmentError`). No other target's
+  output changes.
+- **Upgrade notes**: sdk-php must ship the renamed methods, option and
+  exception classes in the same PR that bumps to this tag.
+
 ## v2026.12.16.1 - 2026-12-16
 
 qf2 (post-quantum, X-Wing) secrets test data, opt-in, and the approved qf1
