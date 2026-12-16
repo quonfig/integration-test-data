@@ -18,6 +18,14 @@ Areas used below:
 
 ## Unreleased
 
+- **Generators**: the dotnet target implements `--with=qf2` (bead qfg-71so0.8).
+  It emits `SecretsQf2Tests.cs` with a `Qf2TestKeyset` helper (a `qf2:` label
+  derives `qf2-priv-` + base64url(SHA-256("quonfig qf2 test vector: key " +
+  label + " #0")), other labels as `Qf1TestKeyset`); a `requires: xwing` case
+  renders as an if/else on `Qf2Runtime.XWingAvailable()`, which sdk-net
+  provides in its hand-written `tests/Quonfig.Sdk.Tests/Integration/Qf2Runtime.cs`.
+  Without `--with=qf2` the dotnet output is byte-identical to v2026.12.16.1.
+
 ## v2026.12.16.1 - 2026-12-16
 
 qf2 (post-quantum, X-Wing) secrets test data, opt-in, and the approved qf1
