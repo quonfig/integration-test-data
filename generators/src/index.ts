@@ -19,12 +19,26 @@ const __dirname = dirname(__filename);
 const KNOWN_TARGETS = ['ruby', 'go', 'node', 'python', 'java', 'dotnet', 'php'] as const;
 type Target = (typeof KNOWN_TARGETS)[number];
 
+// Opt-in suites (`--with=<name>`, repeatable). A suite outside tests/eval/
+// is emitted only for a target that implements it and only when asked, so an
+// SDK that bumps its pin without asking gets byte-identical output.
+//   qf2  tests/eval-qf2/secrets_qf2.yaml (bead qfg-71so0.2)
+const KNOWN_WITH = ['qf2'] as const;
+type With = (typeof KNOWN_WITH)[number];
+
+/** Targets that implement each opt-in suite. Add a target here with its rendering. */
+const WITH_TARGETS: Record<With, readonly Target[]> = {
+  qf2: ['node'],
+};
+
 interface CliArgs {
   targets: Target[];
+  with: Set<With>;
 }
 
 function parseArgs(argv: string[]): CliArgs {
   const targets: Target[] = [];
+  const withs = new Set<With>();
   for (const arg of argv) {
     if (arg.startsWith('--target=')) {
       const v = arg.slice('--target='.length);
@@ -34,6 +48,12 @@ function parseArgs(argv: string[]): CliArgs {
         );
       }
       targets.push(v as Target);
+    } else if (arg.startsWith('--with=')) {
+      const v = arg.slice('--with='.length);
+      if (!(KNOWN_WITH as readonly string[]).includes(v)) {
+        throw new Error(`unknown --with=${v}. Known: ${KNOWN_WITH.join(', ')}`);
+      }
+      withs.add(v as With);
     } else if (arg === '--help' || arg === '-h') {
       printHelp();
       process.exit(0);
@@ -41,10 +61,17 @@ function parseArgs(argv: string[]): CliArgs {
       throw new Error(`unexpected argument: ${arg}`);
     }
   }
-  if (targets.length === 0) {
-    return { targets: [...KNOWN_TARGETS] };
+  const chosen = targets.length === 0 ? [...KNOWN_TARGETS] : targets;
+  for (const w of withs) {
+    const missing = chosen.filter((t) => !WITH_TARGETS[w].includes(t));
+    if (missing.length > 0) {
+      throw new Error(
+        `--with=${w} is not implemented for target(s) ${missing.join(', ')} yet; ` +
+          `add the rendering to generators/src/targets/<target>.ts (node.ts is the reference) and list the target in WITH_TARGETS`,
+      );
+    }
   }
-  return { targets };
+  return { targets: chosen, with: withs };
 }
 
 function printHelp(): void {
@@ -62,6 +89,9 @@ function printHelp(): void {
       '  php      sdk-php/tests/Integration/*Test.php (PHPUnit)',
       '',
       'Pass --target multiple times to run a subset; default is all.',
+      '',
+      'Opt-in suites (not generated unless asked):',
+      '  --with=qf2   tests/eval-qf2/secrets_qf2.yaml, qf2 secrets (targets: ' + WITH_TARGETS.qf2.join(', ') + ')',
     ].join('\n'),
   );
 }
@@ -73,7 +103,7 @@ function repoRoot(): string {
 }
 
 async function main(): Promise<void> {
-  const { targets } = parseArgs(process.argv.slice(2));
+  const { targets, with: withs } = parseArgs(process.argv.slice(2));
   const dataRoot = resolve(repoRoot(), 'tests', 'eval');
 
   let hadError = false;
@@ -94,7 +124,7 @@ async function main(): Promise<void> {
           const outDir = resolve(repoRoot(), '..', 'sdk-node', 'test', 'integration');
           console.log(`[node] reading ${dataRoot}`);
           console.log(`[node] writing to ${outDir}`);
-          const result = runNodeTarget(dataRoot, outDir);
+          const result = runNodeTarget(dataRoot, outDir, { qf2: withs.has('qf2') });
           for (const w of result.written) {
             console.log(wroteLine('node', w.path, w.cases));
           }

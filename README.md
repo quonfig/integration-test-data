@@ -130,6 +130,43 @@ Refresh after a spec change: `cd generators && npm run qf1:sync -- --from
 ../../project/plans/secrets-qf1/vectors.json`; check without writing:
 `npm run qf1:check -- --from <same path>`.
 
+The qf1 vectors' "later key format" stand-in is a `qf3-priv-` entry (it was
+`qf2-priv-` until qf2 became a real format; qf2 spec section 16 item 7).
+
+## qf2 secrets (opt-in)
+
+qf2 is qf1 with the X25519 key agreement replaced by the X-Wing post-quantum
+hybrid KEM (`project/plans/secrets-qf2-spec.md`, a delta on the qf1 spec).
+
+- `tests/secrets/qf2-vectors.json` is a byte-identical copy of
+  `project/plans/secrets-qf2/vectors.json` (TEST KEYS ONLY; `.gitleaks.toml`
+  allowlists that path). SDK unit tests read it for the crypto and for every
+  qf2 error class.
+- `data/integration-tests/secrets/qf2.secret.*.json` and the
+  `QUONFIG_KEYSET_TEST_MIXED` entry of `quonfig.json` are written by
+  `npm run qf2:sync` (manifest: `generators/src/shared/qf2-fixtures.ts`).
+  They have the shape of the qf1 documents and are decrypted only when read,
+  so an SDK that never reads them is unaffected.
+- The cases are in `tests/eval-qf2/secrets_qf2.yaml`, outside `tests/eval/`.
+  No target emits them unless asked: `npm run generate -- --target=<sdk>
+  --with=qf2`. Without the flag every target's output is unchanged, so a
+  qf1-only SDK can bump its pin safely. Only targets listed in
+  `WITH_TARGETS` (`generators/src/index.ts`) implement it; node is the
+  reference.
+- Their `keysets:` are the qf1 corpus keysets unchanged plus
+  `QUONFIG_KEYSET_TEST_MIXED` (a qf1 and a qf2 key). A label starting `qf2:`
+  names a qf2 test key: `qf2-priv-` + base64url(SHA-256(`"quonfig qf2 test
+  vector: key " + label + " #0"`)), derived at run time by the emitted
+  `qf2TestKeyset` helper.
+- `requires: xwing` marks a case whose result depends on whether the runtime
+  can perform X-Wing. Its generated test calls the SDK's own probe
+  (`xwingAvailable()`, from a test helper the SDK provides) and asserts
+  `expected` or `expected_without_xwing`. Every other qf2 case has one result
+  on every runtime and on a qf1-only reader.
+
+Refresh: `cd generators && npm run qf2:sync -- --from
+../../project/plans/secrets-qf2/vectors.json`; check: `npm run qf2:check`.
+
 ## Workflow
 
 ```

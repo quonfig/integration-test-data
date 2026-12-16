@@ -40,11 +40,15 @@ import {
   type InitFailureClient,
 } from '../shared/init-failure.js';
 import { caseKeysets, rejectKeysets } from '../shared/qf1.js';
+import { caseRequires, hasQf2Label } from '../shared/qf2.js';
+import { QF2_CASES_DIR, QF2_CASES_FILE } from '../shared/qf2-fixtures.js';
 import { detailsExpectation, isDetailsCase, type DetailsType } from '../shared/details.js';
 import type { ContextTypes, NormalizedCase, YamlCase } from '../types.js';
 
 interface SuiteEntry {
   yaml: string;
+  /** Directory of the YAML relative to the repo root; default tests/eval. */
+  dir?: string;
   out: string; // basename of generated file (e.g. "get.generated.test.ts")
   describe: string; // describe(...) label
 }
@@ -245,7 +249,34 @@ interface RenderedBody {
 /**
  * Render the body of a single `it(...)` callback (4-space indented).
  */
+/**
+ * A `requires: xwing` case (opt-in qf2 suite only, shared/qf2.ts) renders its
+ * body twice and picks one at run time with the SDK's own capability probe,
+ * `xwingAvailable()` from the SDK-owned test/integration/qf2-runtime.ts.
+ * Every other case renders exactly as before.
+ */
 function renderBody(yamlBasename: string, kase: YamlCase): RenderedBody {
+  const requires = caseRequires(kase);
+  if (requires === undefined) return renderBodyInner(yamlBasename, kase);
+  if (yamlBasename !== QF2_CASES_FILE) throw new Error(`requires: is only supported in ${QF2_CASES_FILE}`);
+  const { requires: _r, expected_without_xwing: alt, ...rest } = kase as YamlCase & { expected_without_xwing: YamlCase['expected'] };
+  const withXwing = renderBodyInner(yamlBasename, rest as YamlCase);
+  const without = renderBodyInner(yamlBasename, { ...rest, expected: alt } as YamlCase);
+  if (withXwing.timeoutMs !== without.timeoutMs) throw new Error('requires: both branches must share a timeout');
+  const indent = (body: string): string =>
+    body
+      .split('\n')
+      .map((line) => (line.length > 0 ? '  ' + line : line))
+      .join('\n');
+  let body = `    if (await xwingAvailable()) {\n`;
+  body += indent(withXwing.body);
+  body += `    } else {\n`;
+  body += indent(without.body);
+  body += `    }\n`;
+  return { body, ...(withXwing.timeoutMs ? { timeoutMs: withXwing.timeoutMs } : {}) };
+}
+
+function renderBodyInner(yamlBasename: string, kase: YamlCase): RenderedBody {
   const expected = kase.expected ?? {};
 
   if (yamlBasename === 'datadir_environment.yaml') {
@@ -438,7 +469,10 @@ function envObjectLiteral(kase: YamlCase): string | null {
   const envVars = kase.env_vars && typeof kase.env_vars === 'object' ? stringifyEnvVars(kase.env_vars) : {};
   const entries = Object.entries(envVars).map(([k, v]) => `${tsObjectKey(k)}: ${tsStringLiteral(v)}`);
   for (const ks of caseKeysets(kase)) {
-    entries.push(`${tsObjectKey(ks.name)}: qf1TestKeyset(${ks.labels.map(tsStringLiteral).join(', ')})`);
+    // A keyset holding a qf2 test key (opt-in qf2 suite) uses qf2TestKeyset,
+    // which derives labels of both formats; qf1-only keysets are unchanged.
+    const helper = hasQf2Label(ks.labels) ? 'qf2TestKeyset' : 'qf1TestKeyset';
+    entries.push(`${tsObjectKey(ks.name)}: ${helper}(${ks.labels.map(tsStringLiteral).join(', ')})`);
   }
   return entries.length === 0 ? null : `{ ${entries.join(', ')} }`;
 }
@@ -955,9 +989,9 @@ function renderFile(suite: SuiteEntry, result: RenderResult): string {
   const isPost = suite.yaml === 'post.yaml' || suite.yaml === 'telemetry.yaml';
 
   let out = '';
-  out += `// Code generated from integration-test-data/tests/eval/${suite.yaml}. DO NOT EDIT.\n`;
+  out += `// Code generated from integration-test-data/${suite.dir ?? 'tests/eval'}/${suite.yaml}. DO NOT EDIT.\n`;
   out += `// Regenerate with:\n`;
-  out += `//   cd integration-test-data/generators && npm run generate -- --target=node\n`;
+  out += `//   cd integration-test-data/generators && npm run generate -- --target=node${suite.dir ? ' --with=qf2' : ''}\n`;
   out += `// Source: ${GENERATOR_PATH}\n`;
   out += `\n`;
 
@@ -1023,7 +1057,11 @@ function renderFile(suite: SuiteEntry, result: RenderResult): string {
   // overrides, telemetry client + endpoint). It evaluates nothing itself.
   out += `import { describe, it, expect } from "vitest";\n`;
   const usesQf1Keysets = result.rendered.some((r) => r.source.includes('qf1TestKeyset('));
-  if (usesQf1Keysets) out += `import { createHash } from "node:crypto";\n`;
+  const usesQf2Keysets = result.rendered.some((r) => r.source.includes('qf2TestKeyset('));
+  if (usesQf1Keysets || usesQf2Keysets) out += `import { createHash } from "node:crypto";\n`;
+  if (result.rendered.some((r) => r.source.includes('xwingAvailable()'))) {
+    out += `import { xwingAvailable } from "./qf2-runtime";\n`;
+  }
   if (isPost) {
     out += `import { collectTelemetry, telemetryPost, TELEMETRY_PROBE_KEY } from "./setup";\n`;
     if (result.rendered.some((r) => r.source.includes('withEnvResult('))) {
@@ -1042,6 +1080,7 @@ function renderFile(suite: SuiteEntry, result: RenderResult): string {
   }
 
   if (usesQf1Keysets) out += NODE_QF1_TEST_KEYSET_HELPER;
+  if (usesQf2Keysets) out += NODE_QF2_TEST_KEYSET_HELPER;
 
   out += `describe(${tsStringLiteral(suite.describe)}, () => {\n`;
   for (const r of result.rendered) {
@@ -1059,6 +1098,23 @@ function renderFile(suite: SuiteEntry, result: RenderResult): string {
 const NODE_QF1_TEST_KEYSET_HELPER = `function qf1TestKeyset(...labels: string[]): string {
   return labels
     .map((label) => "qf1-priv-" + createHash("sha256").update("qf1 test vector private key: " + label, "utf8").digest("base64url"))
+    .join(",");
+}
+
+`;
+
+// qf2 test keys (shared/qf2.ts): as qf1TestKeyset, but a label starting
+// "qf2:" names a qf2 test key, whose private entry is "qf2-priv-" +
+// base64url-no-pad(SHA-256("quonfig qf2 test vector: key " + label + " #0")),
+// exactly as tests/secrets/qf2-vectors.json derives it. Other labels are qf1
+// test keys.
+const NODE_QF2_TEST_KEYSET_HELPER = `function qf2TestKeyset(...labels: string[]): string {
+  return labels
+    .map((label) =>
+      label.startsWith("qf2:")
+        ? "qf2-priv-" + createHash("sha256").update("quonfig qf2 test vector: key " + label.slice(4) + " #0", "utf8").digest("base64url")
+        : "qf1-priv-" + createHash("sha256").update("qf1 test vector private key: " + label, "utf8").digest("base64url"),
+    )
     .join(",");
 }
 
@@ -1150,19 +1206,39 @@ export interface NodeRunResult {
   written: { path: string; cases: number }[];
 }
 
+export interface NodeRunOptions {
+  /** Also emit the opt-in qf2 suite (--with=qf2). */
+  qf2?: boolean;
+}
+
+/**
+ * The opt-in qf2 suite (tests/eval-qf2/secrets_qf2.yaml, bead qfg-71so0.2),
+ * emitted only with --with=qf2. Its `requires: xwing` cases import
+ * xwingAvailable() from test/integration/qf2-runtime.ts, which sdk-node
+ * provides (its own capability probe, qf2 spec 9.4).
+ */
+const QF2_SUITE: SuiteEntry = {
+  yaml: QF2_CASES_FILE,
+  dir: QF2_CASES_DIR,
+  out: 'secrets_qf2.generated.test.ts',
+  describe: 'secrets_qf2',
+};
+
 /**
  * Entry point used by src/index.ts.
  *
  * @param dataRoot integration-test-data/tests/eval (absolute)
  * @param outDir   sdk-node/test/integration         (absolute)
  */
-export function runNodeTarget(dataRoot: string, outDir: string): NodeRunResult {
+export function runNodeTarget(dataRoot: string, outDir: string, opts: NodeRunOptions = {}): NodeRunResult {
   mkdirSync(outDir, { recursive: true });
   const written: NodeRunResult['written'] = [];
   const unsupportedSeen = new Set<string>();
+  const suites = opts.qf2 ? [...SUITES, QF2_SUITE] : SUITES;
 
-  for (const suite of SUITES) {
-    const yamlPath = resolve(dataRoot, suite.yaml);
+  for (const suite of suites) {
+    // dataRoot is <repo>/tests/eval; a suite with `dir` lives elsewhere in the repo.
+    const yamlPath = suite.dir ? resolve(dataRoot, '..', '..', suite.dir, suite.yaml) : resolve(dataRoot, suite.yaml);
     const cases = loadYamlFile(yamlPath, suite.yaml);
     const result = renderCases(suite.yaml, cases, unsupportedSeen);
     const src = renderFile(suite, result);

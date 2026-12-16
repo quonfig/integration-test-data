@@ -18,6 +18,45 @@ Areas used below:
 
 ## Unreleased
 
+qf2 (post-quantum, X-Wing) secrets test data, opt-in, and the approved qf1
+vector stand-in change (bead qfg-71so0.2). Without `--with=qf2` every
+target's generated output is byte-identical to v2026.12.16.
+
+- **Eval corpus**: `tests/secrets/qf1-vectors.json` re-copied from project
+  af2367c. The five vectors that used a made-up `qf2-priv-` entry as the
+  "later key format" stand-in (`decryptOnly` `env-future-entry-after-qf1-key`
+  and `-before-qf1-key`, `negative` `keyset-only-future-entries`,
+  `keyEntryCases` `env-future-entry-skipped` and `env-only-future-entries`)
+  now use `qf3-priv-`, with the same body and the same expected results
+  (`expectedSkipped` versions read `qf3`). No qf1 rule changed (qf2 spec
+  section 16 item 7). The qf1 fixtures are unchanged.
+- **Eval corpus**: new `tests/secrets/qf2-vectors.json` (byte-identical copy
+  of project fe8715d `plans/secrets-qf2/vectors.json`). Seven new documents
+  `data/integration-tests/secrets/qf2.secret.*.json`, and
+  `QUONFIG_KEYSET_TEST_MIXED` (a qf2 and a qf1 public key) in `quonfig.json`,
+  written by the new `npm run qf2:sync` / checked by `npm run qf2:check`.
+  They decrypt only when read, so an SDK that never reads them is unaffected.
+- **Eval corpus**: new opt-in cases `tests/eval-qf2/secrets_qf2.yaml` (7
+  cases: a qf2 value on a mixed keyset; a qf1 value on that keyset; a qf2
+  value naming the qf1 key and a qf1 value naming the qf2 key (`key_not_held`
+  across formats); a qf2 value on a keyset that holds only a qf1 key; a `qf3:`
+  value; a malformed X-Wing ciphertext). New case keys: `requires: xwing` with
+  `expected_without_xwing`, and `qf2:`-prefixed test-key labels in
+  `keysets:`.
+- **Generators**: `npm run generate -- --with=qf2` emits the qf2 suite.
+  Implemented for the node target only (`secrets_qf2.generated.test.ts`,
+  importing `xwingAvailable` from the SDK-owned `test/integration/qf2-runtime.ts`).
+  Other targets refuse the flag with a pointer until they implement it.
+- **Upgrade notes**: no change is needed for a target's generated tests.
+  An SDK whose UNIT tests assert the old future-entry warning text must
+  update it from `(qf2)` to `(qf3)`. Found on each SDK's origin/main:
+  sdk-node `test/qf1-secrets.test.ts` (`entry 2 (qf2)`), sdk-python
+  `tests/unit/test_qf1_vectors.py`, sdk-ruby `test/test_qf1.rb`, sdk-java
+  `Qf1VectorsTest.java` (two asserts), sdk-net `Qf1SecretsClientTests.cs`.
+  sdk-go's `secrets_qf1_test.go` hardcodes its own `qf2-priv-` entry, so it
+  keeps passing until sdk-go reads qf2. It must then switch to `qf3-priv-`.
+  To opt into the qf2 cases, see README "qf2 secrets (opt-in)".
+
 ## v2026.12.16 - 2026-12-16
 
 New `php` generator target for sdk-php. Generator-only: no eval-corpus or
