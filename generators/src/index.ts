@@ -28,7 +28,7 @@ type With = (typeof KNOWN_WITH)[number];
 
 /** Targets that implement each opt-in suite. Add a target here with its rendering. */
 const WITH_TARGETS: Record<With, readonly Target[]> = {
-  qf2: ['node', 'go'],
+  qf2: ['node', 'go', 'python'],
 };
 
 interface CliArgs {
@@ -144,7 +144,7 @@ async function main(): Promise<void> {
           const outDir = resolve(repoRoot(), '..', 'sdk-python', 'tests', 'integration');
           console.log(`[python] reading ${dataRoot}`);
           console.log(`[python] writing to ${outDir}`);
-          const result = runPythonTarget(dataRoot, outDir);
+          const result = runPythonTarget(dataRoot, outDir, { qf2: withs.has('qf2') });
           for (const w of result.written) {
             console.log(wroteLine('python', w.path, w.cases));
           }

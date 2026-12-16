@@ -38,6 +38,14 @@ Areas used below:
   output changes.
 - **Upgrade notes**: sdk-php must ship the renamed methods, option and
   exception classes in the same PR that bumps to this tag.
+- **Generators**: the python target implements `--with=qf2` (bead
+  qfg-71so0.5). It emits `tests/integration/test_secrets_qf2.py`; the
+  `requires: xwing` case renders as `if xwing_available(): ... else: ...`,
+  importing `xwing_available()` from the SDK-owned
+  `sdk-python/tests/integration/qf2_runtime.py`, and qf2 test-key labels go
+  through an emitted `_qf2_test_keyset` helper. `python` is added to
+  `WITH_TARGETS.qf2`. Without `--with=qf2` the python output is
+  byte-identical.
 
 ## v2026.12.16.1 - 2026-12-16
 
