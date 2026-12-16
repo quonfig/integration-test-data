@@ -47,8 +47,9 @@ function keysRead(kase: YamlCase): string[] {
 // .gitleaks.toml exempts tests/secrets/qf1-vectors.json from secret scanning,
 // so the file must stay the approved copy of project/plans/secrets-qf1/
 // vectors.json. Changing it means changing this hash in the same reviewed PR.
-// project c4db790 (qfg-0wbpl.1: future-version keyset entries).
-const APPROVED_VECTORS_SHA256 = 'a0e8bbaf8f2f990ab2811c34353737457759e039f26336d8e7e2d69a95e9e5c6';
+// project af2367c (qfg-71so0.2: qf3-priv- as the future-format stand-in,
+// qf2 spec section 16 item 7).
+const APPROVED_VECTORS_SHA256 = 'c58074ece75ef4e24c05eeae3dfcee83b2bb1450c40cae200e544f66fe266c69';
 
 test('tests/secrets/qf1-vectors.json is the approved vectors file', () => {
   const actual = createHash('sha256').update(readFileSync(resolve(repoRoot, QF1_VECTORS_PATH))).digest('hex');
