@@ -18,6 +18,8 @@ Areas used below:
 
 ## Unreleased
 
+## v2026.12.16.1 - 2026-12-16
+
 qf2 (post-quantum, X-Wing) secrets test data, opt-in, and the approved qf1
 vector stand-in change (bead qfg-71so0.2). Without `--with=qf2` every
 target's generated output is byte-identical to v2026.12.16.
