@@ -46,6 +46,13 @@ Areas used below:
   through an emitted `_qf2_test_keyset` helper. `python` is added to
   `WITH_TARGETS.qf2`. Without `--with=qf2` the python output is
   byte-identical.
+- **Generators**: the ruby target implements `--with=qf2` (bead qfg-71so0.6).
+  It emits `test_secrets_qf2.rb` with nested `qf1_test_keyset` and
+  `qf2_test_keyset` helpers; a `requires: xwing` case renders as an if/else
+  on `IntegrationTestHelpers.xwing_available?`, which sdk-ruby provides in
+  its hand-written `test/integration/test_helpers.rb` (it calls the SDK's own
+  probe, `Quonfig::Qf2.xwing_supported?`). Without `--with=qf2` the ruby
+  output is byte-identical to v2026.12.16.1.
 
 ## v2026.12.16.1 - 2026-12-16
 

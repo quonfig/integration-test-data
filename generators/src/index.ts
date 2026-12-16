@@ -28,7 +28,7 @@ type With = (typeof KNOWN_WITH)[number];
 
 /** Targets that implement each opt-in suite. Add a target here with its rendering. */
 const WITH_TARGETS: Record<With, readonly Target[]> = {
-  qf2: ['node', 'go', 'python'],
+  qf2: ['node', 'go', 'python', 'ruby'],
 };
 
 interface CliArgs {
@@ -114,7 +114,7 @@ async function main(): Promise<void> {
           const outDir = resolve(repoRoot(), '..', 'sdk-ruby', 'test', 'integration');
           console.log(`[ruby] reading ${dataRoot}`);
           console.log(`[ruby] writing to ${outDir}`);
-          const result = runRubyTarget(dataRoot, outDir);
+          const result = runRubyTarget(dataRoot, outDir, { qf2: withs.has('qf2') });
           for (const w of result.written) {
             console.log(wroteLine('ruby', w.path, w.cases));
           }
