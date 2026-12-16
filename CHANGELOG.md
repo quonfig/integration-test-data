@@ -18,6 +18,21 @@ Areas used below:
 
 ## Unreleased
 
+## v2026.12.16.3 - 2026-12-16
+
+`--with=qf2` for every backend target except php, and the qf1 negative vector
+`version-qf2` renamed to `version-qf3`. Without `--with=qf2` every target's
+generated output is byte-identical to v2026.12.16.2.
+
+- **Eval corpus**: `tests/secrets/qf1-vectors.json` re-copied from project
+  b4cbcd9 (approved by Jeff, qf2 spec section 16 item 7). `negative`
+  `version-qf2` (`qf2` + the rest of the `short-ascii` value, expecting
+  `unsupported_version`) is now `version-qf3`: `qf3` prefix, same body, same
+  expected `unsupported_version`. A qf2-capable reader sends a `qf2:` value
+  down the qf2 path, where this 64-byte payload is `malformed`, so the old
+  case could not hold for both kinds of reader. No qf1 rule changed. The qf1
+  fixtures under `data/integration-tests/secrets/`, the qf2 vectors and the
+  qf2 cases are unchanged; no generated test file changes.
 - **Generators**: the go target implements `--with=qf2` (bead qfg-71so0.3).
   It emits `secrets_qf2_generated_test.go` and `qf2_test_keys_generated_test.go`
   (the `qf2TestKeyset` helper); a `requires: xwing` case renders as an
@@ -53,8 +68,14 @@ Areas used below:
   renders as an if/else on `Qf2Runtime.XWingAvailable()`, which sdk-net
   provides in its hand-written `tests/Quonfig.Sdk.Tests/Integration/Qf2Runtime.cs`.
   Without `--with=qf2` the dotnet output is byte-identical to v2026.12.16.1.
-- **Upgrade notes**: sdk-java switches its CI generate step to
-  `npm run generate -- --target=java --with=qf2` when it pins this tag.
+- **Upgrade notes**: the rename changes no generated file. SDK unit tests that
+  read `tests/secrets/qf1-vectors.json` iterate every `negative` case, so they
+  pick up `version-qf3` with no change; a test that special-cases
+  `version-qf2` by name (the qf2 reader PRs do: expecting `malformed` from a
+  qf2-capable reader) must drop that special case, because `version-qf3` is
+  `unsupported_version` on every reader. To get the qf2 suite, an SDK adds
+  `--with=qf2` to its CI generate command, e.g.
+  `npm run generate -- --target=java --with=qf2` for sdk-java.
 
 ## v2026.12.16.2 - 2026-12-16
 
