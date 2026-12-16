@@ -10,7 +10,9 @@
     "typecheck": "tsc --noEmit",
     "test": "tsx --test src/shared/*.test.ts",
     "qf1:sync": "tsx src/qf1-sync.ts sync",
-    "qf1:check": "tsx src/qf1-sync.ts check"
+    "qf1:check": "tsx src/qf1-sync.ts check",
+    "qf2:sync": "tsx src/qf2-sync.ts sync",
+    "qf2:check": "tsx src/qf2-sync.ts check"
   },
   "dependencies": {
     "js-yaml": "^5.5.0"

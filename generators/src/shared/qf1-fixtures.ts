@@ -215,11 +215,11 @@ export function checkVectors(v: Qf1Vectors): void {
 
 // --- rendering ------------------------------------------------------------------
 
-function rule(value: Record<string, unknown>): Record<string, unknown> {
+export function rule(value: Record<string, unknown>): Record<string, unknown> {
   return { criteria: [{ operator: 'ALWAYS_TRUE' }], value };
 }
 
-function secretValue(ciphertext: string): Record<string, unknown> {
+export function secretValue(ciphertext: string): Record<string, unknown> {
   return { type: 'string', value: ciphertext, confidential: true };
 }
 
@@ -229,16 +229,20 @@ function fixtureId(n: number): string {
   return `1764000000000${String(n).padStart(4, '0')}`;
 }
 
-function json(doc: unknown): string {
+export function json(doc: unknown): string {
   return JSON.stringify(doc, null, 2) + '\n';
 }
 
 /**
  * Every file the vectors determine, keyed by path relative to the repo root:
  * data/integration-tests/secrets/*.json and data/integration-tests/quonfig.json (secrets.keysets from the vectors'
- * public keys).
+ * public keys). `extraKeysets` (the qf2 keysets the qf1 vectors do not name,
+ * shared/qf2-fixtures.ts) are appended to quonfig.json after the qf1 ones.
  */
-export function renderQf1Fixtures(v: Qf1Vectors): Map<string, string> {
+export function renderQf1Fixtures(
+  v: Qf1Vectors,
+  extraKeysets: Record<string, { publicKeys: string[] }> = {},
+): Map<string, string> {
   checkVectors(v);
   const files = new Map<string, string>();
   let n = 0;
@@ -260,6 +264,10 @@ export function renderQf1Fixtures(v: Qf1Vectors): Map<string, string> {
   }
   const keysets: Record<string, { publicKeys: string[] }> = {};
   for (const ks of v.keysets) keysets[ks.name] = { publicKeys: ks.publicKeys };
+  for (const [name, ks] of Object.entries(extraKeysets)) {
+    if (name in keysets) throw new Error(`quonfig.json: keyset ${name} is in both the qf1 and the qf2 vectors`);
+    keysets[name] = ks;
+  }
   files.set(`${FIXTURE_ROOT}/quonfig.json`, json({ environments: [ENVIRONMENT], secrets: { keysets } }));
   return files;
 }
