@@ -18,6 +18,19 @@ Areas used below:
 
 ## Unreleased
 
+- **Generators**: new `php` target (`generators/src/targets/php.ts`, plan
+  `project/plans/2026-12-15-sdk-php.md` section 8, D11). It writes PHPUnit
+  classes to `sdk-php/tests/Integration/<Suite>Test.php`, one per YAML suite,
+  extending the hand-written `IntegrationTestCase` (its contract is in the
+  target's header comment). Typed `get_or_raise` cases run the typed getter
+  on a client with `onNoDefault: 'error'`; there are no `...OrThrow` methods
+  (D8). `PHP_ERRORS` maps every error key to a `Quonfig\Exception\` class.
+  JSON values compare with the harness's strict `assertJsonSame`, and the
+  redacted telemetry pattern is a `/.../D` PCRE. `verify.ts` gains a PHPUnit
+  test-name parser and PHP skip patterns, but sdk-php joins the `npm run
+  verify` list only once it has committed generated tests and green CI. No
+  eval-corpus change.
+
 ## v2026.12.14 - 2026-12-14
 
 Case 7 becomes a declared, enforced not-applicable for SDKs whose init call

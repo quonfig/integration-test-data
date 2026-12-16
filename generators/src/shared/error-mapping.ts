@@ -2,7 +2,7 @@
 // Adding a target = adding a key; missing entries indicate an unmapped
 // error and the generator MUST fail loudly rather than emit a skip.
 
-export type TargetName = 'ruby' | 'go' | 'node' | 'python' | 'java' | 'dotnet';
+export type TargetName = 'ruby' | 'go' | 'node' | 'python' | 'java' | 'dotnet' | 'php';
 
 export type ErrorMap = Readonly<Record<string, string>>;
 
@@ -130,6 +130,25 @@ const DOTNET_ERRORS: ErrorMap = {
   invalid_environment: 'System.InvalidOperationException',
 };
 
+// sdk-php exception classes, all under Quonfig\Exception\ (plan
+// project/plans/2026-12-15-sdk-php.md section 3, D8). One class per error
+// key: the typed getters raise them on a client with the default
+// onNoDefault: 'error', like sdk-node and sdk-ruby. Fully qualified without
+// the leading backslash; the php target adds it. The init errors
+// (InitFailed, InitializationTimeout) are asserted by the init-failure
+// path in targets/php.ts; initialization_timeout is listed here too so a
+// getter case expecting it resolves.
+const PHP_ERRORS: ErrorMap = {
+  missing_default: 'Quonfig\\Exception\\MissingDefault',
+  initialization_timeout: 'Quonfig\\Exception\\InitializationTimeout',
+  missing_env_var: 'Quonfig\\Exception\\MissingEnvVar',
+  unable_to_coerce_env_var: 'Quonfig\\Exception\\UnableToCoerce',
+  unable_to_decrypt: 'Quonfig\\Exception\\UnableToDecrypt',
+  type_mismatch: 'Quonfig\\Exception\\TypeMismatch',
+  missing_environment: 'Quonfig\\Exception\\MissingEnvironment',
+  invalid_environment: 'Quonfig\\Exception\\InvalidEnvironment',
+};
+
 const ERROR_MAPS: Record<TargetName, ErrorMap> = {
   ruby: RUBY_ERRORS,
   node: NODE_ERRORS,
@@ -137,6 +156,7 @@ const ERROR_MAPS: Record<TargetName, ErrorMap> = {
   go: GO_ERRORS,
   java: JAVA_ERRORS,
   dotnet: DOTNET_ERRORS,
+  php: PHP_ERRORS,
 };
 
 export function lookupErrorClass(target: TargetName, errorKey: string): string | undefined {

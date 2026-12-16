@@ -25,7 +25,7 @@ import {
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadYamlFile } from './yaml-loader.js';
-import { uniqueSuffix } from './shared/case-id.js';
+import { goSuiteName, uniqueSuffix } from './shared/case-id.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -35,7 +35,7 @@ interface SdkSpec {
   repoDir: string; // absolute path to sibling repo
   testDir: string; // absolute path to generated tests dir
   filename: (suite: string) => string; // e.g. "test_get.rb"
-  parser: 'ruby' | 'go' | 'node' | 'python';
+  parser: 'ruby' | 'go' | 'node' | 'python' | 'php';
   skipPatterns: { label: string; regex: RegExp }[];
 }
 
@@ -61,6 +61,20 @@ const PYTHON_SKIPS = [
   { label: 'pytest.skip(', regex: /\bpytest\.skip\(/ },
   { label: '@pytest.mark.skip', regex: /@pytest\.mark\.skip/ },
   { label: '@unittest.skip', regex: /@unittest\.skip/ },
+];
+
+// sdk-php is not in buildSdks() yet: it has no committed generated tests or
+// CI workflow, so listing it would turn `npm run verify` red for everyone.
+// Add this spec to buildSdks() once sdk-php commits tests/Integration and its
+// CI is green (qfg-mbxe1):
+//   { name: 'sdk-php', repoDir: resolve(root, 'sdk-php'),
+//     testDir: resolve(root, 'sdk-php', 'tests', 'Integration'),
+//     filename: (s) => `${goSuiteName(s)}Test.php`, parser: 'php',
+//     skipPatterns: PHP_SKIPS },
+const PHP_SKIPS = [
+  { label: 'markTestSkipped(', regex: /\bmarkTestSkipped\(/ },
+  { label: 'markTestIncomplete(', regex: /\bmarkTestIncomplete\(/ },
+  { label: '@group skip', regex: /@group\s+skip\b/ },
 ];
 
 function repoRoot(): string {
@@ -157,7 +171,7 @@ function uniqueDupTag(seen: Map<string, number>, name: string): string {
  * with `__2`, `__3` (matching {@link uniqueDupTag}) so YAML and SDK lists are
  * directly comparable as multisets.
  *
- * For Ruby/Go/Python, every test method has a leading `# <yaml-name>` (or
+ * For Ruby/Go/Python/PHP, every test method has a leading `# <yaml-name>` (or
  * `// <yaml-name>`) comment with the raw YAML name on the line above the
  * `def`/`func` line. That comment is the source of truth — we don't try to
  * reverse the camelCase/snake_case sanitization.
@@ -189,6 +203,18 @@ function extractCaseNamesFromFile(parser: SdkSpec['parser'], path: string): stri
       const line = lines[i] ?? '';
       const m = line.match(/^func\s+Test[A-Za-z0-9_]+\s*\(t \*testing\.T\)/);
       if (!m) continue;
+      const name = findCommentName(lines, i, '//');
+      if (name === null) continue;
+      out.push(uniqueDupTag(seen, name));
+    }
+    return out;
+  }
+
+  if (parser === 'php') {
+    // PHPUnit: `    // <yaml-name>` directly above `public function test...(): void`.
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i] ?? '';
+      if (!/^\s*public\s+function\s+test\w*\s*\(/.test(line)) continue;
       const name = findCommentName(lines, i, '//');
       if (name === null) continue;
       out.push(uniqueDupTag(seen, name));

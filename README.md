@@ -284,7 +284,7 @@ tests:
 
 ## SDKs
 
-The six backend SDKs generate their tests from this corpus. The browser SDKs
+The seven backend SDKs generate their tests from this corpus. The browser SDKs
 (sdk-javascript, sdk-react) poll and are not corpus consumers.
 
 | SDK | Generator target | Generated test dir |
@@ -295,3 +295,4 @@ The six backend SDKs generate their tests from this corpus. The browser SDKs
 | sdk-ruby | `generators/src/targets/ruby.ts` | `test/integration/` |
 | sdk-java | `generators/src/targets/java.ts` | `core/src/test/java/com/quonfig/sdk/integration/` |
 | sdk-net | `generators/src/targets/dotnet.ts` | `tests/Quonfig.Sdk.Tests/Integration/` |
+| sdk-php | `generators/src/targets/php.ts` | `tests/Integration/` |
