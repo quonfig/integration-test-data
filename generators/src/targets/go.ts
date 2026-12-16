@@ -19,12 +19,20 @@
 //   2. Unmapped raise errors, unsupported shapes and missing input keys FAIL
 //      the generator (not the test). Better to stop here with a clear
 //      pointer than to silently emit broken code.
+//
+// The opt-in qf2 suite (--with=qf2, tests/eval-qf2/secrets_qf2.yaml) renders
+// a `requires: xwing` case as an if/else on xwingAvailable(), which sdk-go
+// provides in the hand-written internal/fixtures/qf2_runtime_test.go: it calls
+// the SDK's own build-time capability probe (qf2 spec 9.4), never a version
+// comparison.
 
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { loadYamlFile } from '../yaml-loader.js';
 import { lookupErrorClass } from '../shared/error-mapping.js';
 import { caseKeysets, rejectKeysets } from '../shared/qf1.js';
+import { caseRequires, hasQf2Label } from '../shared/qf2.js';
+import { QF2_CASES_DIR, QF2_CASES_FILE } from '../shared/qf2-fixtures.js';
 import { detailsExpectation, isDetailsCase } from '../shared/details.js';
 import {
   goSuiteName,
@@ -50,6 +58,8 @@ import type { ContextTypes, NormalizedCase, YamlCase } from '../types.js';
 
 interface SuiteEntry {
   yaml: string;
+  /** Directory of the YAML relative to the repo root; default tests/eval. */
+  dir?: string;
   out: string;
   // packagePrefix is currently always "fixtures"; here for symmetry
   // with the Ruby `className` field.
@@ -317,7 +327,10 @@ function envVarLines(kase: YamlCase): string {
 function keysetLines(kase: YamlCase): string {
   let out = '';
   for (const ks of caseKeysets(kase)) {
-    out += `\tt.Setenv(${goStringLiteral(ks.name)}, qf1TestKeyset(${ks.labels.map(goStringLiteral).join(', ')}))\n`;
+    // A keyset holding a qf2 test key (opt-in qf2 suite) uses qf2TestKeyset,
+    // which derives labels of both formats; qf1-only keysets are unchanged.
+    const helper = hasQf2Label(ks.labels) ? 'qf2TestKeyset' : 'qf1TestKeyset';
+    out += `\tt.Setenv(${goStringLiteral(ks.name)}, ${helper}(${ks.labels.map(goStringLiteral).join(', ')}))\n`;
   }
   return out;
 }
@@ -412,6 +425,30 @@ function goGetterFor(yamlType: string, sample: unknown): GoGetter {
  *     through WithGlobalContext / WithContext / the ctx argument.
  */
 function renderBody(
+  suite: SuiteEntry,
+  kase: YamlCase,
+  features: Set<string>,
+): string {
+  const requires = caseRequires(kase);
+  if (requires === undefined) return renderBodyInner(suite, kase, features);
+  if (suite.yaml !== QF2_CASES_FILE) throw new Error(`requires: is only supported in ${QF2_CASES_FILE}`);
+  // A `requires: xwing` case (shared/qf2.ts) renders its body twice and picks
+  // one at run time with the SDK's own capability probe.
+  const { requires: _r, expected_without_xwing: alt, ...rest } = kase as YamlCase & {
+    requires: unknown;
+    expected_without_xwing: YamlCase['expected'];
+  };
+  const withXwing = renderBodyInner(suite, rest as YamlCase, features);
+  const without = renderBodyInner(suite, { ...rest, expected: alt } as YamlCase, features);
+  const indent = (body: string): string =>
+    body
+      .split('\n')
+      .map((line) => (line.length > 0 ? '\t' + line : line))
+      .join('\n');
+  return `\tif xwingAvailable() {\n` + indent(withXwing) + `\t} else {\n` + indent(without) + `\t}\n`;
+}
+
+function renderBodyInner(
   suite: SuiteEntry,
   kase: YamlCase,
   features: Set<string>,
@@ -1190,9 +1227,9 @@ function renderFile(suite: SuiteEntry, rendered: RenderedCase[], features: Set<s
   }
 
   let out = '';
-  out += `// Code generated from integration-test-data/tests/eval/${suite.yaml}. DO NOT EDIT.\n`;
+  out += `// Code generated from integration-test-data/${suite.dir ?? 'tests/eval'}/${suite.yaml}. DO NOT EDIT.\n`;
   out += `// Regenerate with:\n`;
-  out += `//   cd integration-test-data/generators && npm run generate -- --target=go\n`;
+  out += `//   cd integration-test-data/generators && npm run generate -- --target=go${suite.dir ? ' --with=qf2' : ''}\n`;
   out += `// Source: ${GENERATOR_PATH}\n`;
   out += `\n`;
   out += `package fixtures\n`;
@@ -1227,16 +1264,37 @@ export interface GoRunResult {
   written: { path: string; cases: number }[];
 }
 
+export interface GoRunOptions {
+  /** Also emit the opt-in qf2 suite (--with=qf2). */
+  qf2?: boolean;
+}
+
+/**
+ * The opt-in qf2 suite (tests/eval-qf2/secrets_qf2.yaml, bead qfg-71so0.2),
+ * emitted only with --with=qf2. Its `requires: xwing` cases call
+ * xwingAvailable() from sdk-go's hand-written
+ * internal/fixtures/qf2_runtime_test.go (the SDK's own capability probe,
+ * qf2 spec 9.4).
+ */
+const QF2_SUITE: SuiteEntry = {
+  yaml: QF2_CASES_FILE,
+  dir: QF2_CASES_DIR,
+  out: 'secrets_qf2_generated_test.go',
+  suite: 'SecretsQf2',
+};
+
 /**
  * @param dataRoot integration-test-data/tests/eval (absolute)
  * @param outDir   sdk-go/internal/fixtures         (absolute)
  */
-export function runGoTarget(dataRoot: string, outDir: string): GoRunResult {
+export function runGoTarget(dataRoot: string, outDir: string, opts: GoRunOptions = {}): GoRunResult {
   mkdirSync(outDir, { recursive: true });
   const written: GoRunResult['written'] = [];
   let usesQf1Keysets = false;
+  let usesQf2Keysets = false;
+  const suites = opts.qf2 ? [...SUITES, QF2_SUITE] : SUITES;
 
-  for (const suite of SUITES) {
+  for (const suite of suites) {
     if (suite.suite !== goSuiteName(suite.yaml)) {
       // Sanity check: the SuiteEntry.suite name should agree with what
       // goSuiteName derives from the basename. If a future YAML is added
@@ -1246,7 +1304,8 @@ export function runGoTarget(dataRoot: string, outDir: string): GoRunResult {
           `entry=${suite.suite} derived=${goSuiteName(suite.yaml)}`,
       );
     }
-    const yamlPath = resolve(dataRoot, suite.yaml);
+    // dataRoot is <repo>/tests/eval; a suite with `dir` lives elsewhere in the repo.
+    const yamlPath = suite.dir ? resolve(dataRoot, '..', '..', suite.dir, suite.yaml) : resolve(dataRoot, suite.yaml);
     const cases = loadYamlFile(yamlPath, suite.yaml);
     const { rendered, features } = renderCases(suite, cases);
     const src = renderFile(suite, rendered, features);
@@ -1254,6 +1313,7 @@ export function runGoTarget(dataRoot: string, outDir: string): GoRunResult {
     writeFileSync(outPath, src);
     written.push({ path: outPath, cases: rendered.length });
     if (rendered.some((r) => r.source.includes('qf1TestKeyset('))) usesQf1Keysets = true;
+    if (rendered.some((r) => r.source.includes('qf2TestKeyset('))) usesQf2Keysets = true;
   }
 
   // Every generated file is package fixtures, so the qf1 helper lives in one
@@ -1263,8 +1323,56 @@ export function runGoTarget(dataRoot: string, outDir: string): GoRunResult {
     writeFileSync(outPath, goQf1HelperFile());
     written.push({ path: outPath, cases: 0 });
   }
+  if (usesQf2Keysets) {
+    const outPath = resolve(outDir, QF2_HELPER_FILE);
+    writeFileSync(outPath, goQf2HelperFile());
+    written.push({ path: outPath, cases: 0 });
+  }
 
   return { written };
+}
+
+const QF2_HELPER_FILE = 'qf2_test_keys_generated_test.go';
+
+/**
+ * qf2 test keys (shared/qf2.ts): as qf1TestKeyset, but a label starting
+ * "qf2:" names a qf2 test key, whose private entry is "qf2-priv-" +
+ * base64url-no-pad(SHA-256("quonfig qf2 test vector: key " + label + " #0")),
+ * as tests/secrets/qf2-vectors.json derives it. Other labels are qf1 test
+ * keys. Emitted only with --with=qf2.
+ */
+function goQf2HelperFile(): string {
+  return (
+    `// Code generated by integration-test-data/generators. DO NOT EDIT.\n` +
+    `// Regenerate with:\n` +
+    `//   cd integration-test-data/generators && npm run generate -- --target=go --with=qf2\n` +
+    `// Source: ${GENERATOR_PATH}\n` +
+    `\n` +
+    `package fixtures\n` +
+    `\n` +
+    `import (\n` +
+    `\t"crypto/sha256"\n` +
+    `\t"encoding/base64"\n` +
+    `\t"strings"\n` +
+    `)\n` +
+    `\n` +
+    `// qf2TestKeyset returns the value of a QUONFIG_KEYSET* env var holding the\n` +
+    `// test keys with these labels: a label starting "qf2:" is a qf2 test key of\n` +
+    `// integration-test-data tests/secrets/qf2-vectors.json, any other label a qf1\n` +
+    `// test key (qf1TestKeyset).\n` +
+    `func qf2TestKeyset(labels ...string) string {\n` +
+    `\tentries := make([]string, 0, len(labels))\n` +
+    `\tfor _, label := range labels {\n` +
+    `\t\tif rest, ok := strings.CutPrefix(label, "qf2:"); ok {\n` +
+    `\t\t\tsum := sha256.Sum256([]byte("quonfig qf2 test vector: key " + rest + " #0"))\n` +
+    `\t\t\tentries = append(entries, "qf2-priv-"+base64.RawURLEncoding.EncodeToString(sum[:]))\n` +
+    `\t\t\tcontinue\n` +
+    `\t\t}\n` +
+    `\t\tentries = append(entries, qf1TestKeyset(label))\n` +
+    `\t}\n` +
+    `\treturn strings.Join(entries, ",")\n` +
+    `}\n`
+  );
 }
 
 const QF1_HELPER_FILE = 'qf1_test_keys_generated_test.go';

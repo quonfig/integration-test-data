@@ -21,6 +21,15 @@
 //      constructs a client / aggregator and asserts the YAML's expected
 //      outcome. If the SDK can't replicate the condition, the assertion
 //      fails — exactly the right signal.
+//
+// Opt-in qf2 suite (`--with=qf2`, tests/eval-qf2/secrets_qf2.yaml) emits
+// tests/integration/test_secrets_qf2.py. Its one `requires: xwing` case
+// renders as `if xwing_available(): ... else: ...`, importing
+// `xwing_available() -> bool` from the SDK-owned
+// sdk-python/tests/integration/qf2_runtime.py. That helper must call the
+// SDK's own once-per-process capability probe (qf2 spec 9.4), never compare
+// version numbers. qf2 test-key labels go through a `_qf2_test_keyset`
+// helper (shared/qf2.ts).
 
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -29,6 +38,8 @@ import { pythonTestFunctionName, uniqueSuffix } from '../shared/case-id.js';
 import { mergeContexts } from '../shared/contexts.js';
 import { lookupErrorClass } from '../shared/error-mapping.js';
 import { caseKeysets, hasKeysets, rejectKeysets } from '../shared/qf1.js';
+import { caseRequires, hasQf2Label } from '../shared/qf2.js';
+import { QF2_CASES_DIR, QF2_CASES_FILE } from '../shared/qf2-fixtures.js';
 import { detailsExpectation, isDetailsCase, type DetailsType } from '../shared/details.js';
 import { repeatSpec, repeatValueType } from '../shared/repeat.js';
 import {
@@ -49,6 +60,8 @@ import type { ContextTypes, NormalizedCase, YamlCase } from '../types.js';
 interface SuiteEntry {
   yaml: string;
   out: string; // basename of generated file (e.g. "test_get.py")
+  /** Repo-relative directory of the YAML when it is not tests/eval (opt-in suites). */
+  dir?: string;
 }
 
 const SUITES: SuiteEntry[] = [
@@ -341,6 +354,31 @@ function renderCase(
     };
   }
 
+  // requires: xwing (opt-in qf2 suite only, shared/qf2.ts): the body is
+  // rendered twice and the SDK's own capability probe picks one at run time
+  // (xwing_available() from the SDK-owned tests/integration/qf2_runtime.py).
+  if (caseRequires(kase) !== undefined) {
+    if (yamlBasename !== QF2_CASES_FILE) throw new Error(`requires: is only supported in ${QF2_CASES_FILE}`);
+    if (!needsFreshClient) throw new Error('requires: xwing needs a fresh-client case (it declares keysets)');
+    const { requires: _r, expected_without_xwing: alt, ...rest } = kase as YamlCase & {
+      requires?: unknown;
+      expected_without_xwing: YamlCase['expected'];
+    };
+    const indentBody = (b: string): string =>
+      b
+        .split('\n')
+        .map((line) => (line.length > 0 ? '    ' + line : line))
+        .join('\n');
+    let body = `    if xwing_available():\n`;
+    body += indentBody(renderFreshClientBody(rest as YamlCase, exceptions));
+    body += `    else:\n`;
+    body += indentBody(renderFreshClientBody({ ...rest, expected: alt } as YamlCase, exceptions));
+    return {
+      source: header + `def ${fnName}() -> None:\n${body}`,
+      usesFixture: false,
+    };
+  }
+
   if (needsFreshClient) {
     const body = renderFreshClientBody(kase, exceptions);
     return {
@@ -464,7 +502,9 @@ function renderFreshClientBody(kase: YamlCase, exceptions: Set<string>): string 
 /**
  * The case's env as (name, Python expression) pairs: `env_vars` as string
  * literals, then each `keysets:` entry as a _qf1_test_keyset(...) call that
- * derives the test keys at run time (shared/qf1.ts).
+ * derives the test keys at run time (shared/qf1.ts). A keyset holding a qf2
+ * test key (opt-in qf2 suite) uses _qf2_test_keyset, which derives labels of
+ * both formats; qf1-only keysets are unchanged.
  */
 function envAssignments(kase: YamlCase): Array<[string, string]> {
   const out: Array<[string, string]> = [];
@@ -472,7 +512,8 @@ function envAssignments(kase: YamlCase): Array<[string, string]> {
     out.push([k, pyStringLiteral(v === null || v === undefined ? '' : String(v))]);
   }
   for (const ks of caseKeysets(kase)) {
-    out.push([ks.name, `_qf1_test_keyset(${ks.labels.map(pyStringLiteral).join(', ')})`]);
+    const helper = hasQf2Label(ks.labels) ? '_qf2_test_keyset' : '_qf1_test_keyset';
+    out.push([ks.name, `${helper}(${ks.labels.map(pyStringLiteral).join(', ')})`]);
   }
   return out;
 }
@@ -1144,9 +1185,9 @@ function renderFile(suite: SuiteEntry, result: RenderResult): string {
   const isPost = suite.yaml === 'post.yaml' || suite.yaml === 'telemetry.yaml';
 
   let out = '';
-  out += `# AUTO-GENERATED from integration-test-data/tests/eval/${suite.yaml}. DO NOT EDIT.\n`;
+  out += `# AUTO-GENERATED from integration-test-data/${suite.dir ?? 'tests/eval'}/${suite.yaml}. DO NOT EDIT.\n`;
   out += `# Regenerate with:\n`;
-  out += `#   cd integration-test-data/generators && npm run generate -- --target=python\n`;
+  out += `#   cd integration-test-data/generators && npm run generate -- --target=python${suite.dir ? ' --with=qf2' : ''}\n`;
   out += `# Source: ${GENERATOR_PATH}\n`;
   out += `\n`;
   out += `from __future__ import annotations\n\n`;
@@ -1197,7 +1238,9 @@ function renderFile(suite: SuiteEntry, result: RenderResult): string {
   const usesPytest = result.rendered.some((r) => /\bpytest\b/.test(r.source));
   const usesInitFailure = result.rendered.some((r) => r.source.includes('_init_failure_client('));
   const usesQf1Keysets = result.rendered.some((r) => r.source.includes('_qf1_test_keyset('));
-  const qf1Imports = usesQf1Keysets ? `import base64\nimport hashlib\n` : '';
+  const usesQf2Keysets = result.rendered.some((r) => r.source.includes('_qf2_test_keyset('));
+  const usesXwingProbe = result.rendered.some((r) => r.source.includes('xwing_available()'));
+  const qf1Imports = usesQf1Keysets || usesQf2Keysets ? `import base64\nimport hashlib\n` : '';
   if (!isPost) {
     if (usesInitFailure) {
       out += `${qf1Imports}import os\nimport threading\nimport time\nfrom http.server import BaseHTTPRequestHandler, ThreadingHTTPServer\nfrom typing import Any, Callable\n\n`;
@@ -1232,6 +1275,10 @@ function renderFile(suite: SuiteEntry, result: RenderResult): string {
       }
       out += `)\n`;
     }
+    // The SDK-owned capability probe (qf2 spec 9.4): tests/integration/qf2_runtime.py
+    // exports xwing_available() -> bool, which calls the SDK's own
+    // once-per-process probe. It must not compare version numbers.
+    if (usesXwingProbe) out += `\nfrom .qf2_runtime import xwing_available\n`;
     out += `\n`;
     out += `DATADIR = os.path.join(\n`;
     out += `    os.path.dirname(__file__),\n`;
@@ -1241,6 +1288,7 @@ function renderFile(suite: SuiteEntry, result: RenderResult): string {
   }
 
   if (usesQf1Keysets) out += PY_QF1_TEST_KEYSET_HELPER;
+  if (usesQf2Keysets) out += PY_QF2_TEST_KEYSET_HELPER;
 
   if (result.needsFixture && !isPost && !isDatadir) {
     out += `@pytest.fixture(scope="module")\n`;
@@ -1282,6 +1330,27 @@ const PY_QF1_TEST_KEYSET_HELPER = `def _qf1_test_keyset(*labels: str) -> str:
 
 `;
 
+// qf2 test keys (shared/qf2.ts): as _qf1_test_keyset, but a label starting
+// "qf2:" names a qf2 test key, whose private entry is "qf2-priv-" +
+// base64url-no-pad(SHA-256("quonfig qf2 test vector: key " + label + " #0")),
+// exactly as tests/secrets/qf2-vectors.json derives it. Other labels are qf1
+// test keys.
+const PY_QF2_TEST_KEYSET_HELPER = `def _qf2_test_keyset(*labels: str) -> str:
+    entries = []
+    for label in labels:
+        if label.startswith("qf2:"):
+            seed = ("quonfig qf2 test vector: key " + label[4:] + " #0").encode("utf-8")
+            prefix = "qf2-priv-"
+        else:
+            seed = ("qf1 test vector private key: " + label).encode("utf-8")
+            prefix = "qf1-priv-"
+        digest = hashlib.sha256(seed).digest()
+        entries.append(prefix + base64.urlsafe_b64encode(digest).rstrip(b"=").decode("ascii"))
+    return ",".join(entries)
+
+
+`;
+
 /**
  * File-level matcher emitted when a case uses selected_value {redacted: true}:
  * equal to a selectedValue of exactly {"string": "*****<5 hex>"} and nothing
@@ -1314,18 +1383,41 @@ export interface PythonRunResult {
   written: { path: string; cases: number }[];
 }
 
+export interface PythonRunOptions {
+  /** Also emit the opt-in qf2 suite (--with=qf2). */
+  qf2?: boolean;
+}
+
+/**
+ * The opt-in qf2 suite (tests/eval-qf2/secrets_qf2.yaml, bead qfg-71so0.2),
+ * emitted only with --with=qf2. Its `requires: xwing` cases import
+ * xwing_available() from tests/integration/qf2_runtime.py, which sdk-python
+ * provides (its own capability probe, qf2 spec 9.4).
+ */
+const QF2_SUITE: SuiteEntry = {
+  yaml: QF2_CASES_FILE,
+  dir: QF2_CASES_DIR,
+  out: 'test_secrets_qf2.py',
+};
+
 /**
  * Entry point used by src/index.ts.
  *
  * @param dataRoot integration-test-data/tests/eval (absolute)
  * @param outDir   sdk-python/tests/integration     (absolute)
  */
-export function runPythonTarget(dataRoot: string, outDir: string): PythonRunResult {
+export function runPythonTarget(
+  dataRoot: string,
+  outDir: string,
+  opts: PythonRunOptions = {},
+): PythonRunResult {
   mkdirSync(outDir, { recursive: true });
   const written: PythonRunResult['written'] = [];
+  const suites = opts.qf2 ? [...SUITES, QF2_SUITE] : SUITES;
 
-  for (const suite of SUITES) {
-    const yamlPath = resolve(dataRoot, suite.yaml);
+  for (const suite of suites) {
+    // dataRoot is <repo>/tests/eval; a suite with `dir` lives elsewhere in the repo.
+    const yamlPath = suite.dir ? resolve(dataRoot, '..', '..', suite.dir, suite.yaml) : resolve(dataRoot, suite.yaml);
     const cases = loadYamlFile(yamlPath, suite.yaml);
     const result = renderCases(suite.yaml, cases);
     const src = renderFile(suite, result);

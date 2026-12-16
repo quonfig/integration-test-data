@@ -28,7 +28,7 @@ type With = (typeof KNOWN_WITH)[number];
 
 /** Targets that implement each opt-in suite. Add a target here with its rendering. */
 const WITH_TARGETS: Record<With, readonly Target[]> = {
-  qf2: ['node'],
+  qf2: ['node', 'go', 'python', 'ruby', 'java', 'dotnet'],
 };
 
 interface CliArgs {
@@ -114,7 +114,7 @@ async function main(): Promise<void> {
           const outDir = resolve(repoRoot(), '..', 'sdk-ruby', 'test', 'integration');
           console.log(`[ruby] reading ${dataRoot}`);
           console.log(`[ruby] writing to ${outDir}`);
-          const result = runRubyTarget(dataRoot, outDir);
+          const result = runRubyTarget(dataRoot, outDir, { qf2: withs.has('qf2') });
           for (const w of result.written) {
             console.log(wroteLine('ruby', w.path, w.cases));
           }
@@ -134,7 +134,7 @@ async function main(): Promise<void> {
           const outDir = resolve(repoRoot(), '..', 'sdk-go', 'internal', 'fixtures');
           console.log(`[go] reading ${dataRoot}`);
           console.log(`[go] writing to ${outDir}`);
-          const result = runGoTarget(dataRoot, outDir);
+          const result = runGoTarget(dataRoot, outDir, { qf2: withs.has('qf2') });
           for (const w of result.written) {
             console.log(wroteLine('go', w.path, w.cases));
           }
@@ -144,7 +144,7 @@ async function main(): Promise<void> {
           const outDir = resolve(repoRoot(), '..', 'sdk-python', 'tests', 'integration');
           console.log(`[python] reading ${dataRoot}`);
           console.log(`[python] writing to ${outDir}`);
-          const result = runPythonTarget(dataRoot, outDir);
+          const result = runPythonTarget(dataRoot, outDir, { qf2: withs.has('qf2') });
           for (const w of result.written) {
             console.log(wroteLine('python', w.path, w.cases));
           }
@@ -166,7 +166,7 @@ async function main(): Promise<void> {
           );
           console.log(`[java] reading ${dataRoot}`);
           console.log(`[java] writing to ${outDir}`);
-          const result = runJavaTarget(dataRoot, outDir);
+          const result = runJavaTarget(dataRoot, outDir, { qf2: withs.has('qf2') });
           for (const w of result.written) {
             console.log(wroteLine('java', w.path, w.cases));
           }
@@ -183,7 +183,7 @@ async function main(): Promise<void> {
           );
           console.log(`[dotnet] reading ${dataRoot}`);
           console.log(`[dotnet] writing to ${outDir}`);
-          const result = runDotnetTarget(dataRoot, outDir);
+          const result = runDotnetTarget(dataRoot, outDir, { qf2: withs.has('qf2') });
           for (const w of result.written) {
             console.log(wroteLine('dotnet', w.path, w.cases));
           }

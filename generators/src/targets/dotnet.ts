@@ -29,6 +29,15 @@
 //          SDK's behalf and never maps one exception type to another.
 //      No test-only resolver, parser, or synthetic config lives in the
 //      harness (sdk-net/tests/Quonfig.Sdk.Tests/Integration/TestSetup.cs).
+//
+//   4. Opt-in qf2 suite (--with=qf2, bead qfg-71so0.8): tests/eval-qf2/
+//      secrets_qf2.yaml renders to SecretsQf2Tests.cs. A `requires: xwing`
+//      case renders as an if/else on `Qf2Runtime.XWingAvailable()`, which
+//      sdk-net provides in its hand-written
+//      tests/Quonfig.Sdk.Tests/Integration/Qf2Runtime.cs: it asks the SDK's
+//      own once-per-process capability probe (qf2 spec 9.4) and never
+//      compares version numbers. A keyset holding a `qf2:` label uses the
+//      emitted Qf2TestKeyset helper (shared/qf2.ts).
 
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -53,11 +62,15 @@ import {
   type InitFailureClient,
 } from '../shared/init-failure.js';
 import { caseKeysets, rejectKeysets } from '../shared/qf1.js';
+import { caseRequires, hasQf2Label } from '../shared/qf2.js';
+import { QF2_CASES_DIR, QF2_CASES_FILE } from '../shared/qf2-fixtures.js';
 import { detailsExpectation, isDetailsCase, pascalCase, type DetailsType } from '../shared/details.js';
 import type { ContextTypes, NormalizedCase, YamlCase } from '../types.js';
 
 interface SuiteEntry {
   yaml: string;
+  /** Repo-relative directory of `yaml` when it is not tests/eval (the opt-in qf2 suite). */
+  dir?: string;
   out: string; // basename of generated file (e.g. "GetTests.cs")
   className: string; // public class name (matches `out` basename without .cs)
 }
@@ -327,7 +340,40 @@ function rejectMessageExpectations(kase: YamlCase, yaml: string): void {
   }
 }
 
+/**
+ * A `requires: xwing` case (opt-in qf2 suite only, shared/qf2.ts) renders its
+ * body twice and picks one at run time with the SDK's own capability probe,
+ * `Qf2Runtime.XWingAvailable()` (sdk-net's hand-written
+ * tests/Quonfig.Sdk.Tests/Integration/Qf2Runtime.cs). Every other case renders
+ * exactly as before.
+ */
 function renderBody(suite: SuiteEntry, kase: YamlCase): string {
+  const requires = caseRequires(kase);
+  if (requires === undefined) return renderBodyInner(suite, kase);
+  if (suite.yaml !== QF2_CASES_FILE) throw new Error(`requires: is only supported in ${QF2_CASES_FILE}`);
+  const { requires: _r, expected_without_xwing: alt, ...rest } = kase as YamlCase & {
+    requires: unknown;
+    expected_without_xwing: YamlCase['expected'];
+  };
+  const withXwing = renderBodyInner(suite, rest as YamlCase);
+  const without = renderBodyInner(suite, { ...rest, expected: alt } as YamlCase);
+  const indent = (body: string): string =>
+    body
+      .split('\n')
+      .map((line) => (line.length > 0 ? '    ' + line : line))
+      .join('\n');
+  let body = `${I}if (Qf2Runtime.XWingAvailable())\n`;
+  body += `${I}{\n`;
+  body += indent(withXwing);
+  body += `${I}}\n`;
+  body += `${I}else\n`;
+  body += `${I}{\n`;
+  body += indent(without);
+  body += `${I}}\n`;
+  return body;
+}
+
+function renderBodyInner(suite: SuiteEntry, kase: YamlCase): string {
   if (NON_EVAL_SUITES.has(suite.yaml)) rejectMessageExpectations(kase, suite.yaml);
   if (suite.yaml === 'datadir_environment.yaml' || suite.yaml === 'datadir_value_type.yaml' || suite.yaml === 'delivery_environment.yaml') {
     rejectKeysets(kase, suite.yaml);
@@ -383,7 +429,8 @@ function onNoDefaultEnum(val: unknown): string {
 /**
  * The case's env scope: `env_vars` as string literals, then each `keysets:`
  * entry as a Qf1TestKeyset(...) call that derives the test keys at run time
- * (shared/qf1.ts).
+ * (shared/qf1.ts); a keyset holding a `qf2:` label (opt-in qf2 suite) uses
+ * Qf2TestKeyset(...), which derives both formats (shared/qf2.ts).
  */
 function renderCaseEnvScope(kase: YamlCase): string {
   const args: string[] = [];
@@ -391,7 +438,8 @@ function renderCaseEnvScope(kase: YamlCase): string {
     args.push(csStringLiteral(k), csStringLiteral(v === null || v === undefined ? '' : String(v)));
   }
   for (const ks of caseKeysets(kase)) {
-    args.push(csStringLiteral(ks.name), `Qf1TestKeyset(${ks.labels.map(csStringLiteral).join(', ')})`);
+    const helper = hasQf2Label(ks.labels) ? 'Qf2TestKeyset' : 'Qf1TestKeyset';
+    args.push(csStringLiteral(ks.name), `${helper}(${ks.labels.map(csStringLiteral).join(', ')})`);
   }
   if (args.length === 0) return '';
   return `${I}using var env = TestSetup.Env(${args.join(', ')});\n`;
@@ -1070,9 +1118,9 @@ function renderFile(suite: SuiteEntry, rendered: RenderedCase[]): string {
   });
 
   let out = '';
-  out += `// AUTO-GENERATED from integration-test-data/tests/eval/${suite.yaml}. DO NOT EDIT.\n`;
+  out += `// AUTO-GENERATED from integration-test-data/${suite.dir ?? 'tests/eval'}/${suite.yaml}. DO NOT EDIT.\n`;
   out += `// Regenerate with:\n`;
-  out += `//   cd integration-test-data/generators && npm run generate -- --target=dotnet\n`;
+  out += `//   cd integration-test-data/generators && npm run generate -- --target=dotnet${suite.dir ? ' --with=qf2' : ''}\n`;
   out += `// Source: ${GENERATOR_PATH}\n`;
   out += `\n`;
   for (const ns of sorted) out += `using ${ns};\n`;
@@ -1082,6 +1130,7 @@ function renderFile(suite: SuiteEntry, rendered: RenderedCase[]): string {
   out += `public sealed class ${suite.className}\n`;
   out += `{\n`;
   if (src.includes('Qf1TestKeyset(')) out += DOTNET_QF1_TEST_KEYSET_HELPER;
+  if (src.includes('Qf2TestKeyset(')) out += DOTNET_QF2_TEST_KEYSET_HELPER;
   out += src;
   out += `}\n`;
   return out;
@@ -1113,6 +1162,32 @@ const DOTNET_QF1_TEST_KEYSET_HELPER =
   `        return string.Join(",", entries);\n` +
   `    }\n`;
 
+// qf2 test keys (shared/qf2.ts): as Qf1TestKeyset, but a label starting
+// "qf2:" names a qf2 test key, whose private entry is "qf2-priv-" +
+// base64url-no-pad(SHA-256("quonfig qf2 test vector: key " + label + " #0")),
+// exactly as tests/secrets/qf2-vectors.json derives it. Other labels are qf1
+// test keys, derived as Qf1TestKeyset does.
+export const DOTNET_QF2_TEST_KEYSET_HELPER =
+  `    private static string Qf2TestKeyset(params string[] labels)\n` +
+  `    {\n` +
+  `        var entries = new System.Collections.Generic.List<string>();\n` +
+  `        foreach (var label in labels)\n` +
+  `        {\n` +
+  `            bool qf2 = label.StartsWith("qf2:", StringComparison.Ordinal);\n` +
+  `            var input = System.Text.Encoding.UTF8.GetBytes(qf2\n` +
+  `                ? "quonfig qf2 test vector: key " + label.Remove(0, 4) + " #0"\n` +
+  `                : "qf1 test vector private key: " + label);\n` +
+  `#if NET8_0_OR_GREATER\n` +
+  `            var digest = System.Security.Cryptography.SHA256.HashData(input);\n` +
+  `#else\n` +
+  `            using var sha256 = System.Security.Cryptography.SHA256.Create();\n` +
+  `            var digest = sha256.ComputeHash(input);\n` +
+  `#endif\n` +
+  `            entries.Add((qf2 ? "qf2-priv-" : "qf1-priv-") + Convert.ToBase64String(digest).TrimEnd('=').Replace('+', '-').Replace('/', '_'));\n` +
+  `        }\n` +
+  `        return string.Join(",", entries);\n` +
+  `    }\n`;
+
 // ---------------------------------------------------------------------------
 // Entry point
 // ---------------------------------------------------------------------------
@@ -1121,22 +1196,42 @@ export interface DotnetRunResult {
   written: { path: string; cases: number }[];
 }
 
+export interface DotnetRunOptions {
+  /** Also emit the opt-in qf2 suite (--with=qf2). */
+  qf2?: boolean;
+}
+
+/**
+ * The opt-in qf2 suite (tests/eval-qf2/secrets_qf2.yaml, bead qfg-71so0.2),
+ * emitted only with --with=qf2. Its `requires: xwing` cases call
+ * Qf2Runtime.XWingAvailable(), which sdk-net provides.
+ */
+const QF2_SUITE: SuiteEntry = {
+  yaml: QF2_CASES_FILE,
+  dir: QF2_CASES_DIR,
+  out: 'SecretsQf2Tests.cs',
+  className: 'SecretsQf2Tests',
+};
+
 /**
  * @param dataRoot integration-test-data/tests/eval (absolute)
  * @param outDir   sdk-net/tests/Quonfig.Sdk.Tests/Integration (absolute)
  */
-export function runDotnetTarget(dataRoot: string, outDir: string): DotnetRunResult {
+export function runDotnetTarget(dataRoot: string, outDir: string, opts: DotnetRunOptions = {}): DotnetRunResult {
   mkdirSync(outDir, { recursive: true });
   const written: DotnetRunResult['written'] = [];
+  const suites = opts.qf2 ? [...SUITES, QF2_SUITE] : SUITES;
 
-  for (const suite of SUITES) {
+  for (const suite of suites) {
     if (suite.className !== dotnetSuiteClassName(suite.yaml)) {
       throw new Error(
         `[dotnet] class name mismatch for ${suite.yaml}: ` +
           `entry=${suite.className} derived=${dotnetSuiteClassName(suite.yaml)}`,
       );
     }
-    const cases = loadYamlFile(resolve(dataRoot, suite.yaml), suite.yaml);
+    // dataRoot is <repo>/tests/eval; a suite with `dir` lives elsewhere in the repo.
+    const yamlPath = suite.dir ? resolve(dataRoot, '..', '..', suite.dir, suite.yaml) : resolve(dataRoot, suite.yaml);
+    const cases = loadYamlFile(yamlPath, suite.yaml);
     const rendered = renderCases(suite, cases);
     const outPath = resolve(outDir, suite.out);
     writeFileSync(outPath, renderFile(suite, rendered));

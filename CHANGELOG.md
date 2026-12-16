@@ -18,6 +18,44 @@ Areas used below:
 
 ## Unreleased
 
+- **Generators**: the go target implements `--with=qf2` (bead qfg-71so0.3).
+  It emits `secrets_qf2_generated_test.go` and `qf2_test_keys_generated_test.go`
+  (the `qf2TestKeyset` helper); a `requires: xwing` case renders as an
+  if/else on `xwingAvailable()`, which sdk-go provides in its hand-written
+  `internal/fixtures/qf2_runtime_test.go`. Without `--with=qf2` the go output
+  is byte-identical to v2026.12.16.1.
+- **Generators**: the python target implements `--with=qf2` (bead
+  qfg-71so0.5). It emits `tests/integration/test_secrets_qf2.py`; the
+  `requires: xwing` case renders as `if xwing_available(): ... else: ...`,
+  importing `xwing_available()` from the SDK-owned
+  `sdk-python/tests/integration/qf2_runtime.py`, and qf2 test-key labels go
+  through an emitted `_qf2_test_keyset` helper. `python` is added to
+  `WITH_TARGETS.qf2`. Without `--with=qf2` the python output is
+  byte-identical.
+- **Generators**: the ruby target implements `--with=qf2` (bead qfg-71so0.6).
+  It emits `test_secrets_qf2.rb` with nested `qf1_test_keyset` and
+  `qf2_test_keyset` helpers; a `requires: xwing` case renders as an if/else
+  on `IntegrationTestHelpers.xwing_available?`, which sdk-ruby provides in
+  its hand-written `test/integration/test_helpers.rb` (it calls the SDK's own
+  probe, `Quonfig::Qf2.xwing_supported?`). Without `--with=qf2` the ruby
+  output is byte-identical to v2026.12.16.1.
+- **Generators**: the java target implements `--with=qf2` (bead
+  qfg-71so0.7). It emits `SecretsQf2Test.java`, builds a keyset holding a qf2
+  test key with an emitted `qf2TestKeyset` helper, and renders
+  `requires: xwing` as an if/else on
+  `com.quonfig.sdk.eval.Qf2Runtime.xwingAvailable()`, a public test helper
+  sdk-java owns that asks the SDK's own X-Wing capability probe. Without
+  `--with=qf2` the java output is byte-identical.
+- **Generators**: the dotnet target implements `--with=qf2` (bead qfg-71so0.8).
+  It emits `SecretsQf2Tests.cs` with a `Qf2TestKeyset` helper (a `qf2:` label
+  derives `qf2-priv-` + base64url(SHA-256("quonfig qf2 test vector: key " +
+  label + " #0")), other labels as `Qf1TestKeyset`); a `requires: xwing` case
+  renders as an if/else on `Qf2Runtime.XWingAvailable()`, which sdk-net
+  provides in its hand-written `tests/Quonfig.Sdk.Tests/Integration/Qf2Runtime.cs`.
+  Without `--with=qf2` the dotnet output is byte-identical to v2026.12.16.1.
+- **Upgrade notes**: sdk-java switches its CI generate step to
+  `npm run generate -- --target=java --with=qf2` when it pins this tag.
+
 ## v2026.12.16.2 - 2026-12-16
 
 - **Generators**: the `php` target follows sdk-php's parity renames
