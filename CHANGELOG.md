@@ -18,6 +18,11 @@ Areas used below:
 
 ## Unreleased
 
+## v2026.12.16 - 2026-12-16
+
+New `php` generator target for sdk-php. Generator-only: no eval-corpus or
+contract change, so existing SDKs can bump with no code change.
+
 - **Generators**: new `php` target (`generators/src/targets/php.ts`, plan
   `project/plans/2026-12-15-sdk-php.md` section 8, D11). It writes PHPUnit
   classes to `sdk-php/tests/Integration/<Suite>Test.php`, one per YAML suite,
