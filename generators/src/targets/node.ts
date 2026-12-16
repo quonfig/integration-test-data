@@ -247,9 +247,6 @@ interface RenderedBody {
 }
 
 /**
- * Render the body of a single `it(...)` callback (4-space indented).
- */
-/**
  * A `requires: xwing` case (opt-in qf2 suite only, shared/qf2.ts) renders its
  * body twice and picks one at run time with the SDK's own capability probe,
  * `xwingAvailable()` from the SDK-owned test/integration/qf2-runtime.ts.
@@ -276,6 +273,9 @@ function renderBody(yamlBasename: string, kase: YamlCase): RenderedBody {
   return { body, ...(withXwing.timeoutMs ? { timeoutMs: withXwing.timeoutMs } : {}) };
 }
 
+/**
+ * Render the body of a single `it(...)` callback (4-space indented).
+ */
 function renderBodyInner(yamlBasename: string, kase: YamlCase): RenderedBody {
   const expected = kase.expected ?? {};
 
