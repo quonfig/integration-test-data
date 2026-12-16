@@ -28,7 +28,7 @@ type With = (typeof KNOWN_WITH)[number];
 
 /** Targets that implement each opt-in suite. Add a target here with its rendering. */
 const WITH_TARGETS: Record<With, readonly Target[]> = {
-  qf2: ['node'],
+  qf2: ['node', 'java'],
 };
 
 interface CliArgs {
@@ -166,7 +166,7 @@ async function main(): Promise<void> {
           );
           console.log(`[java] reading ${dataRoot}`);
           console.log(`[java] writing to ${outDir}`);
-          const result = runJavaTarget(dataRoot, outDir);
+          const result = runJavaTarget(dataRoot, outDir, { qf2: withs.has('qf2') });
           for (const w of result.written) {
             console.log(wroteLine('java', w.path, w.cases));
           }

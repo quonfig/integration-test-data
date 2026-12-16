@@ -27,6 +27,15 @@
 //          literals into ContextSets, and projects the captured telemetry
 //          payload onto the YAML's expected_data shape. It never evaluates,
 //          resolves or throws on the SDK's behalf.
+//
+// Opt-in qf2 suite (--with=qf2; tests/eval-qf2/secrets_qf2.yaml, bead
+// qfg-71so0.7): emitted as SecretsQf2Test.java only when asked. A keyset
+// holding a qf2 test key is built with qf2TestKeyset(...). A `requires: xwing`
+// case renders both expectations and picks one at run time with
+// com.quonfig.sdk.eval.Qf2Runtime.xwingAvailable(), a public test helper that
+// sdk-java owns (core/src/test/java/com/quonfig/sdk/eval/Qf2Runtime.java) and
+// that asks the SDK's own once-per-process X-Wing capability probe (qf2 spec
+// 9.4), never a Java version number.
 
 import { mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -38,6 +47,8 @@ import {
 } from '../shared/case-id.js';
 import { lookupErrorClass } from '../shared/error-mapping.js';
 import { caseKeysets, hasKeysets, rejectKeysets } from '../shared/qf1.js';
+import { caseRequires, hasQf2Label } from '../shared/qf2.js';
+import { QF2_CASES_DIR, QF2_CASES_FILE } from '../shared/qf2-fixtures.js';
 import { detailsExpectation, isDetailsCase, type DetailsType } from '../shared/details.js';
 import { repeatSpec, repeatValueType } from '../shared/repeat.js';
 import { isMalformedDurationWithDefault } from '../shared/malformed-duration.js';
@@ -60,6 +71,8 @@ interface SuiteEntry {
   yaml: string;
   out: string; // basename of generated file (e.g. "GetTest.java")
   className: string; // public class name (matches `out` basename without .java)
+  /** Repo-relative directory of `yaml` when it is not tests/eval (the opt-in qf2 suite). */
+  dir?: string;
 }
 
 const SUITES: SuiteEntry[] = [
@@ -282,7 +295,10 @@ function caseEnvMapLiteral(kase: YamlCase): string {
     args.push(javaStringLiteral(k), javaStringLiteral(v === null || v === undefined ? '' : String(v)));
   }
   for (const ks of caseKeysets(kase)) {
-    args.push(javaStringLiteral(ks.name), `qf1TestKeyset(${ks.labels.map(javaStringLiteral).join(', ')})`);
+    // A keyset holding a qf2 test key (opt-in qf2 suite) uses qf2TestKeyset,
+    // which derives both formats; every other keyset renders as before.
+    const helper = hasQf2Label(ks.labels) ? 'qf2TestKeyset' : 'qf1TestKeyset';
+    args.push(javaStringLiteral(ks.name), `${helper}(${ks.labels.map(javaStringLiteral).join(', ')})`);
   }
   return 'TestSetup.map(' + args.join(', ') + ')';
 }
@@ -547,6 +563,37 @@ function rejectMessageExpectations(kase: YamlCase, yaml: string): void {
  * closing `}`). Returns text with a trailing newline. Indented four spaces.
  */
 function renderBody(
+  suite: SuiteEntry,
+  kase: YamlCase,
+  exceptions: Set<string>,
+  rctx: RenderCtx,
+): string {
+  const requires = caseRequires(kase);
+  if (requires === undefined) return renderBodyInner(suite, kase, exceptions, rctx);
+  // A `requires: xwing` case (opt-in qf2 suite only, shared/qf2.ts) renders
+  // its body twice and picks one at run time with the SDK's own capability
+  // probe, through the sdk-java test helper Qf2Runtime.
+  if (suite.yaml !== QF2_CASES_FILE) throw new Error(`requires: is only supported in ${QF2_CASES_FILE}`);
+  const { requires: _r, expected_without_xwing: alt, ...rest } = kase as YamlCase & {
+    requires: unknown;
+    expected_without_xwing: YamlCase['expected'];
+  };
+  const withXwing = renderBodyInner(suite, rest as YamlCase, exceptions, rctx);
+  const without = renderBodyInner(suite, { ...rest, expected: alt } as YamlCase, exceptions, rctx);
+  const indent = (body: string): string =>
+    body
+      .split('\n')
+      .map((line) => (line.length > 0 ? '  ' + line : line))
+      .join('\n');
+  let body = `    if (Qf2Runtime.xwingAvailable()) {\n`;
+  body += indent(withXwing);
+  body += `    } else {\n`;
+  body += indent(without);
+  body += `    }\n`;
+  return body;
+}
+
+function renderBodyInner(
   suite: SuiteEntry,
   kase: YamlCase,
   exceptions: Set<string>,
@@ -1391,9 +1438,9 @@ function renderFile(suite: SuiteEntry, result: RenderResult): string {
   const src = result.rendered.map((r) => r.source).join('');
 
   let out = '';
-  out += `// AUTO-GENERATED from integration-test-data/tests/eval/${suite.yaml}. DO NOT EDIT.\n`;
+  out += `// AUTO-GENERATED from integration-test-data/${suite.dir ?? 'tests/eval'}/${suite.yaml}. DO NOT EDIT.\n`;
   out += `// Regenerate with:\n`;
-  out += `//   cd integration-test-data/generators && npm run generate -- --target=java\n`;
+  out += `//   cd integration-test-data/generators && npm run generate -- --target=java${suite.dir ? ' --with=qf2' : ''}\n`;
   out += `// Source: ${GENERATOR_PATH}\n`;
   out += `\n`;
   out += `package ${PACKAGE};\n`;
@@ -1407,6 +1454,7 @@ function renderFile(suite: SuiteEntry, result: RenderResult): string {
   out += `\n`;
   if (/\bBoundQuonfig\b/.test(src)) out += `import com.quonfig.sdk.BoundQuonfig;\n`;
   if (/\bQuonfig\b/.test(src)) out += `import com.quonfig.sdk.Quonfig;\n`;
+  if (src.includes('Qf2Runtime.xwingAvailable()')) out += `import com.quonfig.sdk.eval.Qf2Runtime;\n`;
   // Exception classes referenced by raise-cases. java.lang.* is auto-imported.
   const exceptions = Array.from(result.exceptions)
     .filter((fqcn) => !fqcn.startsWith('java.lang.'))
@@ -1421,6 +1469,7 @@ function renderFile(suite: SuiteEntry, result: RenderResult): string {
   out += `\n`;
   out += `class ${suite.className} {\n`;
   if (src.includes('qf1TestKeyset(')) out += JAVA_QF1_TEST_KEYSET_HELPER;
+  if (src.includes('qf2TestKeyset(')) out += JAVA_QF2_TEST_KEYSET_HELPER;
   out += src;
   out += `}\n`;
   return out;
@@ -1450,6 +1499,34 @@ const JAVA_QF1_TEST_KEYSET_HELPER =
   `    return String.join(",", entries);\n` +
   `  }\n`;
 
+// qf2 test keys (shared/qf2.ts): as qf1TestKeyset, but a label starting
+// "qf2:" names a qf2 test key, whose private entry is "qf2-priv-" +
+// base64url-no-pad(SHA-256("quonfig qf2 test vector: key " + label + " #0")),
+// exactly as tests/secrets/qf2-vectors.json derives it. Other labels are qf1
+// test keys.
+const JAVA_QF2_TEST_KEYSET_HELPER =
+  `  private static String qf2TestKeyset(String... labels) {\n` +
+  `    java.util.List<String> entries = new java.util.ArrayList<>();\n` +
+  `    for (String label : labels) {\n` +
+  `      boolean qf2 = label.startsWith("qf2:");\n` +
+  `      String input =\n` +
+  `          qf2\n` +
+  `              ? "quonfig qf2 test vector: key " + label.substring(4) + " #0"\n` +
+  `              : "qf1 test vector private key: " + label;\n` +
+  `      try {\n` +
+  `        byte[] digest =\n` +
+  `            java.security.MessageDigest.getInstance("SHA-256")\n` +
+  `                .digest(input.getBytes(java.nio.charset.StandardCharsets.UTF_8));\n` +
+  `        entries.add(\n` +
+  `            (qf2 ? "qf2-priv-" : "qf1-priv-")\n` +
+  `                + java.util.Base64.getUrlEncoder().withoutPadding().encodeToString(digest));\n` +
+  `      } catch (java.security.NoSuchAlgorithmException e) {\n` +
+  `        throw new IllegalStateException(e);\n` +
+  `      }\n` +
+  `    }\n` +
+  `    return String.join(",", entries);\n` +
+  `  }\n`;
+
 // ---------------------------------------------------------------------------
 // Entry point
 // ---------------------------------------------------------------------------
@@ -1458,11 +1535,28 @@ export interface JavaRunResult {
   written: { path: string; cases: number }[];
 }
 
+export interface JavaRunOptions {
+  /** Also emit the opt-in qf2 suite (--with=qf2). */
+  qf2?: boolean;
+}
+
+/**
+ * The opt-in qf2 suite (tests/eval-qf2/secrets_qf2.yaml), emitted only with
+ * --with=qf2. Its `requires: xwing` cases call Qf2Runtime.xwingAvailable(),
+ * which sdk-java provides (see the header of this file).
+ */
+const QF2_SUITE: SuiteEntry = {
+  yaml: QF2_CASES_FILE,
+  dir: QF2_CASES_DIR,
+  out: 'SecretsQf2Test.java',
+  className: 'SecretsQf2Test',
+};
+
 /**
  * @param dataRoot integration-test-data/tests/eval (absolute)
  * @param outDir   sdk-java/core/src/test/java/com/quonfig/sdk/integration (absolute)
  */
-export function runJavaTarget(dataRoot: string, outDir: string): JavaRunResult {
+export function runJavaTarget(dataRoot: string, outDir: string, opts: JavaRunOptions = {}): JavaRunResult {
   mkdirSync(outDir, { recursive: true });
   const written: JavaRunResult['written'] = [];
   const rctx: RenderCtx = {
@@ -1471,14 +1565,16 @@ export function runJavaTarget(dataRoot: string, outDir: string): JavaRunResult {
   const unsupportedSeen = new Set<string>();
 
   const outputs: { path: string; src: string; cases: number }[] = [];
-  for (const suite of SUITES) {
+  const suites = opts.qf2 ? [...SUITES, QF2_SUITE] : SUITES;
+  for (const suite of suites) {
     if (suite.className !== javaSuiteClassName(suite.yaml)) {
       throw new Error(
         `[java] class name mismatch for ${suite.yaml}: ` +
           `entry=${suite.className} derived=${javaSuiteClassName(suite.yaml)}`,
       );
     }
-    const yamlPath = resolve(dataRoot, suite.yaml);
+    // dataRoot is <repo>/tests/eval; a suite with `dir` lives elsewhere in the repo.
+    const yamlPath = suite.dir ? resolve(dataRoot, '..', '..', suite.dir, suite.yaml) : resolve(dataRoot, suite.yaml);
     const cases = loadYamlFile(yamlPath, suite.yaml);
     const result = renderCases(suite, cases, rctx, unsupportedSeen);
     outputs.push({

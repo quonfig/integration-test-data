@@ -18,6 +18,16 @@ Areas used below:
 
 ## Unreleased
 
+- **Generators**: the java target implements `--with=qf2` (bead
+  qfg-71so0.7). It emits `SecretsQf2Test.java`, builds a keyset holding a qf2
+  test key with an emitted `qf2TestKeyset` helper, and renders
+  `requires: xwing` as an if/else on
+  `com.quonfig.sdk.eval.Qf2Runtime.xwingAvailable()`, a public test helper
+  sdk-java owns that asks the SDK's own X-Wing capability probe. Without
+  `--with=qf2` the java output is byte-identical.
+- **Upgrade notes**: sdk-java switches its CI generate step to
+  `npm run generate -- --target=java --with=qf2` when it pins this tag.
+
 ## v2026.12.16.1 - 2026-12-16
 
 qf2 (post-quantum, X-Wing) secrets test data, opt-in, and the approved qf1
