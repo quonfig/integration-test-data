@@ -24,20 +24,6 @@ Areas used below:
   if/else on `xwingAvailable()`, which sdk-go provides in its hand-written
   `internal/fixtures/qf2_runtime_test.go`. Without `--with=qf2` the go output
   is byte-identical to v2026.12.16.1.
-## v2026.12.16.2 - 2026-12-16
-
-- **Generators**: the `php` target follows sdk-php's parity renames
-  (project/plans/2026-12-16-new-sdk-parity-review.md P7, P8, P12; bead
-  qfg-mbxe1.14): `function: enabled` calls `isEnabled()` (was
-  `featureIsOn()`), a `datadir` client override passes the `datadir` option
-  (was `dataDir`), and `PHP_ERRORS` and the init-failure assertions use
-  sdk-ruby's names with an `Error` suffix (`MissingDefaultError`,
-  `TypeMismatchError`, `EnvVarParseError`, `MissingEnvVarError`,
-  `DecryptionError`, `InitializationError`, `InitializationTimeoutError`,
-  `MissingEnvironmentError`, `InvalidEnvironmentError`). No other target's
-  output changes.
-- **Upgrade notes**: sdk-php must ship the renamed methods, option and
-  exception classes in the same PR that bumps to this tag.
 - **Generators**: the python target implements `--with=qf2` (bead
   qfg-71so0.5). It emits `tests/integration/test_secrets_qf2.py`; the
   `requires: xwing` case renders as `if xwing_available(): ... else: ...`,
@@ -60,8 +46,6 @@ Areas used below:
   `com.quonfig.sdk.eval.Qf2Runtime.xwingAvailable()`, a public test helper
   sdk-java owns that asks the SDK's own X-Wing capability probe. Without
   `--with=qf2` the java output is byte-identical.
-- **Upgrade notes**: sdk-java switches its CI generate step to
-  `npm run generate -- --target=java --with=qf2` when it pins this tag.
 - **Generators**: the dotnet target implements `--with=qf2` (bead qfg-71so0.8).
   It emits `SecretsQf2Tests.cs` with a `Qf2TestKeyset` helper (a `qf2:` label
   derives `qf2-priv-` + base64url(SHA-256("quonfig qf2 test vector: key " +
@@ -69,6 +53,23 @@ Areas used below:
   renders as an if/else on `Qf2Runtime.XWingAvailable()`, which sdk-net
   provides in its hand-written `tests/Quonfig.Sdk.Tests/Integration/Qf2Runtime.cs`.
   Without `--with=qf2` the dotnet output is byte-identical to v2026.12.16.1.
+- **Upgrade notes**: sdk-java switches its CI generate step to
+  `npm run generate -- --target=java --with=qf2` when it pins this tag.
+
+## v2026.12.16.2 - 2026-12-16
+
+- **Generators**: the `php` target follows sdk-php's parity renames
+  (project/plans/2026-12-16-new-sdk-parity-review.md P7, P8, P12; bead
+  qfg-mbxe1.14): `function: enabled` calls `isEnabled()` (was
+  `featureIsOn()`), a `datadir` client override passes the `datadir` option
+  (was `dataDir`), and `PHP_ERRORS` and the init-failure assertions use
+  sdk-ruby's names with an `Error` suffix (`MissingDefaultError`,
+  `TypeMismatchError`, `EnvVarParseError`, `MissingEnvVarError`,
+  `DecryptionError`, `InitializationError`, `InitializationTimeoutError`,
+  `MissingEnvironmentError`, `InvalidEnvironmentError`). No other target's
+  output changes.
+- **Upgrade notes**: sdk-php must ship the renamed methods, option and
+  exception classes in the same PR that bumps to this tag.
 
 ## v2026.12.16.1 - 2026-12-16
 
