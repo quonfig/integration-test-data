@@ -95,8 +95,8 @@ test('every qf2 case expects what the vectors say a read returns, with and witho
     const key = kase.input?.key;
     assert.ok(typeof key === 'string' && qf2Keys.has(key), `${where}: reads ${String(key)}, not a qf2 fixture`);
     assert.ok(Object.prototype.hasOwnProperty.call(kase.input, 'default'), `${where}: every qf2 case passes a default`);
-    const withXwing = expectedQf2Value(v1, v2, key, true);
-    const without = expectedQf2Value(v1, v2, key, false);
+    const withXwing = expectedQf2Value(v2, key, true);
+    const without = expectedQf2Value(v2, key, false);
     assert.equal(kase.expected?.value, withXwing ?? kase.input?.default, where);
     const requires = caseRequires(kase);
     if (withXwing === without) {

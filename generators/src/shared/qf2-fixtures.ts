@@ -200,8 +200,7 @@ export function qf2WorkspaceKeysets(v1: Qf1Vectors, v2: Qf2Vectors): Record<stri
 }
 
 /** What a read of `key` returns in Production in the corpus env: the plaintext, or null (fails). */
-export function expectedQf2Value(v1: Qf1Vectors, v2: Qf2Vectors, key: string, xwing: boolean): string | null {
-  void v1;
+export function expectedQf2Value(v2: Qf2Vectors, key: string, xwing: boolean): string | null {
   const f = fixture(key);
   const found = vectorFor(v2, f.value);
   if (f.xwing && !xwing) return null;
