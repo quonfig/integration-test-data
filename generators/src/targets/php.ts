@@ -41,6 +41,11 @@
 //   acknowledgeExpectedWarnings(): void
 //       Accepts the WARN lines the harness allowlists; any other WARN or
 //       ERROR fails the test at tearDown.
+//   assertJsonSame(mixed $expected, mixed $actual, string $message): void
+//       Recursive strict comparison for getJson values: string, bool, null,
+//       list vs assoc array and stdClass vs array must match exactly; int
+//       and float are accepted for each other only when numerically equal
+//       (a JSON number may decode either way). Never loose (==) equality.
 //   allowAnyLogs(): void
 //       Disarms the tearDown log check (init-failure cases log on purpose).
 //   initFailureClient(?string $onInitFailure, array $apiUrls,
@@ -210,9 +215,13 @@ function phpStringLiteral(s: string): string {
   return out + '"';
 }
 
-/** A `/.../` PCRE literal for a JS regex source, as a PHP string. */
+/**
+ * A `/.../D` PCRE literal for a JS regex source, as a PHP string. The D
+ * (dollar-end-only) modifier makes `$` match only at the very end, as in JS;
+ * without it PCRE's `$` also matches before a trailing newline.
+ */
 function phpRegexLiteral(source: string): string {
-  return phpStringLiteral('/' + source.replace(/\//g, '\\/') + '/');
+  return phpStringLiteral('/' + source.replace(/\//g, '\\/') + '/D');
 }
 
 function hasOwn(obj: unknown, prop: string): boolean {
@@ -440,10 +449,12 @@ function valueAssertion(kase: YamlCase, call: string): string[] {
     throw new Error(`DURATION case must set expected.millis (or expected.value: ~), got value ${JSON.stringify(v)}`);
   }
   // getJson decodes objects to arrays (stdClass for {}), and a JSON number
-  // may decode to int or float, so JSON compares with assertEquals. Every
-  // other type compares strictly, with the literal typed for the getter.
-  const assert = type === 'JSON' ? 'assertEquals' : 'assertSame';
-  return [`self::${assert}(${typedLiteral(type, v)}, $actual, ${msg});`];
+  // may decode to int or float, so JSON compares with the harness's
+  // assertJsonSame (strict on types, int == float only for equal numbers).
+  // assertEquals would let '1' pass for 1 and 'yes' for true. Every other
+  // type compares with assertSame, with the literal typed for the getter.
+  if (type === 'JSON') return [`$this->assertJsonSame(${typedLiteral(type, v)}, $actual, ${msg});`];
+  return [`self::assertSame(${typedLiteral(type, v)}, $actual, ${msg});`];
 }
 
 /** Body lines for get / enabled / get_or_raise cases against the shared corpus. */
@@ -508,6 +519,10 @@ function renderInitFailureBody(kase: YamlCase): string[] {
   const overrides = kase.client_overrides ?? {};
   if (hasOwn(overrides, 'on_no_default')) {
     extra.push(['onNoDefault', phpStringLiteral(onNoDefaultOption(overrides.on_no_default))]);
+  } else if (fn === 'get_or_raise') {
+    // Same as clientOptions(): spell out the default so the case does not
+    // depend on it.
+    extra.push(['onNoDefault', "'error'"]);
   }
   const lines: string[] = [];
   if (fn === 'init') {

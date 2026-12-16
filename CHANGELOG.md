@@ -25,8 +25,11 @@ Areas used below:
   target's header comment). Typed `get_or_raise` cases run the typed getter
   on a client with `onNoDefault: 'error'`; there are no `...OrThrow` methods
   (D8). `PHP_ERRORS` maps every error key to a `Quonfig\Exception\` class.
-  `npm run verify` now checks sdk-php (PHPUnit test-name parser, skip
-  patterns `markTestSkipped`/`markTestIncomplete`). No eval-corpus change.
+  JSON values compare with the harness's strict `assertJsonSame`, and the
+  redacted telemetry pattern is a `/.../D` PCRE. `verify.ts` gains a PHPUnit
+  test-name parser and PHP skip patterns, but sdk-php joins the `npm run
+  verify` list only once it has committed generated tests and green CI. No
+  eval-corpus change.
 
 ## v2026.12.14 - 2026-12-14
 

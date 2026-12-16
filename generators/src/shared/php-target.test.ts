@@ -171,3 +171,45 @@ test('emitted qf1TestKeyset matches shared/qf1.ts', { skip: phpAvailable() ? fal
 function readdirYaml(): string[] {
   return readdirSync(dataRoot).filter((f) => f.endsWith('.yaml'));
 }
+
+test('JSON values compare with the strict assertJsonSame helper, not assertEquals', () => {
+  const body = renderPhpCase('get.yaml', {
+    name: 'json strict',
+    function: 'get',
+    type: 'JSON',
+    input: { key: 'k' },
+    expected: { value: { a: 1, b: 'c' } },
+  });
+  assert.match(body, /\$this->assertJsonSame\(\['a' => 1, 'b' => 'c'\], \$actual, /);
+  assert.doesNotMatch(body, /assertEquals/);
+});
+
+test('the redacted selectedValue PCRE uses the D modifier so $ does not match before a newline', () => {
+  const out = mkdtempSync(join(tmpdir(), 'php-target-redact-'));
+  try {
+    runPhpTarget(dataRoot, out);
+    const src = readFileSync(join(out, 'TelemetryTest.php'), 'utf8');
+    const lines = src.split('\n').filter((l) => l.includes('assertTelemetryPost(') && l.includes('[0-9a-f]{5}'));
+    assert.ok(lines.length > 0, 'expected at least one redacted assertTelemetryPost call');
+    for (const l of lines) assert.match(l, /\$\/D'\);$/, l);
+  } finally {
+    rmSync(out, { recursive: true, force: true });
+  }
+});
+
+test('init-failure get_or_raise sets onNoDefault error like the eval path', () => {
+  const body = renderPhpCase('get_or_raise.yaml', {
+    name: 'get_or_raise after continue',
+    client: 'config_client',
+    function: 'get_or_raise',
+    type: 'STRING',
+    input: { key: 'any-key' },
+    expected: { status: 'raise', error: 'missing_default' },
+    client_overrides: {
+      on_init_failure: 'continue',
+      init_timeout_ms: 500,
+      api_urls: ['http://127.0.0.1:1', 'http://127.0.0.1:2'],
+    },
+  } as YamlCase);
+  assert.match(body, /\$this->initFailureClient\('continue', .*, 500, \['onNoDefault' => 'error'\]\);/);
+});

@@ -63,6 +63,14 @@ const PYTHON_SKIPS = [
   { label: '@unittest.skip', regex: /@unittest\.skip/ },
 ];
 
+// sdk-php is not in buildSdks() yet: it has no committed generated tests or
+// CI workflow, so listing it would turn `npm run verify` red for everyone.
+// Add this spec to buildSdks() once sdk-php commits tests/Integration and its
+// CI is green (qfg-mbxe1):
+//   { name: 'sdk-php', repoDir: resolve(root, 'sdk-php'),
+//     testDir: resolve(root, 'sdk-php', 'tests', 'Integration'),
+//     filename: (s) => `${goSuiteName(s)}Test.php`, parser: 'php',
+//     skipPatterns: PHP_SKIPS },
 const PHP_SKIPS = [
   { label: 'markTestSkipped(', regex: /\bmarkTestSkipped\(/ },
   { label: 'markTestIncomplete(', regex: /\bmarkTestIncomplete\(/ },
@@ -113,14 +121,6 @@ function buildSdks(): SdkSpec[] {
       filename: (s) => `test_${s}.py`,
       parser: 'python',
       skipPatterns: PYTHON_SKIPS,
-    },
-    {
-      name: 'sdk-php',
-      repoDir: resolve(root, 'sdk-php'),
-      testDir: resolve(root, 'sdk-php', 'tests', 'Integration'),
-      filename: (s) => `${goSuiteName(s)}Test.php`,
-      parser: 'php',
-      skipPatterns: PHP_SKIPS,
     },
   ];
 }
