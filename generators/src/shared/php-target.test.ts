@@ -1,0 +1,173 @@
+// PHP target (sdk-php, plan project/plans/2026-12-15-sdk-php.md section 8,
+// D11): renders every suite, keeps the zero-skip rule, maps every error key
+// to a Quonfig\Exception\ class, and fails the generator on shapes it cannot
+// express. When a `php` binary is on PATH the generated files are also linted
+// with `php -l`, and the emitted qf1TestKeyset helper is checked against
+// shared/qf1.ts.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { basename, dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { phpLiteral, renderPhpCase, runPhpTarget, PHP_QF1_TEST_KEYSET_HELPER } from '../targets/php.js';
+import { lookupErrorClass } from './error-mapping.js';
+import { loadYamlFile } from '../yaml-loader.js';
+import { qf1TestKeysetValue } from './qf1.js';
+import { goSuiteName } from './case-id.js';
+import type { YamlCase } from '../types.js';
+
+const dataRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', '..', 'tests', 'eval');
+
+function phpAvailable(): boolean {
+  try {
+    execFileSync('php', ['-v'], { stdio: 'ignore' });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+test('PHP_ERRORS maps every error key to a Quonfig\\Exception class', () => {
+  const want: Record<string, string> = {
+    missing_default: 'Quonfig\\Exception\\MissingDefault',
+    type_mismatch: 'Quonfig\\Exception\\TypeMismatch',
+    unable_to_coerce_env_var: 'Quonfig\\Exception\\UnableToCoerce',
+    missing_env_var: 'Quonfig\\Exception\\MissingEnvVar',
+    unable_to_decrypt: 'Quonfig\\Exception\\UnableToDecrypt',
+    initialization_timeout: 'Quonfig\\Exception\\InitializationTimeout',
+    missing_environment: 'Quonfig\\Exception\\MissingEnvironment',
+    invalid_environment: 'Quonfig\\Exception\\InvalidEnvironment',
+  };
+  for (const [key, cls] of Object.entries(want)) {
+    assert.equal(lookupErrorClass('php', key), cls, key);
+  }
+  assert.equal(lookupErrorClass('php', 'no_such_error'), undefined);
+});
+
+test('phpLiteral renders PHP literals', () => {
+  assert.equal(phpLiteral(null), 'null');
+  assert.equal(phpLiteral(true), 'true');
+  assert.equal(phpLiteral(42), '42');
+  assert.equal(phpLiteral(-1.5), '-1.5');
+  assert.equal(phpLiteral("it's a \\ test"), "'it\\'s a \\\\ test'");
+  assert.equal(phpLiteral('cost $5'), "'cost $5'");
+  assert.equal(phpLiteral('a\nb$c"'), '"a\\nb\\$c\\""');
+  assert.equal(phpLiteral('﻿x'), '"\\u{feff}x"');
+  assert.equal(phpLiteral(['a', 1]), "['a', 1]");
+  assert.equal(phpLiteral({ user: { key: 'u1' } }), "['user' => ['key' => 'u1']]");
+  assert.equal(phpLiteral({}), '[]');
+  // JSON mode keeps {} distinct from [] (plan D8.d).
+  assert.equal(phpLiteral({}, { json: true }), 'new \\stdClass()');
+  assert.equal(phpLiteral({ a: {}, b: [] }, { json: true }), "['a' => new \\stdClass(), 'b' => []]");
+  // Float mode: an integral number is still a PHP float.
+  assert.equal(phpLiteral(3, { float: true }), '3.0');
+  assert.equal(phpLiteral(9.95, { float: true }), '9.95');
+  assert.equal(phpLiteral(1e21, { float: true }), '1e+21');
+  assert.throws(() => phpLiteral(Number.NaN), /not representable/);
+});
+
+test('an unmapped expected.error fails the generator', () => {
+  const kase: YamlCase = {
+    name: 'bogus',
+    function: 'get_or_raise',
+    type: 'STRING',
+    input: { key: 'k' },
+    expected: { status: 'raise', error: 'no_such_error' },
+  };
+  assert.throws(() => renderPhpCase('get_or_raise.yaml', kase), /PHP_ERRORS/);
+});
+
+test('an unknown type or function fails the generator', () => {
+  assert.throws(
+    () => renderPhpCase('get.yaml', { name: 'x', function: 'get', type: 'NOPE', input: { key: 'k' }, expected: { value: 1 } }),
+    /no PHP typed getter/,
+  );
+  assert.throws(
+    () => renderPhpCase('get.yaml', { name: 'x', function: 'frobnicate', type: 'STRING', input: { key: 'k' }, expected: { value: 1 } }),
+    /unsupported function/,
+  );
+});
+
+test('typed get_or_raise runs the typed getter on an onNoDefault error client', () => {
+  const body = renderPhpCase('get_or_raise.yaml', {
+    name: 'x',
+    function: 'get_or_raise',
+    type: 'STRING',
+    input: { key: 'missing' },
+    expected: { status: 'raise', error: 'missing_default' },
+  });
+  assert.match(body, /\$client = \$this->buildClient\(\['onNoDefault' => 'error'\]\);/);
+  assert.match(body, /\$client->getString\('missing'\);/);
+  assert.match(body, /catch \(\\Quonfig\\Exception\\MissingDefault \$e\)/);
+});
+
+test('renders every suite with one test per YAML case and no skips', () => {
+  const out = mkdtempSync(join(tmpdir(), 'itd-php-'));
+  try {
+    const { written } = runPhpTarget(dataRoot, out);
+    const yamls = readdirYaml();
+    assert.deepEqual(
+      written.map((w) => basename(w.path)).sort(),
+      yamls.map((y) => `${goSuiteName(y)}Test.php`).sort(),
+    );
+    for (const w of written) {
+      const yaml = yamls.find((y) => `${goSuiteName(y)}Test.php` === basename(w.path))!;
+      const cases = loadYamlFile(resolve(dataRoot, yaml), yaml);
+      const src = readFileSync(w.path, 'utf8');
+      assert.ok(src.startsWith('<?php\n\ndeclare(strict_types=1);\n'), w.path);
+      assert.match(src, /^namespace Quonfig\\Tests\\Integration;$/m);
+      assert.match(src, new RegExp(`^final class ${goSuiteName(yaml)}Test extends IntegrationTestCase$`, 'm'));
+      const methods = src.match(/^ {4}public function test\w+\(\): void$/gm) ?? [];
+      assert.equal(methods.length, cases.length, `${yaml}: one test method per case`);
+      assert.equal(w.cases, cases.length);
+      const names = new Set(methods);
+      assert.equal(names.size, methods.length, `${yaml}: method names are unique`);
+      // Each method is preceded by `// <yaml name>` (verify.ts reads it).
+      const lines = src.split('\n');
+      const commented = lines
+        .map((l, i) => (/^ {4}public function test/.test(l) ? (lines[i - 1] ?? '').trim() : null))
+        .filter((l): l is string => l !== null);
+      assert.deepEqual(
+        commented,
+        cases.map((c) => `// ${c.raw.name}`),
+      );
+      assert.doesNotMatch(src, /markTestSkipped|markTestIncomplete/);
+    }
+  } finally {
+    rmSync(out, { recursive: true, force: true });
+  }
+});
+
+test('generated PHP passes php -l', { skip: phpAvailable() ? false : 'php not on PATH' }, () => {
+  const out = mkdtempSync(join(tmpdir(), 'itd-php-lint-'));
+  try {
+    const { written } = runPhpTarget(dataRoot, out);
+    for (const w of written) {
+      execFileSync('php', ['-l', w.path], { stdio: 'pipe' });
+    }
+  } finally {
+    rmSync(out, { recursive: true, force: true });
+  }
+});
+
+test('emitted qf1TestKeyset matches shared/qf1.ts', { skip: phpAvailable() ? false : 'php not on PATH' }, () => {
+  const dir = mkdtempSync(join(tmpdir(), 'itd-php-qf1-'));
+  try {
+    const labels = ['QUONFIG_KEYSET_TEST/1', 'QUONFIG_KEYSET_TEST_PROD/new'];
+    const script = join(dir, 'qf1.php');
+    writeFileSync(
+      script,
+      `<?php\nfinal class T\n{\n${PHP_QF1_TEST_KEYSET_HELPER}\n    public static function run(): string\n    {\n        return self::qf1TestKeyset(${labels.map((l) => `'${l}'`).join(', ')});\n    }\n}\necho T::run();\n`,
+    );
+    const got = execFileSync('php', [script], { encoding: 'utf8' });
+    assert.equal(got, qf1TestKeysetValue(labels));
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+function readdirYaml(): string[] {
+  return readdirSync(dataRoot).filter((f) => f.endsWith('.yaml'));
+}

@@ -39,6 +39,7 @@ in one pass.
 | go     | `../sdk-go/internal/fixtures/`         | `<suite>_generated_test.go`    |
 | node   | `../sdk-node/test/integration/`        | `<suite>.generated.test.ts`    |
 | python | `../sdk-python/tests/integration/`     | `test_<suite>.py`              |
+| php    | `../sdk-php/tests/Integration/`        | `<Suite>Test.php`              |
 
 (The generator writes to sibling git repos. Each affected repo needs its
 own commit afterward.)
@@ -59,6 +60,7 @@ commit reverting lint regressions that the generator just re-introduced.
 | go     | `sdk-go`     | `gofmt -w internal/fixtures/ && go vet ./internal/fixtures/...` |
 | node   | `sdk-node`   | `pnpm prettier --write test/integration/ && pnpm eslint --fix test/integration/` |
 | python | `sdk-python` | `poetry run ruff check --fix tests/integration/ && poetry run ruff format tests/integration/` |
+| php    | `sdk-php`    | `vendor/bin/php-cs-fixer fix tests/Integration` (the generator output is already clean under sdk-php's config) |
 
 Expected real lint findings (fixable with the autocorrect flag above):
 - python: unused `import os` / `import pytest`, alphabetical import order,

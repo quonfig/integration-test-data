@@ -10,12 +10,13 @@ import { runNodeTarget } from './targets/node.js';
 import { runPythonTarget } from './targets/python.js';
 import { runJavaTarget } from './targets/java.js';
 import { runDotnetTarget } from './targets/dotnet.js';
+import { runPhpTarget } from './targets/php.js';
 import { wroteLine } from './shared/progress.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
-const KNOWN_TARGETS = ['ruby', 'go', 'node', 'python', 'java', 'dotnet'] as const;
+const KNOWN_TARGETS = ['ruby', 'go', 'node', 'python', 'java', 'dotnet', 'php'] as const;
 type Target = (typeof KNOWN_TARGETS)[number];
 
 interface CliArgs {
@@ -58,6 +59,7 @@ function printHelp(): void {
       '  python   sdk-python/tests/integration/test_*.py (pytest)',
       '  java     sdk-java/core/src/test/java/com/quonfig/sdk/integration/*Test.java (JUnit 5)',
       '  dotnet   sdk-net/tests/Quonfig.Sdk.Tests/Integration/*Tests.cs (xUnit)',
+      '  php      sdk-php/tests/Integration/*Test.php (PHPUnit)',
       '',
       'Pass --target multiple times to run a subset; default is all.',
     ].join('\n'),
@@ -154,6 +156,16 @@ async function main(): Promise<void> {
           const result = runDotnetTarget(dataRoot, outDir);
           for (const w of result.written) {
             console.log(wroteLine('dotnet', w.path, w.cases));
+          }
+          break;
+        }
+        case 'php': {
+          const outDir = resolve(repoRoot(), '..', 'sdk-php', 'tests', 'Integration');
+          console.log(`[php] reading ${dataRoot}`);
+          console.log(`[php] writing to ${outDir}`);
+          const result = runPhpTarget(dataRoot, outDir);
+          for (const w of result.written) {
+            console.log(wroteLine('php', w.path, w.cases));
           }
           break;
         }
