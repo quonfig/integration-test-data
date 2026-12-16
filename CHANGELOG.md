@@ -18,6 +18,8 @@ Areas used below:
 
 ## Unreleased
 
+## v2026.12.16.2 - 2026-12-16
+
 - **Generators**: the `php` target follows sdk-php's parity renames
   (project/plans/2026-12-16-new-sdk-parity-review.md P7, P8, P12; bead
   qfg-mbxe1.14): `function: enabled` calls `isEnabled()` (was
