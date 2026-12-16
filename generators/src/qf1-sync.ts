@@ -14,11 +14,24 @@ import { existsSync, readFileSync, readdirSync, writeFileSync, mkdirSync } from 
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { FIXTURE_ROOT, QF1_VECTORS_PATH, renderQf1Fixtures, type Qf1Vectors } from './shared/qf1-fixtures.js';
+import { QF2_VECTORS_PATH, qf2WorkspaceKeysets, renderQf2Fixtures, type Qf2Vectors } from './shared/qf2-fixtures.js';
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 
 export interface Qf1Drift {
   problems: string[];
+}
+
+/**
+ * The qf1 files, with quonfig.json carrying the qf2 keysets too when
+ * tests/secrets/qf2-vectors.json exists (qf2-sync.ts owns the qf2 documents).
+ * `qf2Files`: the qf2 documents, which the unknown-file check accepts.
+ */
+export function renderSecretsFiles(v1: Qf1Vectors): { files: Map<string, string>; qf2Files: Map<string, string> } {
+  const qf2Path = resolve(repoRoot, QF2_VECTORS_PATH);
+  if (!existsSync(qf2Path)) return { files: renderQf1Fixtures(v1), qf2Files: new Map() };
+  const v2 = JSON.parse(readFileSync(qf2Path, 'utf8')) as Qf2Vectors;
+  return { files: renderQf1Fixtures(v1, qf2WorkspaceKeysets(v1, v2)), qf2Files: renderQf2Fixtures(v1, v2) };
 }
 
 /** Compare the repo's qf1 data with what the vectors give. `from`: the project vectors file, optional. */
@@ -30,7 +43,7 @@ export function qf1Drift(from?: string): Qf1Drift {
     const source = readFileSync(resolve(from));
     if (!source.equals(copy)) problems.push(`${QF1_VECTORS_PATH} differs from ${from}; run npm run qf1:sync -- --from ${from}`);
   }
-  const files = renderQf1Fixtures(JSON.parse(copy.toString('utf8')) as Qf1Vectors);
+  const { files, qf2Files } = renderSecretsFiles(JSON.parse(copy.toString('utf8')) as Qf1Vectors);
   for (const [rel, want] of files) {
     const abs = resolve(repoRoot, rel);
     if (!existsSync(abs)) problems.push(`${rel} is missing`);
@@ -39,7 +52,8 @@ export function qf1Drift(from?: string): Qf1Drift {
   const secretsDir = resolve(repoRoot, FIXTURE_ROOT, 'secrets');
   if (existsSync(secretsDir)) {
     for (const name of readdirSync(secretsDir)) {
-      if (!files.has(`${FIXTURE_ROOT}/secrets/${name}`)) problems.push(`${FIXTURE_ROOT}/secrets/${name} is not in the qf1 fixture manifest`);
+      const rel = `${FIXTURE_ROOT}/secrets/${name}`;
+      if (!files.has(rel) && !qf2Files.has(rel)) problems.push(`${rel} is not in the qf1 or qf2 fixture manifest`);
     }
   }
   return { problems };
@@ -72,7 +86,7 @@ function main(argv: string[]): void {
     writeFileSync(copyPath, readFileSync(resolve(from)));
     console.log(`[qf1] copied ${from} -> ${QF1_VECTORS_PATH}`);
   }
-  const files = renderQf1Fixtures(JSON.parse(readFileSync(copyPath, 'utf8')) as Qf1Vectors);
+  const { files } = renderSecretsFiles(JSON.parse(readFileSync(copyPath, 'utf8')) as Qf1Vectors);
   for (const [rel, content] of files) {
     const abs = resolve(repoRoot, rel);
     mkdirSync(dirname(abs), { recursive: true });
