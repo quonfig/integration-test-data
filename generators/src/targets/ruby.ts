@@ -18,6 +18,13 @@
 //      not); telemetry through the client's real reporter flushed to a local
 //      HTTP sink. No Resolver calls, no harness-side exception mapping, no
 //      harness-side redaction.
+//
+// The opt-in qf2 suite (--with=qf2, tests/eval-qf2/secrets_qf2.yaml) renders
+// a `requires: xwing` case as an if/else on
+// IntegrationTestHelpers.xwing_available?, which sdk-ruby provides in its
+// hand-written test/integration/test_helpers.rb: it calls the SDK's own
+// once-per-process capability probe (Quonfig::Qf2.xwing_supported?, qf2 spec
+// 9.4), never a version comparison.
 
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -25,6 +32,8 @@ import { loadYamlFile } from '../yaml-loader.js';
 import { rubyMethodSuffix, uniqueSuffix } from '../shared/case-id.js';
 import { lookupErrorClass } from '../shared/error-mapping.js';
 import { caseKeysets, rejectKeysets } from '../shared/qf1.js';
+import { caseRequires, hasQf2Label } from '../shared/qf2.js';
+import { QF2_CASES_DIR, QF2_CASES_FILE } from '../shared/qf2-fixtures.js';
 import { detailsExpectation, isDetailsCase, type DetailsType } from '../shared/details.js';
 import {
   assertGetterAfterContinue,
@@ -44,6 +53,8 @@ import type { ContextTypes, NormalizedCase, YamlCase } from '../types.js';
 
 interface SuiteEntry {
   yaml: string;
+  /** Directory of the YAML relative to the repo root; default tests/eval. */
+  dir?: string;
   out: string;
   className: string;
 }
@@ -342,6 +353,26 @@ function raiseClass(kase: YamlCase): string {
  * a trailing newline; callers concatenate.
  */
 function renderBody(yamlBasename: string, kase: YamlCase): string {
+  const requires = caseRequires(kase);
+  if (requires === undefined) return renderBodyInner(yamlBasename, kase);
+  if (yamlBasename !== QF2_CASES_FILE) throw new Error(`requires: is only supported in ${QF2_CASES_FILE}`);
+  // A `requires: xwing` case (shared/qf2.ts) renders its body twice and picks
+  // one at run time with the SDK's own capability probe.
+  const { requires: _r, expected_without_xwing: alt, ...rest } = kase as YamlCase & {
+    requires: unknown;
+    expected_without_xwing: YamlCase['expected'];
+  };
+  const indent = (body: string): string =>
+    body
+      .split('\n')
+      .map((line) => (line.length > 0 ? '  ' + line : line))
+      .join('\n');
+  const withXwing = renderBodyInner(yamlBasename, rest as YamlCase);
+  const without = renderBodyInner(yamlBasename, { ...rest, expected: alt } as YamlCase);
+  return `    if IntegrationTestHelpers.xwing_available?\n` + indent(withXwing) + `    else\n` + indent(without) + `    end\n`;
+}
+
+function renderBodyInner(yamlBasename: string, kase: YamlCase): string {
   const expected = kase.expected ?? {};
   // message_contains / message_excludes: rejected on non-raise cases here, and
   // honoured only by renderEvalBody and (message_excludes on function: init)
@@ -571,7 +602,10 @@ function envHash(kase: YamlCase): Record<string, unknown> | null {
   const out: Record<string, unknown> =
     envVars && typeof envVars === 'object' ? { ...stringifyEnvVars(envVars) } : {};
   for (const ks of caseKeysets(kase)) {
-    out[ks.name] = new RubyCode(`qf1_test_keyset(${ks.labels.map(rubyStringLiteral).join(', ')})`);
+    // A keyset holding a qf2 test key (opt-in qf2 suite) uses qf2_test_keyset,
+    // which derives labels of both formats; qf1-only keysets are unchanged.
+    const helper = hasQf2Label(ks.labels) ? 'qf2_test_keyset' : 'qf1_test_keyset';
+    out[ks.name] = new RubyCode(`${helper}(${ks.labels.map(rubyStringLiteral).join(', ')})`);
   }
   return Object.keys(out).length === 0 ? null : out;
 }
@@ -688,6 +722,21 @@ const RUBY_QF1_TEST_KEYSET_HELPER =
   `    labels.map do |label|\n` +
   `      digest = Digest::SHA256.digest("qf1 test vector private key: #{label}")\n` +
   `      "qf1-priv-#{[digest].pack('m0').tr('+/', '-_').delete('=')}"\n` +
+  `    end.join(',')\n` +
+  `  end\n`;
+
+// qf2 test keys (shared/qf2.ts): as qf1_test_keyset, but a label starting
+// "qf2:" names a qf2 test key, whose private entry is "qf2-priv-" +
+// base64url-no-pad(SHA-256("quonfig qf2 test vector: key " + label + " #0")),
+// as tests/secrets/qf2-vectors.json derives it. Other labels are qf1 test
+// keys. Emitted only with --with=qf2, always beside qf1_test_keyset.
+const RUBY_QF2_TEST_KEYSET_HELPER =
+  `  def qf2_test_keyset(*labels)\n` +
+  `    labels.map do |label|\n` +
+  `      next qf1_test_keyset(label) unless label.start_with?('qf2:')\n` +
+  `\n` +
+  `      digest = Digest::SHA256.digest("quonfig qf2 test vector: key #{label.delete_prefix('qf2:')} #0")\n` +
+  `      "qf2-priv-#{[digest].pack('m0').tr('+/', '-_').delete('=')}"\n` +
   `    end.join(',')\n` +
   `  end\n`;
 
@@ -1103,14 +1152,16 @@ function renderFile(suite: SuiteEntry, rendered: RenderedCase[]): string {
   // Layout/EmptyLineAfterMagicComment requires a blank line between the
   // magic comment and the next non-comment block.
   out += `\n`;
-  out += `# AUTO-GENERATED from integration-test-data/tests/eval/${suite.yaml}.\n`;
+  out += `# AUTO-GENERATED from integration-test-data/${suite.dir ?? 'tests/eval'}/${suite.yaml}.\n`;
   out += `# Regenerate with:\n`;
-  out += `#   cd integration-test-data/generators && npm run generate -- --target=ruby\n`;
+  out += `#   cd integration-test-data/generators && npm run generate -- --target=ruby${suite.dir ? ' --with=qf2' : ''}\n`;
   out += `# Source: ${GENERATOR_PATH}\n`;
   out += `# Do NOT edit by hand — changes will be overwritten.\n`;
   out += `\n`;
   const usesInitFailure = rendered.some((r) => r.source.includes('= init_failure_client('));
-  if (rendered.some((r) => r.source.includes('qf1_test_keyset('))) out += `require 'digest'\n`;
+  const usesQf2Keysets = rendered.some((r) => r.source.includes('qf2_test_keyset('));
+  const usesQf1Keysets = usesQf2Keysets || rendered.some((r) => r.source.includes('qf1_test_keyset('));
+  if (usesQf1Keysets) out += `require 'digest'\n`;
   out += `require 'test_helper'\n`;
   out += `require 'integration/test_helpers'\n`;
   if (usesInitFailure) out += `require 'stringio'\nrequire 'webrick'\n`;
@@ -1118,9 +1169,9 @@ function renderFile(suite: SuiteEntry, rendered: RenderedCase[]): string {
   out += `class ${suite.className} < Minitest::Test\n`;
   // Nested in the test class: Style/OneClassPerFile allows one top-level class.
   const usesMatcher = rendered.some((r) => r.source.includes(`${RUBY_REDACTED_MATCHER}.new`));
-  const usesQf1Keysets = rendered.some((r) => r.source.includes('qf1_test_keyset('));
   if (usesQf1Keysets) {
     out += RUBY_QF1_TEST_KEYSET_HELPER;
+    if (usesQf2Keysets) out += `\n` + RUBY_QF2_TEST_KEYSET_HELPER;
     if (usesInitFailure || usesMatcher) out += `\n`;
   }
   if (usesInitFailure) out += RUBY_INIT_FAILURE_HELPER;
@@ -1164,18 +1215,39 @@ export interface RubyRunResult {
   written: { path: string; cases: number }[];
 }
 
+export interface RubyRunOptions {
+  /** Also emit the opt-in qf2 suite (--with=qf2). */
+  qf2?: boolean;
+}
+
+/**
+ * The opt-in qf2 suite (tests/eval-qf2/secrets_qf2.yaml, bead qfg-71so0.2),
+ * emitted only with --with=qf2. Its `requires: xwing` cases call
+ * IntegrationTestHelpers.xwing_available? from sdk-ruby's hand-written
+ * test/integration/test_helpers.rb (the SDK's own capability probe, qf2 spec
+ * 9.4).
+ */
+const QF2_SUITE: SuiteEntry = {
+  yaml: QF2_CASES_FILE,
+  dir: QF2_CASES_DIR,
+  out: 'test_secrets_qf2.rb',
+  className: 'TestSecretsQf2',
+};
+
 /**
  * Entry point used by src/index.ts.
  *
  * @param dataRoot integration-test-data/tests/eval (absolute)
  * @param outDir   sdk-ruby/test/integration         (absolute)
  */
-export function runRubyTarget(dataRoot: string, outDir: string): RubyRunResult {
+export function runRubyTarget(dataRoot: string, outDir: string, opts: RubyRunOptions = {}): RubyRunResult {
   mkdirSync(outDir, { recursive: true });
   const written: RubyRunResult['written'] = [];
+  const suites = opts.qf2 ? [...SUITES, QF2_SUITE] : SUITES;
 
-  for (const suite of SUITES) {
-    const yamlPath = resolve(dataRoot, suite.yaml);
+  for (const suite of suites) {
+    // dataRoot is <repo>/tests/eval; a suite with `dir` lives elsewhere in the repo.
+    const yamlPath = suite.dir ? resolve(dataRoot, '..', '..', suite.dir, suite.yaml) : resolve(dataRoot, suite.yaml);
     const cases = loadYamlFile(yamlPath, suite.yaml);
     const { rendered } = renderCases(suite.yaml, cases);
     const src = renderFile(suite, rendered);
