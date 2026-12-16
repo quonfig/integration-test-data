@@ -18,6 +18,12 @@ Areas used below:
 
 ## Unreleased
 
+- **Generators**: the go target implements `--with=qf2` (bead qfg-71so0.3).
+  It emits `secrets_qf2_generated_test.go` and `qf2_test_keys_generated_test.go`
+  (the `qf2TestKeyset` helper); a `requires: xwing` case renders as an
+  if/else on `xwingAvailable()`, which sdk-go provides in its hand-written
+  `internal/fixtures/qf2_runtime_test.go`. Without `--with=qf2` the go output
+  is byte-identical to v2026.12.16.1.
 ## v2026.12.16.2 - 2026-12-16
 
 - **Generators**: the `php` target follows sdk-php's parity renames

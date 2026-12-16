@@ -28,7 +28,7 @@ type With = (typeof KNOWN_WITH)[number];
 
 /** Targets that implement each opt-in suite. Add a target here with its rendering. */
 const WITH_TARGETS: Record<With, readonly Target[]> = {
-  qf2: ['node'],
+  qf2: ['node', 'go'],
 };
 
 interface CliArgs {
@@ -134,7 +134,7 @@ async function main(): Promise<void> {
           const outDir = resolve(repoRoot(), '..', 'sdk-go', 'internal', 'fixtures');
           console.log(`[go] reading ${dataRoot}`);
           console.log(`[go] writing to ${outDir}`);
-          const result = runGoTarget(dataRoot, outDir);
+          const result = runGoTarget(dataRoot, outDir, { qf2: withs.has('qf2') });
           for (const w of result.written) {
             console.log(wroteLine('go', w.path, w.cases));
           }
