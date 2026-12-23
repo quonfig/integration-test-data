@@ -15,12 +15,12 @@
     "qf2:check": "tsx src/qf2-sync.ts check"
   },
   "dependencies": {
-    "js-yaml": "^5.5.0"
+    "js-yaml": "^5.6.0"
   },
   "devDependencies": {
     "@types/js-yaml": "^4.0.9",
-    "@types/node": "^26.6.6",
-    "tsx": "^4.23.15",
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
     "typescript": "^7.0.2"
   }
 }
